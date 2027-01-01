@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ielts-band75-studio.pages.dev/sitemap.xml
+Sitemap: https://ielts-band75-studio-byok.terry162450.workers.dev/sitemap.xml

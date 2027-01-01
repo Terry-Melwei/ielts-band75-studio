@@ -1,8 +1,10 @@
-# 5-Minute \$0/Month Deployment Guide (Cloudflare Pages + GitHub)
+# 5-Minute \$0/Month Deployment Guide (Cloudflare Workers Static Assets / Pages + GitHub)
 
-**Band 7.5+ IELTS Studio** is a 100% static web application with zero backend servers, zero databases, and zero build tools. The entire `web/` bundle (including all 20 multi-accent `.m4a` audio tracks) is **~16 MB** (largest single file: **1.1 MB**), well within GitHub's standard 100 MB file limit and Cloudflare Pages' 25 MB per-file limit — **no Git LFS required**.
+**Band 7.5+ IELTS Studio** is a 100% static web application with zero backend servers, zero databases, and zero build tools. The entire `web/` bundle (including all 20 multi-accent `.m4a` audio tracks) is **~16 MB** (largest single file: **1.1 MB**), well within GitHub's standard 100 MB file limit and Cloudflare's 25 MB per-file limit — **no Git LFS required**.
 
-> **中文提示**：整套站点为纯静态架构（含全部 20 条听力音频仅约 16 MB，单文件最大 1.1 MB），无需云服务器、无需数据库、无需 Git LFS，5 分钟即可免费部署到 Cloudflare Pages（\$0/月，无限静态流量）。
+- **Production Live URL**: `https://ielts-band75-studio-byok.terry162450.workers.dev`
+
+> **中文提示**：整套站点为纯静态架构（含全部 20 条听力音频仅约 16 MB，单文件最大 1.1 MB），无需云服务器、无需数据库、无需 Git LFS，仓库根目录已内置 `wrangler.jsonc`，5 分钟即可免费部署到 Cloudflare Workers Static Assets 或 Pages（\$0/月）。
 
 ---
 
@@ -20,18 +22,21 @@
 
 ---
 
-## Step 2: Connect Cloudflare Pages (\$0/mo, Unlimited Static Bandwidth)
+## Step 2: Connect Cloudflare Workers Static Assets (\$0/mo — Recommended)
 
-1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **+ Create application** → **From Git repository** → **Continue with GitHub**.
 2. Select `Terry-Melwei/ielts-band75-studio`.
-3. Configure build settings (zero-build static deploy):
+3. Configure build settings (`wrangler.jsonc` at the repo root already points `assets.directory` to `./web`):
+   - **Project name**: `ielts-band75-studio-byok` *(or your own unique Worker name; update `"name"` in `wrangler.jsonc` to match)*
    - **Production branch**: `main`
    - **Build command**: *(leave blank)*
-   - **Build output directory**: `web`
-4. Click **Save and Deploy**. Within ~30 seconds your site will be live at `https://ielts-band75-studio.pages.dev` (and you can optionally attach a custom domain under **Custom domains**).
+   - **Deploy command**: `npx wrangler deploy`
+4. Click **Deploy**. Within ~30–60 seconds your site will be live at `https://ielts-band75-studio-byok.terry162450.workers.dev` (and you can optionally attach a custom domain under **Domains**).
+
+*(Legacy Pages alternative: click **Continue to Pages** → **Import an existing Git repository** → **Build command**: blank, **Build output directory**: `web`.)*
 
 ### Production Headers & Edge Audio Caching (`web/_headers`)
-Cloudflare Pages automatically reads `web/_headers` to apply:
+Cloudflare Workers Static Assets & Pages automatically read `web/_headers` to apply:
 - Security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`).
 - `Permissions-Policy: camera=(), geolocation=(), microphone=(self)` — explicitly allowing `microphone=(self)` so the Speaking Studio's local browser audio recorder works cleanly over HTTPS.
 - `Cache-Control: public, max-age=2592000, immutable` for `/audio/*` so all 20 `.m4a` tracks are cached at Cloudflare's edge for 30 days.
@@ -46,15 +51,10 @@ If you also want a backup mirror on GitHub Pages:
 
 ---
 
-## Step 4 (Optional): Enable Cookie-Free Umami Cloud Analytics
+## Step 4: Privacy-Friendly Cookie-Free Analytics (Cloudflare Web Analytics)
 
-The site ships with **zero active analytics scripts** so offline/local previews never make external network calls. To enable privacy-friendly, cookie-free pageview analytics after deployment:
-1. Create a free website entry on [Umami Cloud](https://cloud.umami.is/) and copy your `data-website-id`.
-2. In the `<head>` of all 6 pages (`web/index.html`, `web/writing.html`, `web/reading.html`, `web/listening.html`, `web/speaking.html`, `web/lexicon.html`), uncomment the Umami `<script>` line and replace `YOUR_UMAMI_WEBSITE_ID`:
-   ```html
-   <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script>
-   ```
-3. Optional custom events can be sent anywhere via `IELTSCore.trackEvent("event_name", { ... })`, which safely no-ops whenever Umami is not loaded.
+All 6 pages (`web/index.html`, `web/writing.html`, `web/reading.html`, `web/listening.html`, `web/speaking.html`, `web/lexicon.html`) include the cookie-free **Cloudflare Web Analytics** beacon (`static.cloudflareinsights.com/beacon.min.js`) configured for `ielts-band75-studio-byok.terry162450.workers.dev` — zero cookies, zero PII, \$0/month, and unlimited sites.
+- If you fork this repo to your own domain, replace the `data-cf-beacon` token in the 6 HTML files with your own token from **Cloudflare Dashboard → Analytics & Logs → Web Analytics**, or remove the beacon line to run with zero external scripts.
 
 ---
 

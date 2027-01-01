@@ -1,4 +1,4 @@
-# Band 7.5+ IELTS Studio
+# Band 7.5+ IELTS Studio · https://ielts-band75-studio-byok.terry162450.workers.dev
 
 > **100% Free · MIT Open-Source · \$0/mo Static Hosting · Offline-Capable · Local-Only Privacy**  
 > A self-paced **IELTS Academic Band 7.5+ Workbench & Context Lexicon Studio** — zero accounts, zero paywalls, zero ads, and 100% original exam-calibrated practice materials.
@@ -32,18 +32,21 @@
 
 ## Quick Start
 
-### 1. Preview Locally (Zero Dependencies)
+### 1. Open the Live Web App (Recommended)
+Open **https://ielts-band75-studio-byok.terry162450.workers.dev** — zero sign-up, instant load, all progress saved locally in your browser.
+
+### 2. Preview Locally (Zero Dependencies)
 ```bash
 python3 -m http.server 8080 --directory web
 # Open http://127.0.0.1:8080/ in your browser
 ```
 
-### 2. Deploy Free on Cloudflare Pages (\$0/month)
-Total static bundle (`web/` including all 20 `.m4a` audio tracks) is ~16 MB (largest single file: 1.1 MB), well within Cloudflare Pages' free tier and GitHub's standard repository limits — no build step, no database, and no Git LFS required.
+### 3. Deploy Your Own Free Fork on Cloudflare (\$0/month)
+Total static bundle (`web/` including all 20 `.m4a` audio tracks) is ~16 MB (largest single file: 1.1 MB), well within Cloudflare Workers/Pages free tier and GitHub's standard repository limits — no build step, no database, and no Git LFS required (`wrangler.jsonc` is preconfigured for `./web`).
 
 See the step-by-step guide in [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md).
 
-### 3. Run Local Quality & Cleanroom Audits
+### 4. Run Local Quality & Cleanroom Audits
 ```bash
 python3 scripts/audit_cleanroom.py
 node scripts/test_phase2.mjs
