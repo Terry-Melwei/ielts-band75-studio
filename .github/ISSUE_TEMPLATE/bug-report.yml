@@ -1,0 +1,36 @@
+name: "Bug Report / Typo Fix"
+description: "Report a broken timer, scoring discrepancy, audio issue, typo, or layout glitch"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Module / Page
+      options:
+        - Hub Dashboard (index.html)
+        - Writing Studio (writing.html)
+        - Academic Reading (reading.html)
+        - Academic Listening (listening.html)
+        - Speaking Studio (speaking.html)
+        - Context Lexicon & Grammar (lexicon.html)
+        - Other / Site-Wide
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Device
+      placeholder: "e.g., Chrome 131 on macOS / Safari on iPhone (390px)"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What Happened & Steps to Reproduce
+      placeholder: "Describe the exact task/question number or UI steps that caused the issue..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      placeholder: "What should have happened instead?"

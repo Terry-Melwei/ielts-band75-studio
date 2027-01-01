@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context Lexicon &amp; Advanced Grammar Studio — Band 7.5+ IELTS Studio</title>
+  <meta name="description" content="Context Lexicon &amp; Advanced Grammar Studio: 24 original academic passages, 192 C1/C2 lexical targets, Grammar Spine mind map, SRS review, and 28 complex-clause drills." />
+  <meta property="og:title" content="Context Lexicon &amp; Advanced Grammar Studio — Band 7.5+ IELTS Studio" />
+  <meta property="og:description" content="Master Band 7.5+ academic vocabulary and grammar in context with 24 original passages, spaced-repetition review, and hybrid offline/BYOK AI grading." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    /* ========================================================================
+       Context Lexicon Studio — Learner-First Editorial Layout
+       Strict 2-Surface Rule · 3-Path Lifecycle · Dual-Mode Honest Judge ·
+       Interactive Grammar Spine Mind Map · Complex-Clause Interference Lab
+       ======================================================================== */
+    .lex-panel { display: none; }
+    .lex-panel.active { display: block; animation: fadeIn 0.16s ease; }
+
+    /* ---- 2-SURFACE RULE: BORDERLESS STATIC METADATA ---- */
+    .lex-meta-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    .lex-meta-inline strong { color: var(--ink); font-weight: 700; }
+    .meta-dot, .tele-sep { color: #94A3B8; font-weight: 700; user-select: none; }
+    .meta-pos { color: var(--ink-soft); font-weight: 700; }
+    .meta-gram { color: var(--emerald-dark); font-weight: 700; }
+    .meta-tier.tier-core { color: var(--emerald-dark); font-weight: 700; }
+    .meta-tier.tier-topic { color: var(--ink-muted); font-weight: 600; }
+    .meta-srs { color: var(--blue-ink); font-weight: 700; }
+    .meta-src { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+    .meta-ielts { color: var(--emerald-dark); }
+    .meta-workspace { color: var(--blue-ink); }
+    .meta-books { color: var(--amber-ink); }
+    .star-mark { color: #B45309; font-weight: 700; }
+
+    /* Borderless flat lists for Collocations, Word Family, Target Hints */
+    .lex-static-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 13px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+    .lex-static-list.mono {
+      font-family: var(--font-mono);
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      gap: 7px 12px;
+      line-height: 1.68;
+    }
+    .lex-target-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+    .lex-target-meta.hit { color: var(--emerald-dark); font-weight: 700; }
+
+    /* Borderless flat topbar telemetry */
+    .lex-telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .lex-telemetry-strip strong { color: var(--ink); font-weight: 700; }
+
+    /* Collapsed Studio Intro Strip (Dropdown CSS lives in styles.css SSOT) */
+    .lex-intro-fold { background: var(--white); border: 1px solid var(--line); border-radius: 8px; margin: 12px 0 12px; }
+    .lex-intro-fold summary {
+      list-style: none; cursor: pointer; padding: 10px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.84rem; color: var(--ink-soft);
+    }
+    .lex-intro-fold summary::-webkit-details-marker { display: none; }
+    .lex-intro-fold summary strong { color: var(--ink); font-family: var(--font-serif); font-size: 0.94rem; }
+    .lex-intro-fold-body { padding: 12px 15px 14px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--ink-soft); line-height: 1.64; }
+
+    /* Slim Context Switcher + Mastery Ring */
+    .lex-switcher-bar {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius);
+      padding: 11px 16px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+    .lex-switcher-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .lex-bar-title { font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink); line-height: 1.25; }
+    .lex-switcher-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #lexTogglePickerBtn svg { transition: transform 0.16s ease; }
+    #lexTogglePickerBtn.is-open svg { transform: rotate(180deg); }
+    .lex-inline-dots { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+    .lex-inline-dot { width: 7px; height: 7px; border-radius: 50%; background: #CBD5E1; display: inline-block; transition: background 0.16s ease; }
+    .lex-inline-dot.done { background: var(--emerald); }
+    .lex-stages-done-txt { color: var(--emerald-dark); font-weight: 700; }
+    .lex-ring-wrap { position: relative; width: 36px; height: 36px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .lex-ring-txt { position: absolute; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 800; color: var(--emerald-dark); font-variant-numeric: tabular-nums; }
+
+    /* Picker Drawer */
+    .lex-picker-drawer { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+    .lex-series-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .lex-series-btn {
+      text-align: left; background: var(--white); border: 1px solid var(--line-strong); border-radius: 8px;
+      padding: 9px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: all 0.14s ease;
+    }
+    .lex-series-btn:hover { border-color: var(--emerald); }
+    .lex-series-btn.active { border-color: var(--emerald); background: var(--emerald-tint); }
+    .lex-series-kicker { font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .lex-series-btn.active .lex-series-kicker, .lex-series-btn.all-cleared .lex-series-kicker { color: var(--emerald-dark); }
+    .lex-series-title { font-family: var(--font-serif); font-size: 0.86rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .lex-series-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 6px; width: 100%; }
+    .lex-series-seg { height: 4px; border-radius: 999px; background: #DCE0E6; transition: background 0.16s ease; }
+    .lex-series-seg.partial { background: #86CFAF; }
+    .lex-series-seg.done { background: var(--emerald); }
+    .lex-filter-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .lex-filter-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .lex-ep-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .lex-ep-pill {
+      text-align: left; background: var(--white); border: 1px solid var(--line-strong); border-radius: 8px;
+      padding: 9px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: all 0.14s ease;
+    }
+    .lex-ep-pill:hover { border-color: var(--emerald); }
+    .lex-ep-pill.active { border-color: var(--emerald); box-shadow: 0 0 0 1px var(--emerald); }
+    .lex-ep-pill.cleared { background: var(--emerald-tint); border-color: var(--emerald-border); }
+    .lex-ep-pill-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .lex-ep-meta { font-family: var(--font-mono); font-size: 0.67rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .lex-ep-pill.cleared .lex-ep-meta { color: var(--emerald-dark); font-weight: 700; }
+    .lex-ep-pill-title { font-size: 0.79rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .lex-ep-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 3px; width: 100%; }
+    .lex-ep-stage-seg { display: flex; flex-direction: column; gap: 3px; }
+    .lex-ep-stage-bar { height: 5px; border-radius: 999px; background: #DCE0E6; transition: background 0.16s ease; }
+    .lex-ep-stage-lbl { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: #7C8794; line-height: 1; }
+    .lex-ep-stage-seg.done .lex-ep-stage-bar { background: var(--emerald); }
+    .lex-ep-stage-seg.done .lex-ep-stage-lbl { color: var(--emerald-dark); font-weight: 700; }
+
+    /* Work Strip: Equal-Width Primary Stage Bar + Natural Inline Theme Flow */
+    .lex-work-strip {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .lex-stage-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .lex-stage-bar.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .lex-stage-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--white); color: var(--ink-soft); border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.85rem; font-weight: 600;
+      text-align: center; cursor: pointer; transition: all 0.14s ease; line-height: 1.3;
+    }
+    .lex-stage-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--emerald); }
+    .lex-stage-btn.is-done { background: var(--emerald-tint); color: var(--emerald-dark); border-color: var(--emerald-border); }
+    .lex-stage-btn.is-done:hover { background: #E3F3EC; border-color: var(--emerald); }
+    .lex-stage-btn.active { background: var(--emerald); color: var(--white); border-color: var(--emerald); box-shadow: var(--shadow-xs); }
+    .lex-stage-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; flex-shrink: 0; transition: background 0.14s ease; }
+    .lex-stage-btn.is-done .lex-stage-dot { background: var(--emerald); }
+    .lex-stage-btn.active .lex-stage-dot { background: rgba(255, 255, 255, 0.65); }
+    .lex-stage-btn.active.is-done .lex-stage-dot { background: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28); }
+
+    .lex-chain-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 5px;
+      padding-top: 2px; border-top: 1px solid var(--line); padding-top: 9px;
+    }
+    .lex-chain-label {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-right: 4px;
+    }
+    .lex-chain-arrow { color: #94A3B8; font-size: 0.85rem; font-weight: 600; user-select: none; padding: 0 2px; }
+    .lex-chain-btn {
+      width: auto; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft);
+      background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 999px;
+      padding: 4px 11px; text-align: left; cursor: pointer; transition: all 0.14s ease;
+    }
+    .lex-chain-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .lex-chain-btn.current { border-color: var(--emerald-border); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .lex-chain-btn.filtered { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
+
+    /* Victory Banner & Slice / Dissolve Animations */
+    .lex-victory-banner {
+      background: var(--emerald-tint); border: 1px solid var(--emerald-border); border-radius: var(--radius);
+      padding: 11px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; font-size: 0.85rem; color: var(--emerald-dark);
+    }
+    .lex-victory-seal {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800;
+      background: var(--emerald); color: var(--white); padding: 2px 7px; border-radius: 4px; margin-right: 6px;
+    }
+    @keyframes lexSlashSweep { 0% { stroke-dashoffset: 260; opacity: 0.95; } 65% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes lexStampPop { 0% { transform: scale(1.2) rotate(-6deg); opacity: 0; } 35% { transform: scale(1) rotate(-6deg); opacity: 1; } 100% { transform: scale(0.96) rotate(-6deg); opacity: 0; } }
+    @keyframes lexSliceOut { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(40px) rotate(1.2deg); opacity: 0; } }
+    @keyframes lexDissolveOut { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0.15; transform: translateY(-6px); } }
+    .lex-dissolve-flash { animation: lexDissolveOut 0.28s ease forwards; }
+    .lex-slash-overlay {
+      position: absolute; inset: 0; z-index: 40; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(239, 247, 243, 0.72); border-radius: inherit;
+    }
+    .lex-slash-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lex-slash-line { stroke-dasharray: 260; stroke-dashoffset: 260; animation: lexSlashSweep 0.34s ease forwards; }
+    .lex-slash-stamp {
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 800; letter-spacing: 0.1em;
+      color: var(--emerald-dark); background: var(--white); border: 2px solid var(--emerald);
+      padding: 5px 14px; border-radius: 6px; animation: lexStampPop 0.34s ease forwards;
+    }
+    .lex-card-slice-out { animation: lexSliceOut 0.32s ease forwards; }
+
+    /* Stage 1: 2-Column Read & Curate */
+    .lex-read-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr); gap: 18px; align-items: start; }
+    .lex-passage-card, .lex-focus-card, .lex-stage-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-xs);
+    }
+    .lex-focus-card { position: sticky; top: 116px; }
+    .is-cleared-card { border-color: var(--emerald-border); background: #FCFDFC; }
+
+    .lex-passage-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .lex-passage-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lex-tiny-toggle {
+      font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700;
+      background: var(--white); color: var(--ink-soft); border: 1px solid var(--line-strong);
+      border-radius: 5px; padding: 3px 8px; cursor: pointer; transition: all 0.12s ease;
+    }
+    .lex-tiny-toggle:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .lex-tiny-toggle.active { background: var(--emerald-tint); color: var(--emerald-dark); border-color: var(--emerald-border); }
+
+    .lex-legend { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; color: var(--ink-muted); }
+    .lex-leg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .lex-leg-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-dormant { background: #94A3B8; }
+    .dot-active { background: var(--emerald); }
+
+    .lex-passage-text { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.94; color: var(--ink); margin-bottom: 16px; }
+    /* Path 1: Dissolved Known word -> plain unstyled text */
+    .lex-known-plain { color: inherit; font: inherit; }
+
+    /* Interactive Passage Tokens */
+    .lex-token {
+      font-family: inherit; font-size: inherit; line-height: inherit; color: var(--ink);
+      background: transparent; border: none; border-bottom: 1.5px dashed #94A3B8;
+      border-radius: 3px; padding: 1px 3px; margin: 0 1px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .lex-token:hover { background: var(--surface); border-bottom-color: var(--ink); }
+    .lex-token.status-waking { background: var(--amber-bg); border-bottom: 1.5px solid #B45309; }
+    /* Path 2: Learned -> subtle distinct dotted muted-emerald underline */
+    .lex-token.status-learned { background: transparent; border-bottom: 1.5px dotted var(--emerald); color: var(--emerald-dark); opacity: 0.88; }
+    .lex-token.status-known-restored { background: var(--surface); border-bottom: 1px dotted var(--line-strong); color: var(--ink-muted); }
+    .lex-token.chain-dim:not(.selected) { opacity: 0.25; }
+    .lex-token.selected { background: var(--emerald); color: var(--white); border-bottom-color: var(--emerald-dark); opacity: 1; }
+
+    .lex-passage-hint { font-size: 0.78rem; color: var(--ink-muted); padding-top: 10px; border-top: 1px solid var(--line); margin-bottom: 12px; }
+    .lex-passage-hint code { font-family: var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 0.73rem; }
+
+    .lex-term-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lex-mini-chip {
+      font-size: 0.74rem; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+      border: 1px solid var(--line-strong); background: var(--white); color: var(--ink-soft); cursor: pointer; transition: all 0.12s ease;
+    }
+    .lex-mini-chip:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .lex-mini-chip.status-learned { border-style: dotted; border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .lex-mini-chip.selected { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    /* Focus Card Internals */
+    .lex-focus-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .lex-focus-word { font-family: var(--font-serif); font-size: 1.36rem; color: var(--ink); line-height: 1.2; margin-top: 3px; }
+    .lex-recycled-note { font-size: 0.78rem; color: var(--blue-ink); border-left: 2px solid var(--blue-border); padding-left: 9px; margin-bottom: 10px; }
+    .lex-action-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 12px;
+    }
+    .lex-action-bar .btn { display: inline-flex; align-items: center; gap: 5px; }
+    .btn.is-starred { background: var(--amber-bg); border-color: #D97706; color: #92400E; }
+    .btn.is-learned-btn { border-color: var(--emerald-border); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .btn.is-known-btn { background: var(--surface); color: var(--ink-soft); }
+
+    .lex-field-label {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 5px;
+    }
+    .lex-block { margin-bottom: 14px; }
+    .lex-en-def { font-size: 0.98rem; color: var(--ink); line-height: 1.64; }
+    .lex-hook-box { background: var(--emerald-tint); border-left: 3px solid var(--emerald); border-radius: 0 6px 6px 0; padding: 11px 14px; margin-bottom: 14px; }
+    .lex-hook-box p { font-size: 0.95rem; color: var(--ink); line-height: 1.62; }
+    .lex-example { font-family: var(--font-serif); font-size: 1.0rem; color: var(--ink); border-left: 2.5px solid var(--line-strong); padding: 3px 0 3px 12px; line-height: 1.68; }
+    .lex-rel-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .lex-rel-btn {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: 6px;
+      padding: 5px 10px; font-size: 0.8rem; color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.12s ease;
+    }
+    .lex-rel-btn span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+    .lex-rel-btn:hover, .lex-rel-btn.peeking { border-color: var(--emerald); background: var(--emerald-tint); color: var(--emerald-dark); }
+
+    /* Foldable Collocations & Word Family (keeps left/right columns balanced by default) */
+    .lex-fold-meta {
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+    }
+    .lex-fold-meta:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+    .lex-fold-meta summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+    .lex-fold-meta summary::-webkit-details-marker { display: none; }
+    .lex-fold-meta summary:hover { color: var(--emerald-dark); }
+    .lex-fold-meta summary small { font-weight: 600; color: var(--ink-soft); }
+    .lex-fold-chev { font-size: 0.85rem; transition: transform 0.14s ease; }
+    .lex-fold-meta[open] .lex-fold-chev { transform: rotate(180deg); }
+    .lex-fold-meta-body { padding-top: 8px; }
+
+    /* ---- FLOATING WINDOW OVERLAY (Semantic Links & Chinese Gloss with Go Back) ---- */
+    .lex-float-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 290;
+      background: rgba(22, 32, 42, 0.42);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lex-float-backdrop.open { display: flex; animation: fadeIn 0.14s ease; }
+    .lex-float-dialog {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+    .lex-float-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--white);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lex-float-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lex-float-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .lex-float-body { padding: 18px 22px 20px; }
+    .lex-float-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .lex-peek-jump {
+      background: transparent; border: none; color: var(--ink-muted); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; padding: 2px 0; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .lex-peek-jump:hover { color: var(--emerald-dark); }
+
+    .lex-cn-gate { padding-top: 12px; border-top: 1px solid var(--line); margin-bottom: 12px; }
+    .lex-cn-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .lex-cn-box { margin-top: 10px; background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 8px; padding: 12px 14px; }
+    .lex-cn-meaning { font-size: 1.0rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .lex-cn-trap { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.58; }
+    .lex-focus-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid var(--line); }
+    .lex-counter { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    /* ---- 4-TIER DIAGNOSTIC VERDICT CARDS (Zero Harsh Red!) ---- */
+    .verdict-box { margin-top: 12px; border-radius: 8px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface-subtle); font-size: 0.95rem; }
+    .verdict-box.v-exact { background: var(--emerald-tint); border-color: var(--emerald-border); }
+    .verdict-box.v-alternative { background: #F0F7F4; border-color: var(--emerald-border); }
+    .verdict-box.v-slip { background: var(--amber-bg); border-color: var(--amber-border); }
+    .verdict-box.v-incorrect { background: var(--surface); border-color: var(--line-strong); }
+    .verdict-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .verdict-label {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 2px 8px; border-radius: 4px;
+    }
+    .verdict-box.v-exact .verdict-label, .verdict-label.v-exact { background: var(--emerald); color: var(--white); }
+    .verdict-box.v-alternative .verdict-label, .verdict-label.v-alternative { background: var(--emerald-tint); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .verdict-box.v-slip .verdict-label { background: #FEF3C7; color: #78350F; }
+    .verdict-box.v-incorrect .verdict-label { background: #E5E7EB; color: #374151; }
+    .verdict-headline { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+    .verdict-src { margin-left: auto; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+    .verdict-detail { color: var(--ink); line-height: 1.58; font-size: 0.95rem; }
+    .verdict-nuance { color: var(--ink-soft); font-size: 0.92rem; margin-top: 5px; line-height: 1.54; }
+
+    /* Gated Self-Audit Checkbox & Disabled Clear Button */
+    .lex-audit-gate {
+      margin-top: 10px; padding: 9px 12px; border-radius: 7px;
+      background: var(--surface-subtle); border: 1px dashed var(--line-strong);
+      display: flex; align-items: center; gap: 9px; font-size: 0.92rem; color: var(--ink); cursor: pointer;
+    }
+    .lex-audit-gate input { accent-color: var(--emerald); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .btn[disabled] { opacity: 0.48; cursor: not-allowed; pointer-events: auto; }
+
+    /* Cloze, Rewrites, Grammar Lab, Review Hub */
+    .lex-stage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lex-stage-head h3 { font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 4px; }
+    .lex-stage-head p { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.56; }
+    .lex-stage-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Consistent Bottom Stage Navigation Footer */
+    .lex-stage-footer {
+      margin-top: 16px;
+      padding: 13px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xs);
+    }
+    .lex-stage-footer-left, .lex-stage-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lex-stage-footer-status {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lex-stage-footer-status.is-done { color: var(--emerald-dark); font-weight: 600; }
+    .lex-stage-jump-link {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .lex-stage-jump-link:hover { border-color: var(--emerald); background: var(--emerald-tint); }
+
+    /* In-Place Mistake Star & Floating Quick-Peek Row (Stage 2, Stage 3 & Review Gauntlet) */
+    .lex-mistake-bar {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lex-mistake-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lex-star-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--white);
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .lex-star-inline-btn:hover { border-color: #D97706; color: #92400E; background: var(--amber-bg); }
+    .lex-star-inline-btn.is-missed-cta {
+      background: var(--amber-bg);
+      border-color: #D97706;
+      color: #92400E;
+    }
+    .lex-star-inline-btn.is-starred {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #78350F;
+      font-weight: 700;
+    }
+    .lex-peek-inline-btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .lex-peek-inline-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); }
+
+    .lex-practice-terms-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+    .lex-practice-terms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .lex-practice-term-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lex-cloze-score { background: var(--emerald-tint); border: 1px solid var(--emerald-border); color: var(--emerald-dark); border-radius: 8px; padding: 10px 14px; font-size: 0.94rem; margin-bottom: 14px; }
+    .lex-cloze-list, .lex-adv-list { display: flex; flex-direction: column; gap: 14px; }
+    .lex-cloze-row { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .lex-cloze-collapsed { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--emerald-tint); border: 1px solid var(--emerald-border); border-radius: 6px; padding: 8px 12px; font-size: 0.88rem; }
+    .lex-cloze-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+    .lex-cloze-line { font-size: 0.98rem; line-height: 1.92; color: var(--ink); }
+    .lex-cloze-input {
+      display: inline-block; width: 195px; max-width: 100%; padding: 5px 10px;
+      border: 1.5px solid var(--line-strong); border-radius: 5px; background: var(--white);
+      color: var(--ink); font-size: 0.92rem; font-family: var(--font-mono);
+    }
+    .lex-cloze-input:focus { outline: none; border-color: var(--emerald); }
+
+    .lex-rewrite-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .lex-flawed-quote { background: var(--surface-subtle); border: 1px solid var(--line); border-left: 3px solid var(--line-strong); border-radius: 6px; padding: 12px 14px; margin: 12px 0; font-family: var(--font-serif); font-size: 0.98rem; color: var(--ink); line-height: 1.68; }
+    .lex-textarea { width: 100%; padding: 11px 13px; border: 1.5px solid var(--line-strong); border-radius: 6px; font-size: 0.96rem; line-height: 1.6; color: var(--ink); background: var(--white); resize: vertical; }
+    .lex-textarea:focus { outline: none; border-color: var(--emerald); }
+    .lex-model-box { margin-top: 14px; padding: 13px 15px; border-radius: 8px; background: var(--emerald-tint); border: 1px solid var(--emerald-border); }
+    .lex-model-sent { font-family: var(--font-serif); font-size: 1.0rem; color: var(--ink); margin-bottom: 6px; line-height: 1.64; }
+    .lex-model-why { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.58; }
+    .lex-rule-list { padding-left: 19px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.6; }
+    .lex-rule-list li { margin-bottom: 4px; }
+
+    .lex-lab-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .lex-search-input { width: 280px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 0.9rem; background: var(--white); color: var(--ink); }
+    .lex-search-input:focus { outline: none; border-color: var(--emerald); }
+    .lex-gram-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lex-gram-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; }
+    .lex-gram-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .lex-gram-word { font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink); }
+    .lex-gram-hook { font-size: 0.95rem; color: var(--ink); line-height: 1.6; }
+    .lex-gram-ex { font-family: var(--font-serif); font-size: 0.98rem; color: var(--ink-soft); line-height: 1.62; }
+    .lex-cn-inline { font-size: 0.94rem; color: var(--ink-soft); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; line-height: 1.56; }
+    .lex-gram-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+
+    /* ---- INTERACTIVE HORIZONTAL-BEZIER LOGIC MIND MAP & SUB-CLUSTERS ---- */
+    .mm-controls-bar {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px 15px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .mm-controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .mm-seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 7px; padding: 2px; gap: 2px; }
+    .mm-seg-btn {
+      border: none; background: transparent; color: var(--ink-soft); font-size: 0.82rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 5px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .mm-seg-btn.active { background: var(--white); color: var(--emerald-dark); box-shadow: var(--shadow-xs); }
+
+    .mm-layout { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
+    .mm-canvas-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow-xs); overflow: hidden;
+    }
+    .mm-graph-stage { position: relative; }
+    .mm-graph-svg, .mm-neighbor-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; overflow: visible;
+    }
+    .mm-graph-svg { z-index: 1; }
+    .mm-neighbor-svg { z-index: 3; }
+    .mm-tree-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 40px; align-items: center;
+    }
+    .mm-root-hub {
+      position: relative;
+      background: var(--emerald-tint); border: 1.5px solid var(--emerald-border); border-radius: 11px;
+      padding: 14px 16px; box-shadow: var(--shadow-xs);
+    }
+    .mm-root-hub::after {
+      content: ""; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+      width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); border: 2px solid var(--white);
+    }
+    .mm-root-title { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 700; color: var(--emerald-dark); line-height: 1.28; }
+    .mm-root-desc { font-size: 0.9rem; color: var(--ink-soft); margin-top: 6px; line-height: 1.54; }
+    .mm-root-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald-dark); margin-top: 9px; font-weight: 700; }
+
+    .mm-branch-col { display: flex; flex-direction: column; gap: 13px; }
+    .mm-branch-node {
+      position: relative; background: var(--surface-subtle); border: 1px solid var(--line);
+      border-radius: 9px; padding: 13px 15px; transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .mm-branch-node::before {
+      content: ""; position: absolute; left: -6px; top: 24px;
+      width: 9px; height: 9px; border-radius: 50%; background: var(--white); border: 2px solid var(--emerald-border);
+    }
+    .mm-branch-node.has-selected { border-color: var(--emerald-border); background: #FCFDFC; }
+    .mm-branch-node.has-selected::before { background: var(--emerald); border-color: var(--emerald); }
+    .mm-branch-node.is-collapsed .mm-node-grid { display: none; }
+    .mm-branch-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 9px; cursor: pointer; width: 100%; background: transparent; border: none; text-align: left; padding: 0;
+    }
+    .mm-branch-node.is-collapsed .mm-branch-head { margin-bottom: 0; }
+    .mm-branch-head .lex-counter { white-space: nowrap; flex-shrink: 0; padding-top: 2px; display: inline-flex; align-items: center; gap: 5px; }
+    .mm-branch-chev { display: inline-block; transition: transform 0.14s ease; }
+    .mm-branch-node.is-collapsed .mm-branch-chev { transform: rotate(-90deg); }
+    .mm-branch-title { font-family: var(--font-serif); font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+    .mm-branch-rule { font-size: 0.92rem; color: var(--ink-soft); margin-top: 3px; line-height: 1.52; }
+    .mm-node-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .mm-node {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: 7px;
+      padding: 6px 11px; font-size: 0.86rem; font-weight: 600; color: var(--ink);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s ease;
+    }
+    .mm-node:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .mm-node.status-learned { border-style: dotted; border-color: var(--emerald); color: var(--emerald-dark); }
+    .mm-node.status-known { opacity: 0.52; }
+    .mm-node.is-neighbor { border-color: #D97706; background: var(--amber-bg); color: #92400E; }
+    .mm-node.selected { background: var(--emerald); border-color: var(--emerald); color: var(--white); box-shadow: 0 0 0 2px rgba(20, 108, 78, 0.18); }
+
+    .mm-detail-panel {
+      position: sticky; top: 116px; background: var(--white); border: 1px solid var(--line-strong);
+      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-xs);
+    }
+    .mm-list-group { margin-bottom: 20px; }
+    .mm-list-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line-strong);
+    }
+    .mm-list-head h4 { font-family: var(--font-serif); font-size: 1.04rem; color: var(--ink); }
+    .mm-list-head p { font-size: 0.94rem; color: var(--ink-soft); }
+
+    /* Review Hub & Clickable Leitner Box Buttons */
+    .lex-retention-strip {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius);
+      padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .lex-leitner-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lex-box-btn {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: 6px;
+      padding: 5px 10px; font-size: 0.74rem; font-weight: 600; color: var(--ink-soft);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-variant-numeric: tabular-nums; transition: all 0.12s ease;
+    }
+    .lex-box-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); }
+    .lex-box-btn.active { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
+    .lex-box-btn.active strong { color: var(--white); }
+    .lex-box-btn strong { font-family: var(--font-mono); color: var(--emerald-dark); font-size: 0.82rem; }
+
+    .lex-queue-card { background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 20px 22px; max-width: 780px; box-shadow: var(--shadow-xs); }
+    .lex-queue-prompt { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.75; color: var(--ink); background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 12px 0 14px; }
+    .lex-queue-reveal { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .lex-queue-ans { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-serif); font-size: 1.24rem; }
+    .lex-queue-grade { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .lex-arch-list { display: flex; flex-direction: column; gap: 7px; }
+    .lex-arch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding: 9px 12px; font-size: 0.84rem; }
+    .lex-arch-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lex-empty { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 22px; text-align: center; font-size: 0.87rem; color: var(--ink-soft); }
+
+    /* ---- ADVANCED GRAMMAR SYNTACTIC HIGHLIGHTING ---- */
+    .syn-anchor { background: var(--emerald-tint); border-bottom: 2px solid var(--emerald); color: var(--emerald-dark); padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+    .syn-anchor em { font-style: normal; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.04em; }
+    .syn-trap { background: var(--amber-bg); border-bottom: 2px dotted #B45309; color: var(--amber-ink); padding: 1px 4px; border-radius: 3px; }
+    .syn-trap em { font-style: normal; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.04em; }
+    .syn-wire-note { margin-top: 10px; font-size: 0.94rem; color: var(--ink-soft); border-left: 2.5px solid var(--emerald-border); padding-left: 11px; line-height: 1.6; }
+    .syn-constraints { background: var(--surface-subtle); border-left: 3px solid var(--emerald); padding: 11px 14px; border-radius: 0 6px 6px 0; font-size: 0.94rem; color: var(--ink); display: flex; flex-direction: column; gap: 5px; margin: 10px 0; line-height: 1.58; }
+    .lex-sw-verdicts { display: flex; flex-direction: column; gap: 6px; }
+
+    /* ---- BYOK API SETTINGS MODAL ---- */
+    .api-modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(22, 32, 42, 0.45); backdrop-filter: blur(3px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .api-modal-backdrop.open { display: flex; animation: fadeIn 0.14s ease; }
+    .api-modal {
+      background: var(--white); border: 1px solid var(--line-strong); border-radius: 12px;
+      width: 100%; max-width: 500px; box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .api-modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .api-modal-head h3 { font-family: var(--font-serif); font-size: 1.08rem; color: var(--ink); }
+    .api-modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; font-size: 0.84rem; }
+    .api-field { display: flex; flex-direction: column; gap: 4px; }
+    .api-field label { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .api-field input, .api-field select {
+      padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px;
+      font-size: 0.84rem; background: var(--white); color: var(--ink);
+    }
+    .api-toggle-row { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .api-privacy { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.48; background: var(--surface-subtle); border-radius: 6px; padding: 8px 10px; }
+    .api-status { font-family: var(--font-mono); font-size: 0.75rem; color: var(--emerald-dark); min-height: 18px; }
+    .api-modal-foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+
+    @media (max-width: 960px) {
+      .lex-series-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lex-ep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lex-read-grid, .lex-rewrite-grid, .lex-gram-grid, .mm-layout { grid-template-columns: 1fr; }
+      .lex-focus-card, .mm-detail-panel { position: static; }
+      .lex-stage-bar.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mm-tree-grid { grid-template-columns: 1fr; gap: 14px; }
+      .mm-graph-svg, .mm-neighbor-svg { display: none; }
+      .mm-root-hub::after { display: none; }
+      .mm-branch-col { padding-left: 14px; border-left: 2px solid var(--emerald-border); }
+      .mm-branch-node::before { left: -20px; }
+    }
+    @media (max-width: 640px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .topbar, .mode-bar { padding: 8px 14px; }
+      .mode-tabs { display: flex; flex-wrap: wrap; width: 100%; }
+      .mode-tab { flex: 1 1 auto; text-align: center; font-size: 0.76rem; padding: 6px 7px; white-space: normal; }
+      .group-tabs { display: flex; flex-wrap: wrap; max-width: 100%; }
+      .group-tab { white-space: normal; }
+      .container { padding-left: 14px; padding-right: 14px; max-width: 100%; }
+      .lex-series-row, .lex-ep-grid, .lex-stage-bar, .lex-stage-bar.cols-4 { grid-template-columns: 1fr; }
+      .lex-passage-card, .lex-focus-card, .lex-stage-card, .mm-canvas-card, .mm-detail-panel { padding: 15px; }
+      .lex-stage-footer { padding: 12px 14px; }
+      .lex-mistake-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="lexicon"></span>
+      <button type="button" class="quiz-toggle-btn" id="lexApiBtn" title="Configure optional BYOK AI Judge">AI Judge: Offline</button>
+      <button type="button" class="quiz-toggle-btn active" id="lexSoundToggle" title="Toggle completion chime">Sound: On</button>
+    </div>
+  </nav>
+
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Lexicon Studio Sections">
+        <button type="button" class="mode-tab active" data-lex-view="studio" role="tab" aria-selected="true">1. Context Studio</button>
+        <button type="button" class="mode-tab" data-lex-view="grammar" role="tab" aria-selected="false">2. Grammar Spine Lab</button>
+        <button type="button" class="mode-tab" data-lex-view="review" role="tab" aria-selected="false">3. Review Hub</button>
+        <button type="button" class="mode-tab" data-lex-view="advanced" role="tab" aria-selected="false">4. Advanced Grammar</button>
+      </div>
+      <div class="lex-telemetry-strip" id="lexHeaderTelemetry" aria-live="polite">
+        <span><strong>0/216</strong> Learned</span>
+        <span class="tele-sep">&middot;</span>
+        <span><strong>0</strong> Due</span>
+        <span class="tele-sep">&middot;</span>
+        <span><strong>0</strong> Starred</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Folded Studio Introduction -->
+    <details class="lex-intro-fold" id="lexIntroFold">
+      <summary>
+        <span><strong>Context Lexicon &amp; Complex-Clause Interference Studio</strong> &middot; 216 Linked Lexemes &middot; 28 Advanced Grammar Drills</span>
+        <span>Studio Guide &#9662;</span>
+      </summary>
+      <div class="lex-intro-fold-body">
+        100% pure English immersion on load (click <strong>Reveal Chinese Meaning</strong> or press <code>C</code> per word). Use the 3-path word lifecycle:
+        <strong>Already Known</strong> dissolves words into plain text (recoverable anytime), <strong>Learned &rarr; Archive</strong> keeps a subtle dotted underline and enrolls terms in your 5-Box Leitner Review Hub, and <strong>Star</strong> pins priority terms to the top of every review queue.
+        Answer evaluation runs 100% offline via 4-tier diagnostic grading, with an optional BYOK AI Judge in topbar settings.
+      </div>
+    </details>
+
+    <!-- VIEW 1: CONTEXT STUDIO -->
+    <div id="lex-panel-studio" class="lex-panel active">
+      <div id="lexSeriesNav"></div>
+      <div id="lexEpisodeHead"></div>
+      <div id="lexStageBody"></div>
+    </div>
+
+    <!-- VIEW 2: GRAMMAR SPINE LAB -->
+    <div id="lex-panel-grammar" class="lex-panel">
+      <div id="lexGrammarMount"></div>
+    </div>
+
+    <!-- VIEW 3: REVIEW HUB -->
+    <div id="lex-panel-review" class="lex-panel">
+      <div id="lexReviewMount"></div>
+    </div>
+
+    <!-- VIEW 4: ADVANCED GRAMMAR (COMPLEX-CLAUSE INTERFERENCE LAB) -->
+    <div id="lex-panel-advanced" class="lex-panel">
+      <div id="lexAdvancedMount"></div>
+    </div>
+
+    <!-- Export & Reset Bar -->
+    <div class="export-bar" style="margin-top:24px;">
+      <div class="export-bar-text">
+        Export your Learned Archive, Priority Starred terms, and Grammar drills as a Markdown grading prompt for ChatGPT, Claude, DeepSeek, or Gemini.
+      </div>
+      <div class="export-actions">
+        <button type="button" class="btn btn-emerald btn-sm" id="lexCopyAllBtn">Copy Lexicon Export</button>
+        <button type="button" class="btn btn-outline btn-sm" id="lexDlAllBtn">Download .md Packet</button>
+        <button type="button" class="btn btn-danger btn-sm" id="lexResetAllBtn">Reset Lexicon Progress</button>
+      </div>
+    </div>
+
+    <!-- Owner Maintenance & Local Data Health Drawer -->
+    <details class="ref-drawer" style="margin-top:16px;">
+      <summary>
+        <span class="ref-drawer-left">
+          <span class="ref-drawer-pill">Maintenance</span>
+          <span>Lexicon Studio Maintenance &amp; Local Data Health</span>
+        </span>
+        <svg class="ref-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="ref-drawer-body" style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">
+        <p style="margin-bottom:8px;"><strong>Local Dependencies &amp; Drift Points:</strong> All word lifecycles (<code>known / learned / starred</code>), Leitner SRS boxes, and drafts persist in <code>localStorage</code> under <code>ielts_academic_lexicon_v1</code>. Optional BYOK AI Judge settings are stored locally under <code>ielts_lexicon_ai_cfg_v1</code>. Keep <code>lexicon-data.js</code>, <code>lexicon-data-pack2.js</code>, <code>lexicon-v3-data.js</code>, <code>lexicon-judge.js</code>, <code>lexicon-engine.js</code>, <code>workbench-core.js</code>, and <code>styles.css</code> in this folder.</p>
+        <p style="margin-bottom:8px;"><strong>Recommended Check Cadence:</strong> Archive progress weekly via <strong>Download .md Packet</strong>; rotate or clear your BYOK API key anytime via the topbar <strong>AI Judge</strong> settings modal.</p>
+        <p><strong>5-Minute Health &amp; Recovery Procedure:</strong> (1) Download a `.md` backup; (2) If an API provider changes model names or CORS rules, toggle AI Judge Off to use the 100% offline 4-tier diagnostic engine seamlessly; (3) Click <strong>Show / Restore Known</strong> in any passage or open the Archive Bank to recover dissolved words.</p>
+      </div>
+    </details>
+
+    <footer data-shared-footer></footer>
+  </main>
+
+  <!-- Floating Window Overlay (Semantic Links & Chinese Gloss with Go Back) -->
+  <div class="lex-float-backdrop" id="lexFloatOverlay" aria-hidden="true" role="dialog" aria-labelledby="lexFloatKicker">
+    <div class="lex-float-dialog">
+      <div class="lex-float-head">
+        <div class="lex-float-head-left">
+          <button type="button" class="btn btn-outline btn-sm" id="lexFloatBackBtn">&larr; Go Back</button>
+          <span class="lex-float-kicker" id="lexFloatKicker">Quick-Peek</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="lexFloatCloseBtn">Close</button>
+      </div>
+      <div class="lex-float-body" id="lexFloatBody"></div>
+    </div>
+  </div>
+
+  <!-- BYOK AI Judge Settings Modal -->
+  <div class="api-modal-backdrop" id="lexApiModal" aria-hidden="true" role="dialog" aria-labelledby="apiModalTitle">
+    <div class="api-modal">
+      <div class="api-modal-head">
+        <h3 id="apiModalTitle">Optional BYOK AI Judge Settings</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="apiModalClose">Close</button>
+      </div>
+      <div class="api-modal-body">
+        <label class="api-toggle-row">
+          <input type="checkbox" id="apiEnabledChk" />
+          <span>Enable AI Judge (goes Online only after a live connection passes)</span>
+        </label>
+        <div class="api-field">
+          <label for="apiProviderSel">Provider</label>
+          <select id="apiProviderSel">
+            <option value="deepseek">DeepSeek API (deepseek-flash)</option>
+            <option value="gemini">Google Gemini REST API (gemini-3.8-flash)</option>
+            <option value="openai">OpenAI-Compatible (/chat/completions)</option>
+          </select>
+        </div>
+        <div class="api-field" id="apiBaseUrlGroup">
+          <label for="apiBaseUrlInp">Base URL</label>
+          <input type="url" id="apiBaseUrlInp" placeholder="https://api.deepseek.com/v1" />
+        </div>
+        <div class="api-field">
+          <label for="apiModelInp">Model ID <span id="apiModelHint" style="font-weight:500;text-transform:none;color:var(--ink-soft);"></span></label>
+          <input type="text" id="apiModelInp" list="apiModelPresets" placeholder="deepseek-flash" />
+          <datalist id="apiModelPresets"></datalist>
+        </div>
+        <div class="api-field">
+          <label for="apiKeyInp">API Key (Stored Locally Only)</label>
+          <input type="password" id="apiKeyInp" placeholder="Paste your personal DeepSeek, Gemini, or OpenAI key..." autocomplete="off" />
+        </div>
+        <div class="api-privacy">
+          <strong>Local-Only Privacy &amp; Honest Status:</strong> Your key stays strictly in browser <code>localStorage</code>. Topbar status switches to <strong>AI Judge: On</strong> only when a live connection succeeds; any failed test or invalid key keeps it <strong>Offline</strong>.
+        </div>
+        <div class="api-status" id="apiTestStatus" aria-live="polite"></div>
+      </div>
+      <div class="api-modal-foot">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" id="apiSaveBtn">Save &amp; Verify Connection</button>
+          <button type="button" class="btn btn-outline btn-sm" id="apiTestBtn">Test Connection</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="apiClearBtn">Clear Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="workbench-core.js"></script>
+  <script src="lexicon-data.js"></script>
+  <script src="lexicon-data-pack2.js"></script>
+  <script src="lexicon-v3-data.js"></script>
+  <script src="lexicon-judge.js"></script>
+  <script src="lexicon-engine.js"></script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>

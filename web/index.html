@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Band 7.5+ IELTS Studio — Self-Paced Academic Prep &amp; Context Lexicon</title>
+  <meta name="description" content="100% free, open-source self-paced IELTS Academic workbench: 16 Writing tasks, 5 Reading exams, 5 Listening exams with audio, 10 Speaking sets, and 24 Context Lexicon passages." />
+  <meta property="og:title" content="Band 7.5+ IELTS Studio — Self-Paced Academic Prep &amp; Context Lexicon" />
+  <meta property="og:description" content="Free offline-capable IELTS Academic platform with original exam-calibrated mocks, Context Lexicon studio, and optional local-only BYOK AI Examiner." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    /* Foldable Hub & Lexicon Pillars (Dropdown CSS lives in styles.css SSOT) */
+    .hub-fold {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .hub-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hub-fold > summary::-webkit-details-marker { display: none; }
+    .hub-fold-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hub-fold-title { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 700; color: var(--ink); }
+    .hub-fold-sub { font-size: 0.8rem; color: var(--ink-muted); }
+    .hub-fold-right { display: flex; align-items: center; gap: 8px; }
+    .hub-fold-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .hub-lex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .hub-lex-mini {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hub-lex-mini h4 { font-family: var(--font-serif); font-size: 1.0rem; color: var(--ink); }
+    .hub-lex-mini p { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 6px; }
+    .hub-series-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .hub-series-pill {
+      font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--line-strong); color: var(--ink-soft); text-decoration: none;
+    }
+    .hub-series-pill:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-tint); text-decoration: none; }
+    @media (max-width: 820px) { .hub-lex-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="index"></span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker" data-i18n="hub.hero.kicker">Self-Paced Academic IELTS Platform &bull; Band 7.5+ Target (Min 7.0 Every Module)</div>
+      <h1 data-i18n="hub.hero.title">Band 7.5+ IELTS Studio &amp; Context Lexicon</h1>
+      <p data-i18n="hub.hero.sub">
+        Study one focused lesson at a time with 60-second active recall checks, complete full linked exams offline,
+        and export structured Markdown grading prompts to ChatGPT, Claude, DeepSeek, or Gemini for strict Band 7&rarr;8 feedback.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">5 Full Reading &amp; Listening Mocks</span>
+        <span class="hero-badge">16 Writing Prompts &amp; 10 Speaking Sets</span>
+        <span class="hero-badge">216-Term Context Lexicon</span>
+        <span class="hero-badge" id="hubTotalTime">Logged Time: 0.0 min</span>
+      </div>
+    </section>
+
+    <!-- Smart Continue Studying Banner (populated by learning-studio.js) -->
+    <div id="hubResumeMount"></div>
+
+    <div class="anchor-card" data-i18n-html="hub.anchor">
+      <strong>Why Prioritising Productive Skills Accelerates Band 7.5+:</strong> Across publicly reported global IELTS Academic test-taker performance data, candidates consistently score higher in receptive skills (Reading &amp; Listening) than in productive skills (Writing &amp; Speaking) by roughly 0.5&ndash;1.0 Band. Clearing the Band 7.0 floor in Writing and Speaking while maintaining Band 8.0+ accuracy in Reading and Listening is the most reliable path to Band 7.5+ overall.
+    </div>
+
+    <h2 class="section-title">
+      <span class="sec-left"><span class="sec-num">01</span> <span data-i18n="hub.sec1">Foldable Workspace Pillars</span></span>
+      <span class="progress-chip" id="hubOverallPct">Overall Progress: 0%</span>
+    </h2>
+
+    <!-- Study Path Selector (persisted in ielts_studio_path_v1) -->
+    <div class="study-path-bar" id="studyPathBar">
+      <div class="study-path-lead">
+        <span class="study-path-title" data-i18n="hub.path.title">Choose Your Study Path</span>
+        <span class="study-path-sub" data-i18n="hub.path.sub">Highlights the highest-leverage modules for your current goal (saved locally).</span>
+      </div>
+      <div class="study-path-pills" role="group" aria-label="Study Path Selector">
+        <button type="button" class="study-path-btn active" data-study-path="all" data-i18n="hub.path.all">All-Round Band 7.5+</button>
+        <button type="button" class="study-path-btn" data-study-path="productive" data-i18n="hub.path.productive">Productive Focus (Writing + Speaking)</button>
+        <button type="button" class="study-path-btn" data-study-path="lexicon" data-i18n="hub.path.lexicon">Lexicon &amp; Grammar First</button>
+      </div>
+    </div>
+
+    <!-- Foldable Pillar 1: IELTS Exam Hub (4 Sessions) -->
+    <details class="hub-fold" id="foldExamHub" open>
+      <summary>
+        <div class="hub-fold-left">
+          <span class="ref-drawer-pill">Exam Hub</span>
+          <span class="hub-fold-title">IELTS 4-Session Practice Hub</span>
+          <span class="hub-fold-sub">Writing &bull; Reading &bull; Listening &bull; Speaking</span>
+        </div>
+        <div class="hub-fold-right">
+          <svg class="ref-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </summary>
+      <div class="hub-fold-body">
+        <section class="grid-2" id="moduleGrid">
+      <article class="hub-card mod-card productive" data-mod="writing">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="chain-tag">Productive Core &bull; Task 1 &amp; Task 2<span class="study-path-badge" data-i18n="hub.path.badge">Recommended</span></div>
+            <h3 class="card-title">Writing (Task 1 &amp; Task 2)</h3>
+          </div>
+          <span class="progress-chip" id="stat-writing-pct">0%</span>
+        </div>
+        <p class="card-sub">
+          6 focused Task 1 &amp; Task 2 lessons, 4-Criteria Good vs. Weak Studio, 16 timed prompts, and 6 linked 60-minute Full Exams.
+        </p>
+        <div class="prog-track"><div class="prog-fill" id="bar-writing"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.79rem;color:var(--ink-soft);">
+          <span id="meta-writing">0/6 lessons &bull; 0/16 drafts</span>
+          <div class="hub-card-actions">
+            <a class="btn btn-outline btn-sm" href="writing.html">Learn</a>
+            <a class="btn btn-emerald btn-sm" href="writing.html#practice">Practice &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hub-card mod-card productive" data-mod="speaking">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="chain-tag">Productive Core &bull; Parts 1, 2 &amp; 3<span class="study-path-badge" data-i18n="hub.path.badge">Recommended</span></div>
+            <h3 class="card-title">Speaking (Parts 1, 2 &amp; 3)</h3>
+          </div>
+          <span class="progress-chip" id="stat-speaking-pct">0%</span>
+        </div>
+        <p class="card-sub">
+          5 focused examiner-psychology &amp; Band-ladder lessons, 10 linked Parts 1&ndash;3 Full Exams (14-min flow), and local audio recorder.
+        </p>
+        <div class="prog-track"><div class="prog-fill" id="bar-speaking"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.79rem;color:var(--ink-soft);">
+          <span id="meta-speaking">0/5 lessons &bull; 0/10 mocks</span>
+          <div class="hub-card-actions">
+            <a class="btn btn-outline btn-sm" href="speaking.html">Learn</a>
+            <a class="btn btn-emerald btn-sm" href="speaking.html#practice">Practice &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hub-card mod-card" data-mod="reading">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="chain-tag">Receptive Cushion &bull; 5 Full Exams<span class="study-path-badge" data-i18n="hub.path.badge">Recommended</span></div>
+            <h3 class="card-title">Reading (Academic)</h3>
+          </div>
+          <span class="progress-chip" id="stat-reading-pct">0%</span>
+        </div>
+        <p class="card-sub">
+          5 pacing, question-order &amp; trap-dissection lessons, 5 full 40-question linked 60-minute exams (200 original Qs), plus official IELTS.org portal links.
+        </p>
+        <div class="prog-track"><div class="prog-fill" id="bar-reading"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.79rem;color:var(--ink-soft);">
+          <span id="meta-reading">0/5 lessons &bull; Latest: &mdash;</span>
+          <div class="hub-card-actions">
+            <a class="btn btn-outline btn-sm" href="reading.html">Learn</a>
+            <a class="btn btn-primary btn-sm" href="reading.html#practice">Practice &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="hub-card mod-card" data-mod="listening">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="chain-tag">Receptive Cushion &bull; 5 Full Exams<span class="study-path-badge" data-i18n="hub.path.badge">Recommended</span></div>
+            <h3 class="card-title">Listening (Parts 1&ndash;4)</h3>
+          </div>
+          <span class="progress-chip" id="stat-listening-pct">0%</span>
+        </div>
+        <p class="card-sub">
+          5 time-slicing, map-anchoring &amp; distractor lessons, 5 full 40-question linked exams with 20 offline audio tracks (200 original Qs), plus official IELTS.org portal links.
+        </p>
+        <div class="prog-track"><div class="prog-fill" id="bar-listening"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.79rem;color:var(--ink-soft);">
+          <span id="meta-listening">0/5 lessons &bull; Latest: &mdash;</span>
+          <div class="hub-card-actions">
+            <a class="btn btn-outline btn-sm" href="listening.html">Learn</a>
+            <a class="btn btn-primary btn-sm" href="listening.html#practice">Practice &rarr;</a>
+          </div>
+        </div>
+      </article>
+        </section>
+      </div>
+    </details>
+
+    <!-- Foldable Pillar 2: Context Lexicon & Grammar Studio -->
+    <details class="hub-fold mod-card" id="foldLexiconHub" data-mod="lexicon">
+      <summary>
+        <div class="hub-fold-left">
+          <span class="ref-drawer-pill">Lexicon</span>
+          <span class="hub-fold-title">Context Lexicon &amp; Grammar-in-Action Studio<span class="study-path-badge" data-i18n="hub.path.badge">Recommended</span></span>
+          <span class="hub-fold-sub" id="meta-lexicon">0/216 learned &bull; 0 due &bull; 0 starred</span>
+        </div>
+        <div class="hub-fold-right">
+          <span class="progress-chip" id="stat-lexicon-pct">0%</span>
+          <svg class="ref-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </summary>
+      <div class="hub-fold-body">
+        <div class="prog-track" style="margin-bottom:14px;"><div class="prog-fill" id="bar-lexicon"></div></div>
+        <div class="hub-lex-grid">
+          <div class="hub-lex-mini">
+            <h4>1. Context Studio (24 Passages)</h4>
+            <p>Read connected IELTS, Business/Finance, and Classic book passages in pure English. Dissolve Known terms, archive Learned words, and unlock CN on demand.</p>
+            <div><a class="btn btn-emerald btn-sm" href="lexicon.html">Open Context Studio &rarr;</a></div>
+          </div>
+          <div class="hub-lex-mini">
+            <h4>2. Grammar Spine Lab (216 Frames)</h4>
+            <p>Filter all 216 lexemes across 6 high-frequency IELTS error traps and Core Transfer vs. Topic Specific utility tiers.</p>
+            <div><a class="btn btn-outline btn-sm" href="lexicon.html#grammar">Open Grammar Lab &rarr;</a></div>
+          </div>
+          <div class="hub-lex-mini">
+            <h4>3. Review Hub &amp; Archive (Leitner SRS)</h4>
+            <p>Review learned and starred terms via priority-weighted 5-Box Leitner intervals (1d&rarr;30d), Interleaved Trap Gauntlet, and Active Transfer Sprints.</p>
+            <div><a class="btn btn-outline btn-sm" href="lexicon.html#review">Open Review Hub &rarr;</a></div>
+          </div>
+          <div class="hub-lex-mini">
+            <h4>4. Advanced Grammar (28 Interference Drills)</h4>
+            <p>Train multi-rule complex clauses: Long-Distance Anchors, Colliding Verb-Frame Switchboard, Run-On Clause Surgery, and Dual-Constraint Synthesis.</p>
+            <div><a class="btn btn-outline btn-sm" href="lexicon.html#advanced">Open Advanced Grammar &rarr;</a></div>
+          </div>
+        </div>
+        <div class="hub-series-pills">
+          <a class="hub-series-pill" href="lexicon.html#s1">S1 &bull; Cognition &amp; Tech</a>
+          <a class="hub-series-pill" href="lexicon.html#s2">S2 &bull; Markets &amp; Risk</a>
+          <a class="hub-series-pill" href="lexicon.html#s3">S3 &bull; Industry &amp; Urban</a>
+          <a class="hub-series-pill" href="lexicon.html#s4">S4 &bull; Institutions &amp; Policy</a>
+          <a class="hub-series-pill" href="lexicon.html#s5">S5 &bull; Strategy &amp; Complexity</a>
+          <a class="hub-series-pill" href="lexicon.html#s6">S6 &bull; Mobility, Health &amp; Nuance</a>
+        </div>
+      </div>
+    </details>
+
+    <h2 class="section-title">
+      <span class="sec-left"><span class="sec-num">02</span> <span data-i18n="hub.sec2">Active Weak-Spots &amp; Error Ledger</span></span>
+      <span style="font-family:var(--font-sans);font-size:0.79rem;font-weight:500;color:var(--ink-muted);">Click any status pill to cycle Open &rarr; Monitoring &rarr; Mastered</span>
+    </h2>
+
+    <div id="hubWeakSpotsMount"></div>
+
+    <h2 class="section-title">
+      <span class="sec-left"><span class="sec-num">03</span> <span data-i18n="hub.sec3">Three-Step Study &amp; Grading Loop</span></span>
+    </h2>
+
+    <div class="causal-chain">
+      <div class="chain-step">
+        <div class="chain-tag">Step 1 &bull; Lesson Studio</div>
+        <div class="chain-title">One Focused Lesson + 60s Check</div>
+        <div class="chain-desc">Step through one clean lesson at a time, pass the 60-second active recall check, and open deep reference drawers only when needed.</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-tag">Step 2 &bull; Practice Desk</div>
+        <div class="chain-title">Timed Drills &amp; Focus Mode</div>
+        <div class="chain-desc">Check your Pre-Flight Guardrail rules, switch on Focus Mode for distraction-free timing, and auto-save drafts or auto-grade answers locally.</div>
+      </div>
+      <div class="chain-step accent">
+        <div class="chain-tag">Step 3 &bull; AI Feedback Loop</div>
+        <div class="chain-title">One-Click Grading Prompt</div>
+        <div class="chain-desc">Click <strong>Copy Grading Prompt (ChatGPT / Claude / DeepSeek / Gemini)</strong> or <strong>Download .md Packet</strong> to get strict Band 7&rarr;8 rubric feedback anywhere.</div>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <div class="export-bar-text" data-i18n="hub.export.desc">
+        Export a consolidated summary of all locally saved drafts and scores across all four modules.
+      </div>
+      <div class="export-actions">
+        <button type="button" class="btn btn-emerald btn-sm" id="hubCopyAllBtn" data-i18n="hub.export.copy">Copy All Saved Work</button>
+        <button type="button" class="btn btn-outline btn-sm" id="hubDlAllBtn" data-i18n="hub.export.dl">Download Full .md</button>
+        <button type="button" class="btn btn-danger btn-sm" id="hubResetAllBtn" data-i18n="hub.export.reset">Reset Local Progress</button>
+      </div>
+    </div>
+
+    <!-- Owner Maintenance & Local Data Health Drawer -->
+    <details class="ref-drawer" style="margin-top:20px;">
+      <summary>
+        <span class="ref-drawer-left">
+          <span class="ref-drawer-pill" data-i18n="hub.maint.pill">Maintenance</span>
+          <span data-i18n="hub.maint.title">Workbench Maintenance &amp; Local Data Health</span>
+        </span>
+        <svg class="ref-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="ref-drawer-body" style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">
+        <p style="margin-bottom:8px;"><strong>Local Dependencies &amp; Drift Points:</strong> All progress, drafts, highlights, micro-check passes, weak-spots, fold preferences, optional BYOK AI Judge settings, and 216-term lexicon SRS states are stored locally in browser <code>localStorage</code> (<code>ielts_academic_wb_v1</code>, <code>ielts_academic_hl_v1</code>, <code>ielts_academic_micro_v1</code>, <code>ielts_academic_weakspots_v1</code>, <code>ielts_academic_nav_v1</code>, <code>ielts_academic_lexicon_v1</code>, <code>ielts_lexicon_ai_cfg_v1</code>, <code>ielts_hub_folds_v1</code>). Listening offline tracks live in <code>audio/*.m4a</code>, and the Lexicon V3 corpus &amp; judge live across <code>lexicon-data.js</code>, <code>lexicon-data-pack2.js</code>, <code>lexicon-v3-data.js</code>, and <code>lexicon-judge.js</code>.</p>
+        <p style="margin-bottom:8px;"><strong>Recommended Check Cadence:</strong> Back up your work once per week (or after any graded full mock) via <strong>Download Full .md</strong>.</p>
+        <p><strong>5-Minute Health &amp; Recovery Procedure:</strong> (1) Click <strong>Download Full .md</strong> above to archive all drafts and scores; (2) If a browser update or tab glitch stalls a page, hard-refresh or click <strong>Reset Local Progress</strong> after archiving; (3) Open <code>listening.html#practice</code> and confirm one <code>.m4a</code> track plays cleanly.</p>
+      </div>
+    </details>
+
+    <footer data-shared-footer></footer>
+  </main>
+
+  <script src="workbench-core.js"></script>
+  <script src="learning-studio.js"></script>
+  <script>
+    (function () {
+      const META = {
+        writing: { totalLessons: 6, totalTasks: 16, label: "Writing" },
+        speaking: { totalLessons: 5, totalTasks: 10, label: "Speaking" },
+        reading: { totalLessons: 5, totalTasks: 15, label: "Reading" },
+        listening: { totalLessons: 5, totalTasks: 20, label: "Listening" }
+      };
+
+      function refreshHub() {
+        let sumPct = 0;
+        let totalSec = 0;
+
+        Object.keys(META).forEach(function (mod) {
+          const st = IELTSCore.getModuleStats(mod, META[mod]);
+          sumPct += st.percent;
+          totalSec += st.totalSeconds;
+
+          const pctEl = document.getElementById("stat-" + mod + "-pct");
+          const barEl = document.getElementById("bar-" + mod);
+          const metaEl = document.getElementById("meta-" + mod);
+          if (pctEl) pctEl.textContent = st.percent + "%";
+          if (barEl) barEl.style.width = st.percent + "%";
+          if (metaEl) {
+            if (mod === "reading" || mod === "listening") {
+              const bandStr = st.latestBand ? "Band " + st.latestBand.toFixed(1) : "—";
+              metaEl.textContent = st.lessonsDone + "/" + st.totalLessons + " lessons • " + st.tasksCompleted + "/" + st.totalTasks + " graded • Latest: " + bandStr;
+            } else {
+              metaEl.textContent = st.lessonsDone + "/" + st.totalLessons + " lessons • " + st.tasksTouched + "/" + st.totalTasks + " drafts • " + (st.totalSeconds / 60).toFixed(1) + " min";
+            }
+          }
+        });
+
+        const avgPct = Math.round(sumPct / 4);
+        document.getElementById("hubOverallPct").textContent = "Overall Progress: " + avgPct + "%";
+        document.getElementById("hubTotalTime").textContent = "Logged Time: " + (totalSec / 60).toFixed(1) + " min";
+
+        try {
+          const lexRaw = window.localStorage.getItem("ielts_academic_lexicon_v1");
+          const lex = lexRaw ? JSON.parse(lexRaw) : { status: {}, starred: {}, pinned: {}, srs: {} };
+          const statusMap = (lex && lex.status) || {};
+          const starMap = (lex && (lex.starred || lex.pinned)) || {};
+          const srsMap = (lex && lex.srs) || {};
+          let lexLearned = 0;
+          let lexKnown = 0;
+          let lexStarred = 0;
+          let lexDue = 0;
+          Object.keys(statusMap).forEach(function (k) {
+            if (statusMap[k] === "learned" || statusMap[k] === "active") lexLearned += 1;
+            else if (statusMap[k] === "known") lexKnown += 1;
+          });
+          Object.keys(starMap).forEach(function (k) {
+            if (starMap[k] && statusMap[k] !== "known") lexStarred += 1;
+          });
+          Object.keys(srsMap).forEach(function (k) {
+            if (statusMap[k] === "known") return;
+            const r = srsMap[k];
+            if (r && r.nextDue && new Date(r.nextDue).getTime() <= Date.now()) lexDue += 1;
+          });
+          const denom = Math.max(1, 216 - lexKnown);
+          const lexPct = Math.min(100, Math.round((lexLearned / denom) * 100));
+          const lPctEl = document.getElementById("stat-lexicon-pct");
+          const lBarEl = document.getElementById("bar-lexicon");
+          const lMetaEl = document.getElementById("meta-lexicon");
+          if (lPctEl) lPctEl.textContent = lexPct + "%";
+          if (lBarEl) lBarEl.style.width = lexPct + "%";
+          if (lMetaEl) {
+            lMetaEl.textContent = lexLearned + "/" + denom + " learned • " + lexDue + " due • " + lexStarred + " starred" + (lexKnown ? (" • " + lexKnown + " known") : "");
+          }
+        } catch (e) {}
+
+        // Persisted fold states (topbar dropdowns handled by workbench-core.js SSOT)
+        if (!window.__hubFoldBound) {
+          window.__hubFoldBound = true;
+          try {
+            const fKey = "ielts_hub_folds_v1";
+            const savedFolds = JSON.parse(window.localStorage.getItem(fKey) || "null");
+            const examFold = document.getElementById("foldExamHub");
+            const lexFold = document.getElementById("foldLexiconHub");
+            if (savedFolds && examFold && typeof savedFolds.exam === "boolean") examFold.open = savedFolds.exam;
+            if (savedFolds && lexFold && typeof savedFolds.lex === "boolean") lexFold.open = savedFolds.lex;
+            function persistFolds() {
+              try {
+                window.localStorage.setItem(fKey, JSON.stringify({
+                  exam: examFold ? examFold.open : true,
+                  lex: lexFold ? lexFold.open : false
+                }));
+              } catch (e) {}
+            }
+            if (examFold) examFold.addEventListener("toggle", persistFolds);
+            if (lexFold) lexFold.addEventListener("toggle", persistFolds);
+          } catch (e) {}
+        }
+      }
+
+      function buildConsolidatedExport() {
+        const state = IELTSCore.loadState();
+        const items = [];
+        let totalSec = 0;
+
+        ["writing", "speaking", "reading", "listening"].forEach(function (mod) {
+          const mState = state.modules[mod] || { tasks: {} };
+          Object.keys(mState.tasks).forEach(function (tid) {
+            const t = mState.tasks[tid];
+            if (!t) return;
+            totalSec += Number(t.elapsedSeconds) || 0;
+            items.push({
+              id: mod + ":" + tid,
+              title: META[mod].label + " — " + (t.title || tid),
+              taskType: t.taskType || META[mod].label,
+              timeSpentSec: t.elapsedSeconds || 0,
+              wordCount: typeof t.wordCount === "number" ? t.wordCount : undefined,
+              userAnswer: t.answer || undefined,
+              objectiveSummary: t.objectiveResult
+                ? ("Raw Score: " + t.objectiveResult.correct + "/" + t.objectiveResult.total + " | Estimated Band: " + t.objectiveResult.band.toFixed(1))
+                : undefined,
+              missedItems: (t.objectiveResult && t.objectiveResult.missedItems) || undefined
+            });
+          });
+        });
+
+        return IELTSCore.buildExportMarkdown({
+          module: "All Modules",
+          scopeLabel: "Consolidated Hub Export",
+          elapsedSeconds: totalSec,
+          items: items.length ? items : [{ title: "No tasks saved yet", userAnswer: "Complete at least one task in any module workbench before exporting." }]
+        });
+      }
+
+      document.getElementById("hubCopyAllBtn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildConsolidatedExport(), this);
+      });
+
+      document.getElementById("hubDlAllBtn").addEventListener("click", function () {
+        IELTSCore.downloadMarkdown("ielts_workbench_all_modules.md", buildConsolidatedExport());
+      });
+
+      document.getElementById("hubResetAllBtn").addEventListener("click", function () {
+        if (window.confirm("Reset all saved drafts, timers, checklists, and scores across all 4 modules?")) {
+          IELTSCore.resetAll();
+          /* Study Path Selector (ielts_studio_path_v1) */
+      var PATH_KEY = "ielts_studio_path_v1";
+      var PATH_MAP = {
+        all: ["writing", "speaking", "reading", "listening"],
+        productive: ["writing", "speaking"],
+        lexicon: ["lexicon", "writing"]
+      };
+      function applyStudyPath(pathId, shouldPersist) {
+        var key = PATH_MAP[pathId] ? pathId : "all";
+        if (shouldPersist) {
+          try { window.localStorage.setItem(PATH_KEY, key); } catch (e) {}
+        }
+        document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-study-path") === key);
+        });
+        var targets = PATH_MAP[key];
+        document.querySelectorAll(".mod-card[data-mod]").forEach(function (card) {
+          var mod = card.getAttribute("data-mod");
+          card.classList.toggle("is-recommended-path", targets.indexOf(mod) !== -1);
+        });
+        var lexFold = document.getElementById("foldLexiconHub");
+        if (lexFold && key === "lexicon") lexFold.open = true;
+      }
+      document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyStudyPath(btn.getAttribute("data-study-path"), true);
+        });
+      });
+      var savedPath = "all";
+      try { savedPath = window.localStorage.getItem(PATH_KEY) || "all"; } catch (e) {}
+      applyStudyPath(savedPath, false);
+
+      refreshHub();
+          IELTSCore.toast("All local workbench progress has been reset.");
+        }
+      });
+
+      /* Study Path Selector (ielts_studio_path_v1) */
+      var PATH_KEY = "ielts_studio_path_v1";
+      var PATH_MAP = {
+        all: ["writing", "speaking", "reading", "listening"],
+        productive: ["writing", "speaking"],
+        lexicon: ["lexicon", "writing"]
+      };
+      function applyStudyPath(pathId, shouldPersist) {
+        var key = PATH_MAP[pathId] ? pathId : "all";
+        if (shouldPersist) {
+          try { window.localStorage.setItem(PATH_KEY, key); } catch (e) {}
+        }
+        document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-study-path") === key);
+        });
+        var targets = PATH_MAP[key];
+        document.querySelectorAll(".mod-card[data-mod]").forEach(function (card) {
+          var mod = card.getAttribute("data-mod");
+          card.classList.toggle("is-recommended-path", targets.indexOf(mod) !== -1);
+        });
+        var lexFold = document.getElementById("foldLexiconHub");
+        if (lexFold && key === "lexicon") lexFold.open = true;
+      }
+      document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyStudyPath(btn.getAttribute("data-study-path"), true);
+        });
+      });
+      var savedPath = "all";
+      try { savedPath = window.localStorage.getItem(PATH_KEY) || "all"; } catch (e) {}
+      applyStudyPath(savedPath, false);
+
+      refreshHub();
+    })();
+  </script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>

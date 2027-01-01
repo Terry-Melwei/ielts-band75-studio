@@ -1,0 +1,30 @@
+name: Cleanroom & Unit Audit CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run cleanroom, syntax, audio & zero-PII audit
+        run: python3 scripts/audit_cleanroom.py
+
+      - name: Run Phase 2 unit tests
+        run: node scripts/test_phase2.mjs

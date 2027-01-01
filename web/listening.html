@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listening (Parts 1–4) — Band 7.5+ IELTS Studio</title>
+  <meta name="description" content="IELTS Academic Listening Studio: 5 full 40-question original exams with 20 multi-accent audio tracks, transcripts, distractor diagnostics, and auto-scoring." />
+  <meta property="og:title" content="Listening (Parts 1–4) — Band 7.5+ IELTS Studio" />
+  <meta property="og:description" content="Practice 5 original 40-question IELTS Listening exams with built-in multi-accent audio, speed controls, and automatic trap tracking." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    /* Module-scoped visual extensions for Listening */
+    .speed-group { display: inline-flex; gap: 4px; align-items: center; }
+    .speed-btn {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-soft);
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .speed-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .speed-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+    .audio-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .audio-file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .resource-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .transcript-drawer {
+      margin-top: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .transcript-drawer summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .transcript-drawer summary::-webkit-details-marker { display: none; }
+    .transcript-body {
+      padding: 16px 20px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      max-height: 460px;
+      overflow-y: auto;
+      border-top: 1px solid var(--line);
+    }
+    .transcript-body h4 {
+      font-family: var(--font-serif);
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin: 14px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .transcript-body h4:first-child { margin-top: 0; }
+    .transcript-body p { margin-bottom: 8px; color: var(--ink); }
+    .transcript-mark {
+      background: #FEF3C7;
+      color: #78350F;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .audit-table th, .audit-table td { text-align: center; }
+    .audit-table th:first-child, .audit-table td:first-child { text-align: left; font-weight: 700; color: var(--navy); }
+    .audit-table input[type="radio"] { accent-color: var(--emerald); cursor: pointer; transform: scale(1.1); }
+
+    .form-sheet {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 0.95rem;
+      line-height: 1.58;
+    }
+    .form-sheet h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--emerald-dark);
+      margin: 12px 0 6px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
+    }
+    .form-sheet h4:first-child { margin-top: 0; }
+    .form-static-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.94rem;
+    }
+    .form-static-row span:first-child { color: var(--ink-soft); font-weight: 600; }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--canvas);
+      font-size: 0.95rem;
+      line-height: 1.56;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .mcq-option:hover { border-color: var(--emerald-border); background: var(--emerald-tint); }
+    .mcq-option input { margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+    .mcq-option.opt-correct { border-color: var(--emerald); background: var(--emerald-tint); font-weight: 600; }
+    .mcq-option.opt-wrong { border-color: var(--crimson-border); background: var(--crimson-bg); }
+    .mcq-letter { font-family: var(--font-mono); font-weight: 800; color: var(--navy); min-width: 18px; }
+
+    .q-select {
+      padding: 7px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      background: var(--white);
+      color: var(--ink);
+      min-width: 190px;
+    }
+    .q-select:focus { outline: none; border-color: var(--emerald); }
+
+    .note-group-head {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 14px 0 10px;
+    }
+    .note-group-head:first-child { margin-top: 0; }
+    .note-static {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      padding: 4px 12px 6px;
+      font-style: italic;
+    }
+
+    .map-box rect { transition: fill 0.2s ease, stroke 0.2s ease; }
+    .map-box.state-ok rect { fill: #D1FAE5; stroke: #0F513A; stroke-width: 2; }
+    .map-box.state-bad rect { fill: #E5E7EB; stroke: #4B5563; stroke-width: 2; }
+    .map-box.state-key rect { fill: #F7F5EF; stroke: #6B7280; stroke-width: 2; }
+
+    .part-pane { display: none; }
+    .part-pane.active { display: block; animation: fadeIn 0.18s ease; }
+
+    .score-mini-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .score-mini {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+    }
+    .score-mini strong { color: var(--ink); }
+
+    .dir-pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hint-details {
+      margin-top: 10px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 7px;
+      background: var(--canvas);
+      padding: 8px 12px;
+      font-size: 0.83rem;
+    }
+    .hint-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .action-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .part-score-badge {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background: var(--emerald-tint);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .acronym-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .acronym-tag {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .acronym-tag strong { color: var(--navy); font-family: var(--font-mono); }
+
+    @media (max-width: 960px) {
+      .audio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="listening"></span>
+      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
+    </div>
+  </nav>
+
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Listening Workbench Modes">
+        <button type="button" class="mode-tab active" id="tab-masterclass" data-mode="masterclass" role="tab" aria-selected="true">1. Learn &mdash; Lesson Studio</button>
+        <button type="button" class="mode-tab" id="tab-practice" data-mode="practice" role="tab" aria-selected="false">2. Practice &mdash; Timed Desk</button>
+      </div>
+      <div class="mode-meta">
+        <span class="progress-chip" id="chipLessons">Lessons: 0/5</span>
+        <span class="progress-chip" id="chipGraded">Graded: 0/20</span>
+        <span class="progress-chip" id="chipLatestBand">Latest Band: &mdash;</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Receptive Cushion &bull; IELTS Listening &bull; 5 Full Linked Exams</div>
+      <h1>Listening Studio (Parts 1&ndash;4)</h1>
+      <p>
+        Build a reliable Band 8.0+ (35+/40) cushion: master single-play time-slicing, map anchoring, and distractor elimination in Lesson Studio, then practice 5 full 40-question linked exams (200 original questions + 20 offline audio tracks).
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">30 min Audio (Played ONCE)</span>
+        <span class="hero-badge">+10m Paper / +2m CBT Review</span>
+        <span class="hero-badge">200 Auto-Graded Questions</span>
+        <span class="hero-badge">Target: 35+/40 (Band 8.0+)</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODE 1: 1. WORKSHOP MASTERCLASS                                     -->
+    <!-- =================================================================== -->
+    <section id="panel-masterclass" class="mode-panel active" aria-labelledby="tab-masterclass">
+
+      <!-- LESSON 1 -->
+      <h2 class="section-title" id="lesson-1">
+        <span class="sec-left"><span class="sec-num">L1</span> Format, Scoring &amp; 4-Part Escalation</span>
+        <label class="lesson-done-label"><input type="checkbox" data-lesson-id="l1" /> Mark L1 complete</label>
+      </h2>
+
+      <div class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> IELTS Listening gives you one single playback across four escalating recordings
+          (from everyday booking calls to a university lecture), so knowing where the marks come from and how the 30-minute
+          clock ends turns passive hearing into disciplined point collection.
+        </div>
+
+        <div class="acronym-strip" aria-label="First-use acronym guide">
+          <span class="acronym-tag"><strong>AC / GT</strong> = Academic / General Training (identical Listening paper)</span>
+          <span class="acronym-tag"><strong>PBT</strong> = Paper-Based Test (+10 min transfer)</span>
+          <span class="acronym-tag"><strong>CBT</strong> = Computer-Based Test (+2 min review)</span>
+          <span class="acronym-tag"><strong>MCQ</strong> = Multiple-Choice Question</span>
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">09:00 / 09:30 AM</div>
+            <div class="chain-title">First Test of Exam Day</div>
+            <div class="chain-desc">Starts sharp before Reading and Writing. No repeat button: every recording plays <strong>once only</strong>.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">30 Minutes</div>
+            <div class="chain-title">4 Recordings &bull; 40 Items</div>
+            <div class="chain-desc">10 questions per part. Social transactional &rarr; social monologue &rarr; academic dialogue &rarr; academic lecture.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">End Buffer</div>
+            <div class="chain-title">+10 min (PBT) / +2 min (CBT)</div>
+            <div class="chain-desc">Paper takers copy from Question Booklet to Answer Sheet; only the Answer Sheet is marked. Computer takers get just 2 minutes to check.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Scoring Rule</div>
+            <div class="chain-title">1 Mark Each &bull; 0 Penalty</div>
+            <div class="chain-desc">30/40 = Band 7.0; <strong>35/40 = Band 8.0</strong>. Exact spelling and grammar required—wrong answers never deduct marks.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 class="card-title" style="margin-bottom:8px;">The 4-Part Escalation Structure</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Content Domain</th>
+                  <th>Speakers</th>
+                  <th>Typical Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Part 1</strong></td>
+                  <td>Social needs</td>
+                  <td>2 speakers (dialogue)</td>
+                  <td>Bookings, surveys, names, postcodes, prices, spelled proper nouns</td>
+                </tr>
+                <tr>
+                  <td><strong>Part 2</strong></td>
+                  <td>Social needs</td>
+                  <td>1 speaker (monologue)</td>
+                  <td>Guided tours, facilities, campus/park maps, opening hours</td>
+                </tr>
+                <tr>
+                  <td><strong>Part 3</strong></td>
+                  <td>Educational / Training</td>
+                  <td>2&ndash;4 speakers</td>
+                  <td>Student assignments, tutor feedback, agreement &amp; attitude</td>
+                </tr>
+                <tr>
+                  <td><strong>Part 4</strong></td>
+                  <td>Educational / Training</td>
+                  <td>1 speaker (lecture)</td>
+                  <td>University-level talk, signposts, abstract academic vocabulary</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="card-sub" style="margin-top:6px;">
+              <strong>Global Benchmark Context:</strong> Across publicly reported IELTS Academic performance data, Listening consistently serves as a high-ROI receptive cushion alongside Reading. Target <strong>35+/40 (Band 8.0+)</strong> to anchor a 7.5+ overall score.
+            </p>
+          </div>
+          <div>
+            <h3 class="card-title" style="margin-bottom:8px;">Official Raw-Score-to-Band Benchmarks</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Raw Score (/40)</th>
+                  <th>Band Score</th>
+                  <th>Strategic Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>16 / 40</strong></td><td><strong>5.0</strong></td><td>Standard benchmark</td></tr>
+                <tr><td><strong>19 / 40</strong></td><td>5.5</td><td>Intermediate scale step</td></tr>
+                <tr><td><strong>23 / 40</strong></td><td><strong>6.0</strong></td><td>Standard benchmark</td></tr>
+                <tr><td><strong>27 / 40</strong></td><td>6.5</td><td>Below 7.0 floor</td></tr>
+                <tr><td><strong>30 / 40</strong></td><td><strong>7.0</strong></td><td>Minimum target floor</td></tr>
+                <tr><td><strong>32 / 40</strong></td><td>7.5</td><td>Strong, thin error margin</td></tr>
+                <tr><td><strong>35 / 40</strong></td><td><strong>8.0</strong></td><td>Target receptive cushion</td></tr>
+                <tr><td><strong>37 / 40</strong></td><td>8.5</td><td>High-buffer excellence</td></tr>
+                <tr><td><strong>39&ndash;40 / 40</strong></td><td>9.0</td><td>Near-zero unforced errors</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="card-title" style="margin:18px 0 6px;">Searchable Band 7 (30/40) vs. Band 8+ (35+/40) Diagnostic Matrix</h3>
+        <p class="card-sub" style="margin-bottom:8px;">Filter by keyword (e.g., <em>spelling</em>, <em>map</em>, <em>distractor</em>, <em>plural</em>, <em>Part 3</em>, <em>signpost</em>, <em>word limit</em>).</p>
+        <input type="search" class="search-input" data-filter-table="bandTable" placeholder="Search Band 7 vs. Band 8 diagnostics..." aria-label="Search Band 7 vs Band 8 diagnostics" />
+        <table class="data-table" id="bandTable">
+          <thead>
+            <tr>
+              <th style="width:18%;">Skill / Criterion</th>
+              <th style="width:26%;">Typical Band 7 (30/40) Leak</th>
+              <th style="width:28%;">Band 8+ (35+/40) Execution</th>
+              <th style="width:28%;">Exact Exam Rule / Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pre-Listening Pacing</strong></td>
+              <td>Uses end-of-part pause to re-read past answers; hits Part 3 cold.</td>
+              <td>Predicts word class, grammar, and synonyms before audio starts.</td>
+              <td>Never read a question for the first time while the speaker is talking.</td>
+            </tr>
+            <tr>
+              <td><strong>Single-Play Recovery</strong></td>
+              <td>Freezes for 10 seconds on a missed gap and drops Q+1 and Q+2.</td>
+              <td>Tracks <strong>2 questions simultaneously</strong>; drops missed items immediately.</td>
+              <td>One missed mark is recoverable; a 3-question panic chain kills Band 8.</td>
+            </tr>
+            <tr>
+              <td><strong>Distractor Rejection (P1&ndash;P3)</strong></td>
+              <td>Writes the first plausible noun, time, price, or option mentioned.</td>
+              <td>Waits for self-corrections (<em>"actually"</em>, <em>"used to be"</em>, <em>"instead"</em>).</td>
+              <td>Cross out eliminated MCQ options live while the speaker rules them out.</td>
+            </tr>
+            <tr>
+              <td><strong>Spelling &amp; Dictation (P1/P4)</strong></td>
+              <td>Loses 1&ndash;2 marks on confusable letter pairs or rushed transfers.</td>
+              <td>Zero unforced spelling errors; verifies <code>J/G, P/B, I/E, L/R, S/X</code>.</td>
+              <td>Both UK &amp; US spellings accepted, but any misspelling scores <strong>0</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Plural &amp; Grammar Fit (P1/P4)</strong></td>
+              <td>Writes singular <em>window</em> or <em>machine</em> when verb says <em>were</em>.</td>
+              <td>Checks sentence grammar around every blank during transfer/review.</td>
+              <td>Missing plural <code>-s</code> (<em>platforms, machines, windows</em>) = <strong>0</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Word-Limit Shifts</strong></td>
+              <td>Carries <em>TWO WORDS</em> habit into a <em>ONE WORD ONLY</em> block.</td>
+              <td>Circles the exact cap at the top of every question block.</td>
+              <td>Exceeding the cap by even one word or number = <strong>0</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Currency &amp; Numbers (P1)</strong></td>
+              <td>Drops decimals or duplicates the printed <code>&pound;</code> sign inconsistently.</td>
+              <td>Reads form context (<code>&pound;_____</code>), logs clean decimals (<code>23.70</code>).</td>
+              <td>Master English currencies (<code>$, &pound;, &euro;</code>) and spoken <em>double/oh</em> digits.</td>
+            </tr>
+            <tr>
+              <td><strong>Map Orientation (P2)</strong></td>
+              <td>Confuses viewer's left/right when speaker walks south from North gate.</td>
+              <td>Locks compass (N/S/E/W) and starting landmark before audio begins.</td>
+              <td>Trace the route with your pen/cursor as the speaker names fixed buildings.</td>
+            </tr>
+            <tr>
+              <td><strong>Speaker Attribution (P3)</strong></td>
+              <td>Matches a topic to whoever mentions it first, missing polite handoffs.</td>
+              <td>Tracks who <em>agrees</em> to take the task and reads intonation cues.</td>
+              <td>If voices blur, stay locked to strict question order—never panic.</td>
+            </tr>
+            <tr>
+              <td><strong>Lecture Signposts (P4)</strong></td>
+              <td>Tries to understand every technical word and misses the gap cue.</td>
+              <td>Listens for transitions (<em>"Before this"</em>, <em>"In fact"</em>, <em>"Another development"</em>).</td>
+              <td>7 official types appear (MCQ, short-answer, gap-fill, notes/table, diagram/map, classification, matching).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="trap-banner">
+          <strong>Paper vs. Computer Trap:</strong> On the Paper-Based Test, room speakers can sound less sharp than headphones,
+          so protect your <strong>10-minute transfer window</strong> to verify legibility and spelling. On the Computer-Based Test,
+          earphones give crystal-clear audio, <em>but</em> you get only <strong>2 minutes</strong> at the end—you must type clean
+          answers live and obey every changing word-count instruction on the first pass.
+        </div>
+      </div>
+
+      <div class="worked-card">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div>
+            <div class="chain-tag">Worked Example &bull; Part Classification</div>
+            <h3 class="card-title">Quick Check: Which Part (1&ndash;4) Would Each Recording Appear In?</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm local-reveal-btn">Show / Hide Solution</button>
+        </div>
+        <p class="card-sub">Predict the part number before revealing the standard IELTS classification.</p>
+        <ol style="margin:10px 0 0 20px;font-size:0.88rem;line-height:1.8;">
+          <li>A discussion between a university lecturer and a student about an essay the student has written.</li>
+          <li>A recorded message about an art gallery, giving details of special attractions and opening times.</li>
+          <li>A phone call to a shop from a man complaining about something he bought there.</li>
+          <li>A talk by a lecturer about how the environment is being affected by industry.</li>
+          <li>A talk on local radio giving information about changes in public transport.</li>
+          <li>A speech by a visiting professor on the effects of technology on museum design.</li>
+        </ol>
+        <div class="solution-reveal">
+          <div class="grid-3" style="font-size:0.84rem;">
+            <div><strong>1 &rarr; Part 3</strong> (academic multi-speaker)</div>
+            <div><strong>2 &rarr; Part 2</strong> (social monologue)</div>
+            <div><strong>3 &rarr; Part 1</strong> (social transactional call)</div>
+            <div><strong>4 &rarr; Part 4</strong> (academic lecture)</div>
+            <div><strong>5 &rarr; Part 2</strong> (public info monologue)</div>
+            <div><strong>6 &rarr; Part 4</strong> (academic lecture)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 2 -->
+      <h2 class="section-title" id="lesson-2">
+        <span class="sec-left"><span class="sec-num">L2</span> Band 9 Time-Slicing &amp; Prediction Protocol</span>
+        <label class="lesson-done-label"><input type="checkbox" data-lesson-id="l2" /> Mark L2 complete</label>
+      </h2>
+
+      <div class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> The IELTS Listening test feels hard not because the English is obscure, but because
+          it forces you to <strong>listen, read, and write at the same time</strong>—managing every spare second before the
+          audio starts eliminates cognitive overload.
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Phase 1 &bull; Pre-Listening</div>
+            <div class="chain-title">Predict Before Audio Plays</div>
+            <div class="chain-desc">Use the pre-audio pause &amp; end-of-part check time to read ahead. Predict <strong>word class</strong> (noun/verb/adj/number), singular/plural, and likely <strong>synonyms</strong>.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Phase 2 &bull; Live Audio</div>
+            <div class="chain-title">Track 2 Questions at Once</div>
+            <div class="chain-desc">Keep eyes on the current question <em>and</em> the next question. If a gap slips past, drop it immediately so you never miss the following 2&ndash;3 marks.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Phase 3 &bull; MCQs</div>
+            <div class="chain-title">Cross Out Eliminated Options</div>
+            <div class="chain-desc">Strike out wrong choices the instant you hear them contradicted—don't keep 3 options juggling in working memory.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Phase 4 &bull; Zero Blanks</div>
+            <div class="chain-title">Always Make an Educated Guess</div>
+            <div class="chain-desc">Zero negative marking. A blank guarantees 0; a context-matched guess preserves upside.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Phase 5 &bull; Precision</div>
+            <div class="chain-title">Spelling &amp; Grammar Audit</div>
+            <div class="chain-desc">Check plural <code>-s</code>, word-count caps, UK/US consistency, <code>J/G, P/B, I/E, L/R, S/X</code>, and currencies (<code>$, &pound;, &euro;</code>).</div>
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Band 6&ndash;7 Habit &bull; Reactive Listening</div>
+            During the 30-second end-of-Part-1 check time, you stare at Q1&ndash;10 wondering if you heard Q4 right. Part 2 begins;
+            you read Q11 for the first time while the speaker is already describing Q12. A tricky gap freezes you, costing Q13 too.
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 9 Habit &bull; Proactive Time-Slicing</div>
+            You transfer/verify Q1&ndash;10 during the final 10-minute buffer (or live on CBT), using every mid-test pause to scan
+            <strong>ahead</strong>. For Q31&ndash;40, you mark <em>[noun]</em>, <em>[plural]</em>, or <em>[adj]</em> next to blanks before
+            a single word is spoken, and track Q_n + Q_n+1 continuously.
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="worked-card" style="margin-bottom:0;">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div>
+                <div class="chain-tag">Active Recall Checklist</div>
+                <h3 class="card-title">Band 9 Listening Execution Checklist</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm local-reveal-btn">Show / Hide Solution</button>
+            </div>
+            <p class="card-sub">Recall the core execution rules before revealing the checklist key.</p>
+            <ul style="margin:8px 0 0 18px;font-size:0.84rem;line-height:1.7;">
+              <li>CBT advantage vs. PBT disadvantage?</li>
+              <li>Hard because you listen, _____ and write at once.</li>
+              <li>Manage your seconds in a _____ way; use pause time to the _____.</li>
+              <li>T/F: Revise immediately at end of part? / Keep eye only on 1 question?</li>
+              <li>US spelling penalty? / What to do on an unknown answer?</li>
+            </ul>
+            <div class="solution-reveal" style="font-size:0.83rem;">
+              <p><strong>Q1&ndash;6:</strong> <code>earphones</code> (CBT) vs. <code>speakers</code> (PBT); listen, <strong><code>read</code></strong>, and write; manage seconds in a <strong><code>precise</code></strong> way; reading live makes you <strong><code>miss</code></strong> it; use pauses to the <strong><code>maximum</code></strong>.</p>
+              <p style="margin-top:6px;"><strong>Q7&ndash;11 (T/F):</strong> Q7 <strong>F</strong> (read ahead instead) &bull; Q8 <strong>F</strong> (track next question too) &bull; Q9 <strong>T</strong> (key words) &bull; Q10 <strong>T</strong> (cross out wrong options live) &bull; Q11 <strong>F</strong> (write exact words/numbers required, not arbitrary letters).</p>
+              <p style="margin-top:6px;"><strong>Q12&ndash;15:</strong> Make a guess &bull; Predict kind of word &bull; Nothing—both UK &amp; US spellings accepted &bull; Note directions &amp; starting point on maps.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;background:var(--canvas);">
+            <h3 class="card-title" style="margin-bottom:8px;">High-Risk Letter Pairs &amp; Format Precision</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Category</th><th>Watch Out For</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Letter Pairs</strong></td>
+                  <td><code>J / G</code> &bull; <code>P / B</code> &bull; <code>I / E</code> &bull; <code>L / R</code> &bull; <code>S / X</code></td>
+                  <td>Dictated surnames: <em>G-A-L-L-A-G-H-E-R</em> (check double <code>L</code> &amp; silent <code>G-H</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Currencies</strong></td>
+                  <td><code>$</code> (dollar) &bull; <code>&pound;</code> (pound) &bull; <code>&euro;</code> (euro)</td>
+                  <td>Printed <code>&pound;_____</code> &rarr; enter <code>38</code> or <code>23.70</code> cleanly</td>
+                </tr>
+                <tr>
+                  <td><strong>Word Caps</strong></td>
+                  <td><em>ONE WORD ONLY</em> vs. <em>ONE WORD AND/OR A NUMBER</em> vs. <em>NO MORE THAN THREE WORDS</em></td>
+                  <td>If you think you need 4 words on a 3-word cap, your answer is wrong.</td>
+                </tr>
+                <tr>
+                  <td><strong>Spelling Policy</strong></td>
+                  <td>UK &amp; US both accepted; zero tolerance for typos</td>
+                  <td><em>colour / color</em> OK &bull; <em>journalist</em> misspelled = 0 marks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trap-banner">
+          <strong>Biggest Band 7&rarr;8 Leak:</strong> Do not waste the 30-second pause at the end of Part 1, 2, or 3 double-checking
+          answers you already wrote down. Use that time to read <strong>ahead</strong> into the next part—your final review
+          window handles spelling and grammar polish.
+        </div>
+      </div>
+
+      <!-- LESSON 3 -->
+      <h2 class="section-title" id="lesson-3">
+        <span class="sec-left"><span class="sec-num">L3</span> Part 2 Map Strategy (Harbourview Arboretum Visual Guide)</span>
+        <label class="lesson-done-label"><input type="checkbox" data-lesson-id="l3" /> Mark L3 complete</label>
+      </h2>
+
+      <div class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Map labeling fails when you try to visualize the whole park at once—instead, anchor
+          your eyes on the <strong>compass (N/S/E/W)</strong> and <strong>fixed landmarks</strong> before audio begins, then
+          move your pen step-by-step along every named path.
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Step 1 &bull; Orient</div>
+            <div class="chain-title">Lock Compass &amp; Gates</div>
+            <div class="chain-desc">Spot <strong>N / S / E / W</strong>, <em>North gate</em>, and <em>South gate</em>. Notice which side you are entering from so left/right flips never catch you.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Step 2 &bull; Anchor</div>
+            <div class="chain-title">Read Fixed Landmarks</div>
+            <div class="chain-desc">Say silently where <em>Alpine Rockery</em> (NW), <em>Timber Pavilion</em> (NE), <em>Central Pond</em> (center), and <em>Coastal Promenade</em> (SE) sit relative to boxes A&ndash;H.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Step 3 &bull; Filter</div>
+            <div class="chain-title">Ignore "Used To Be" Traps</div>
+            <div class="chain-desc">Speakers frequently mention a facility's <em>old</em> location before revealing its <em>new</em> one. Commit only after the contrast completes.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="exhibit-card" style="margin:0;">
+            <div class="exhibit-head">
+              <span class="exhibit-title">Exhibit: Harbourview Botanical Arboretum Map (Orientation Guide)</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" id="toggleL3KeyBtn">Highlight Q11&ndash;16 Keys</button>
+                <button type="button" class="btn btn-primary btn-sm" id="zoomL3MapBtn">Zoom</button>
+              </div>
+            </div>
+            <div class="exhibit-body" id="l3MapMount"></div>
+            <p class="card-sub" style="margin-top:8px;">
+              Notice the two unmentioned distractor boxes on this map—every real IELTS map includes extra letters so elimination alone never hands away the last answer.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="card-title" style="margin-bottom:8px;">Part 2 Directional Language Bank</h3>
+            <table class="data-table">
+              <thead>
+                <tr><th>Cue Phrase (from Transcript)</th><th>Exact Spatial Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="dir-pill">looking out over the lake</span></td><td>Immediately facing the water edge (adjacent box)</td></tr>
+                <tr><td><span class="dir-pill">in the corner of your map</span></td><td>Outer quadrant edge (check NE/NW/SE/SW)</td></tr>
+                <tr><td><span class="dir-pill">used to be behind... but now</span></td><td>Ignore the first landmark; lock onto the <strong>new</strong> zone</td></tr>
+                <tr><td><span class="dir-pill">between boundary and path</span></td><td>Outer strip hugging the park fence/wall</td></tr>
+                <tr><td><span class="dir-pill">right of the path from South gate</span></td><td>Stand at South gate facing <strong>North</strong>; look East</td></tr>
+                <tr><td><span class="dir-pill">a bit hidden in the trees</span></td><td>Placed inside or between the tree icons</td></tr>
+                <tr><td><span class="dir-pill">little path that leads off</span></td><td>Side spur branching away from the main loop</td></tr>
+                <tr><td><span class="dir-pill">on a bend... east side of lake</span></td><td>Inside/beside the sharp turn on the right flank</td></tr>
+              </tbody>
+            </table>
+
+            <div class="trap-banner" style="margin-bottom:0;">
+              <strong>Perspective Flip Trap:</strong> When walking north from <em>South Gate</em>, <em>Coastal Promenade</em> and box <strong>H</strong>
+              are on your <strong>right</strong> (East). Also watch relocation traps: the speaker says the Seed Vault <em>"used to sit near the main entrance"</em>
+              before moving it to the far north-east corner (Box <strong>C</strong>)!
+            </div>
+          </div>
+        </div>
+
+        <div class="worked-card" style="margin-top:16px;margin-bottom:0;">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <div class="chain-tag">Worked Spatial Autopsy &bull; Part 2 Map Orientation</div>
+              <h3 class="card-title">Harbourview Arboretum Q11&ndash;16 Anchors</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm local-reveal-btn">Show / Hide Solution</button>
+          </div>
+          <p class="card-sub">Match each facility to its lettered box using the spatial cues before revealing the verified anchors.</p>
+          <div class="solution-reveal">
+            <table class="data-table">
+              <thead>
+                <tr><th>Q#</th><th>Facility</th><th>Key</th><th>Spatial Anchor Cue</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Q11</strong></td><td>Orchid Conservatory</td><td><strong>B</strong></td><td><em>"all the way up to the north-west corner beside the Alpine Rockery"</em></td></tr>
+                <tr><td><strong>Q12</strong></td><td>Seed Vault</td><td><strong>C</strong></td><td><em>"used to sit near the main entrance... relocated to the far north-east corner, directly behind the Timber Pavilion"</em></td></tr>
+                <tr><td><strong>Q13</strong></td><td>Bamboo Grove</td><td><strong>A</strong></td><td><em>"directly west of the Central Pond, right along the West Walk"</em></td></tr>
+                <tr><td><strong>Q14</strong></td><td>Sensory Garden</td><td><strong>H</strong></td><td><em>"from the South Gate, turn right immediately and walk to the south-east corner overlooking the Coastal Promenade"</em></td></tr>
+                <tr><td><strong>Q15</strong></td><td>Botanist Studio</td><td><strong>F</strong></td><td><em>"eastern side of the grounds—just south of the Timber Pavilion and directly east of the Central Pond"</em></td></tr>
+                <tr><td><strong>Q16</strong></td><td>Plant Nursery</td><td><strong>G</strong></td><td><em>"as soon as you step inside the South Gate, immediately on your left on the south-west side"</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 4 -->
+      <h2 class="section-title" id="lesson-4">
+        <span class="sec-left"><span class="sec-num">L4</span> Part 3 &amp; Part 4 Distractor Autopsy</span>
+        <label class="lesson-done-label"><input type="checkbox" data-lesson-id="l4" /> Mark L4 complete</label>
+      </h2>
+
+      <div class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> In Parts 3 and 4, IELTS stops testing whether you recognize a single word and starts testing
+          whether you detect <strong>what is genuinely new, agreed by both speakers, implied through intonation, or flagged by lecture signposts</strong>.
+        </div>
+
+        <h3 class="card-title" style="margin-bottom:8px;">Worked Bad-vs-Good Transcript Contrasts</h3>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Trap 1 &bull; Part 3 First-Mention Distractor (Q21 Icehouses)</div>
+            Hearing <em>"built in a shady area or underground, close to lakes"</em> and immediately clicking <strong>C (where they were located)</strong>.
+            Look at the verb: Annie says <em>"so I <strong>knew</strong>..."</em>—that is background knowledge, NOT what she discovered!
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 8+ Catch &bull; Contrast Marker "But I Didn't Realise"</div>
+            Wait for the pivot: <em>"<strong>But I didn't realise</strong> that insulating the blocks with straw or sawdust meant they didn't melt for months."</em>
+            That maps directly to <strong>B (how the ice was kept frozen)</strong>.
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Trap 2 &bull; Part 3 Single-Speaker vs. Agreement (Q23)</div>
+            Picking <strong>A (complexity)</strong> after Jack says <em>"they were too complex for me to understand."</em>
+            The question asks what <strong>both</strong> Annie and Jack are <strong>worried about</strong>—Jack alone admitting confusion is not shared worry.
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 8+ Catch &bull; Shared Concern Validation</div>
+            Annie raises dumping: <em>"some people just dump old fridges in the countryside."</em> Jack confirms:
+            <em>"It's hard to see how they can be stopped, <strong>unfortunately</strong>."</em> Shared worry = <strong>B (disposed of irresponsibly)</strong>.
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Trap 3 &bull; Part 3 Reluctant Agreement / Intonation (Q26 &amp; Q30)</div>
+            Hearing Annie say <em>"I'm not terribly keen, to be honest"</em> about health chemicals and assigning Q26 to Jack—stopping listening one turn too early.
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 8+ Catch &bull; Follow the Final Decision</div>
+            Jack also dislikes chemicals, so Annie concedes: <em>"Oh, all right, then. I'll do you a favour. But you owe me, Jack."</em> &rarr; <strong>A (Annie)</strong>.
+            And for Q30, <em>"splitting it into two"</em> means <strong>C (both Annie and Jack)</strong>.
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Trap 4 &bull; Part 4 Plural -s &amp; List Distractors (Q35, Q36, Q39)</div>
+            Writing singular <code>machine</code>, <code>newspaper</code>, or <code>window</code>—or grabbing <code>coal / iron / clothes</code> from the setup list before the signpost word arrives.
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 8+ Catch &bull; Signpost + Plural Verb Cue</div>
+            Listen for <em>"weren't just coal, iron, clothes &ndash; <strong>significantly</strong>, they included <strong>newspapers</strong>"</em> (Q36) and check grammar around the blank:
+            <em>"New <strong>machines</strong>"</em>, <em>"<strong>windows</strong> were bigger"</em> (plural <code>-s</code> mandatory!).
+          </div>
+        </div>
+
+        <div class="worked-card" style="margin-top:14px;margin-bottom:10px;">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <div class="chain-tag">Signal Library &bull; Part 3 &amp; Part 4</div>
+              <h3 class="card-title">Attitude Cues (Part 3) &amp; Lecture Signposts (Part 4)</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm local-reveal-btn">Show / Hide Table</button>
+          </div>
+          <div class="solution-reveal">
+            <div class="grid-2">
+              <table class="data-table">
+                <thead><tr><th>Part 3 Cue Phrase</th><th>Implied Meaning / Action</th></tr></thead>
+                <tbody>
+                  <tr><td><em>"True."</em> / <em>"I wouldn't be surprised."</em></td><td>Agreement with the previous speaker's point</td></tr>
+                  <tr><td><em>"I'm not terribly keen..."</em> / <em>"Not particularly."</em></td><td>Polite refusal / reluctance (listen for who takes it!)</td></tr>
+                  <tr><td><em>"I don't mind."</em> / <em>"Leave it to me, then."</em></td><td>Acceptance of research responsibility</td></tr>
+                  <tr><td><em>"What about splitting it into two?"</em></td><td>Joint ownership &rarr; select <strong>C (both)</strong></td></tr>
+                </tbody>
+              </table>
+              <table class="data-table">
+                <thead><tr><th>Part 4 Signpost</th><th>What Follows Immediately</th></tr></thead>
+                <tbody>
+                  <tr><td><em>"Before this..."</em></td><td>Historical contrast (old vs. new &rarr; answer follows pivot)</td></tr>
+                  <tr><td><em>"In fact..."</em> / <em>"particularly..."</em></td><td>Key thesis detail or exam-tested example</td></tr>
+                  <tr><td><em>"As well as..."</em> / <em>"The third main area..."</em></td><td>Section boundary &rarr; jump eyes to next sub-heading</td></tr>
+                  <tr><td><em>"For instance..."</em> / <em>"Another development..."</em></td><td>Specific sub-bullet answer inside Retailing/Transport</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-banner" style="margin-bottom:0;">
+          <strong>Voice-Tracking Fallback:</strong> In Part 3 you may hear 2 to 4 speakers. Identify their
+          voices right at the start. If accents blur together mid-conversation, <strong>do not panic</strong>—stay glued to the exact
+          order of the questions because IELTS presents answers strictly in sequence.
+        </div>
+      </div>
+
+      <!-- LESSON 5 -->
+      <h2 class="section-title" id="lesson-5">
+        <span class="sec-left"><span class="sec-num">L5</span> Official Accent &amp; Audio Resource Directory</span>
+        <label class="lesson-done-label"><input type="checkbox" data-lesson-id="l5" /> Mark L5 complete</label>
+      </h2>
+
+      <div class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Authentic IELTS audio rotates across British, Irish, American, Canadian, Australian, and
+          New Zealand speakers—10 minutes of varied broadcast listening a day trains your ear faster than passively replaying one accent.
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 class="card-title" style="margin-bottom:8px;">Official &amp; Strategy Listening Portals</h3>
+            <table class="data-table">
+              <thead><tr><th>Source</th><th>Focus</th><th>Link</th></tr></thead>
+              <tbody>
+                <tr><td><strong>British Council</strong></td><td>Free official Listening practice tests</td><td><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IDP IELTS</strong></td><td>Tips to avoid common mistakes</td><td><a href="https://ielts.idp.com/prepare/article-common-mistakes-ielts-listening" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IELTS Advantage</strong></td><td>Expert strategies &amp; practice tests</td><td><a href="https://www.ieltsadvantage.com/ielts-listening-2/" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IELTS Liz</strong></td><td>25 essential listening tips</td><td><a href="https://ieltsliz.com/ielts-listening-25-essential-top-tips/" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IELTS Jacky</strong></td><td>10 top tips for a high score</td><td><a href="https://www.ieltsjacky.com/ielts-listening-tips.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IELTS-up</strong></td><td>Timed practice test library</td><td><a href="https://ielts-up.com/listening/ielts-listening-practice.html" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>IELTS Master</strong></td><td>Additional full listening tests</td><td><a href="https://practicepteonline.com/ielts-listening-tests/" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td></tr>
+                <tr><td><strong>Band 9 Listening Strategy</strong></td><td>Time-slicing walkthrough (12 min video)</td><td><a href="https://www.youtube.com/watch?v=DhgxUk9gWxI" target="_blank" rel="noopener noreferrer">Watch &nearr;</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h3 class="card-title" style="margin-bottom:8px;">Global Accent &amp; Lecture Immersion</h3>
+            <table class="data-table">
+              <thead><tr><th>Accent / Register</th><th>Outlet</th><th>Link</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Australian English</strong></td><td>ABC Australia (news &amp; radio)</td><td><a href="https://www.abc.net.au" target="_blank" rel="noopener noreferrer">abc.net.au &nearr;</a></td></tr>
+                <tr><td><strong>British English</strong></td><td>BBC &amp; BBC Learning English</td><td><a href="https://www.bbc.co.uk/worldservice/learningenglish/" target="_blank" rel="noopener noreferrer">bbc.co.uk &nearr;</a></td></tr>
+                <tr><td><strong>American English</strong></td><td>NPR News Now (5-min bulletin)</td><td><a href="https://www.npr.org/podcasts/500005/npr-news-now" target="_blank" rel="noopener noreferrer">npr.org &nearr;</a></td></tr>
+                <tr><td><strong>American News</strong></td><td>CNN Broadcast Clips</td><td><a href="https://www.cnn.com" target="_blank" rel="noopener noreferrer">cnn.com &nearr;</a></td></tr>
+                <tr><td><strong>Part 4 Science Lectures</strong></td><td>Scientific American Podcasts</td><td><a href="https://www.scientificamerican.com/podcasts/" target="_blank" rel="noopener noreferrer">podcasts &nearr;</a></td></tr>
+              </tbody>
+            </table>
+
+            <div class="card" style="background:var(--emerald-tint);border-color:var(--emerald-border);margin:14px 0 0;padding:14px 16px;">
+              <h4 style="font-size:0.84rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--emerald-dark);margin-bottom:6px;">
+                Suggested Weekly Listening Loop
+              </h4>
+              <ul style="margin-left:18px;font-size:0.83rem;color:var(--navy);line-height:1.6;">
+                <li><strong>45 min:</strong> Complete full 40-question local test under single-play timer.</li>
+                <li><strong>35 min:</strong> Audit official transcript &amp; log Unfamiliar-Word % for Parts 2&ndash;4.</li>
+                <li><strong>60 min:</strong> Targeted second full mock via British Council / IDP portal.</li>
+                <li><strong>40 min:</strong> Dictation drill on spelling, letter pairs, plurals &amp; Part 2 maps.</li>
+                <li><strong>30 min:</strong> Daily 5-min accent rotation (ABC / BBC / NPR / SciAm).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="card-sub" style="margin-top:10px;">
+          Note: All external resource links open in a new tab when you are online. All Masterclass lessons and the full 40-question
+          Practice Desk below run completely offline.
+        </p>
+      </div>
+
+      <div style="text-align:center;margin-top:20px;">
+        <button type="button" class="btn btn-emerald" id="jumpToPracticeBtn">Ready? Open 2. Interactive Practice Desk &rarr;</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODE 2: 2. INTERACTIVE PRACTICE DESK (5 FULL LINKED EXAMS + OFFICIAL PORTALS) -->
+    <section id="panel-practice" class="mode-panel" aria-labelledby="tab-practice">
+
+      <!-- TOP LISTENING EXAM SET SWITCHER -->
+      <div class="task-selector" id="listeningExamSwitcher" role="tablist" aria-label="Select Listening Exam Set" style="margin-bottom:16px;">
+        <button type="button" class="task-pill active" data-lis-exam="t1" id="lis-exam-pill-t1">Full Exam 1 &bull; Mock 1 (40 Qs)</button>
+        <button type="button" class="task-pill" data-lis-exam="t2" id="lis-exam-pill-t2">Full Exam 2 &bull; Mock 2 (40 Qs)</button>
+        <button type="button" class="task-pill" data-lis-exam="t3" id="lis-exam-pill-t3">Full Exam 3 &bull; Mock 3 (40 Qs)</button>
+        <button type="button" class="task-pill" data-lis-exam="t4" id="lis-exam-pill-t4">Full Exam 4 &bull; Mock 4 (40 Qs)</button>
+        <button type="button" class="task-pill" data-lis-exam="t5" id="lis-exam-pill-t5">Full Exam 5 &bull; Mock 5 (40 Qs)</button>
+        <button type="button" class="task-pill" data-lis-exam="official" id="lis-exam-pill-official">Official Free Portals &nearr;</button>
+      </div>
+
+      <!-- FULL EXAMS 1–5 CONTAINERS (Mounted by listening-exam-engine.js & full-listening-test*.js) -->
+      <div id="pane-listening-t1"></div>
+      <div id="pane-listening-t2" style="display:none;"></div>
+      <div id="pane-listening-t3" style="display:none;"></div>
+      <div id="pane-listening-t4" style="display:none;"></div>
+      <div id="pane-listening-t5" style="display:none;"></div>
+
+      <!-- OFFICIAL FREE IELTS.ORG PORTALS CARD -->
+      <div id="pane-official-listening" style="display:none;">
+        <section class="card">
+          <div class="chain-tag">External Official Audio &bull; Zero Copyright Re-Hosting</div>
+          <h3 class="card-title" style="margin-bottom:8px;">Official Free IELTS Listening Audio Portals</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">
+            To respect official IELTS copyright, all 5 full exams (200 questions &amp; 20 offline multi-accent <code>.m4a</code> tracks) hosted in this studio are 100% original exam-calibrated mocks. For official studio recordings and test-maker sample scripts, visit the free public portals below:
+          </p>
+          <div class="grid-3">
+            <a class="btn btn-outline btn-sm" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer">IELTS.org Official Sample Audio &nearr;</a>
+            <a class="btn btn-outline btn-sm" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening" target="_blank" rel="noopener noreferrer">British Council Free Listening Mocks &nearr;</a>
+            <a class="btn btn-outline btn-sm" href="https://ielts.idp.com/prepare/article-free-practice-tests" target="_blank" rel="noopener noreferrer">IDP Official Free Practice Tests &nearr;</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer data-shared-footer></footer>
+  </main>
+
+  <script src="workbench-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var MOD = "listening";
+      var TOTAL_LESSONS = 5;
+      var TOTAL_PARTS = 20;
+
+      function buildL3ArboretumMap(showKeys) {
+        var badges = showKeys ? {
+          B: "Q11 Orchid", C: "Q12 Seed Vault", A: "Q13 Bamboo",
+          H: "Q14 Sensory", F: "Q15 Studio", G: "Q16 Nursery"
+        } : {};
+        var boxes = [
+          { id: "A", x: 64,  y: 224 }, { id: "B", x: 98,  y: 66  },
+          { id: "C", x: 478, y: 66  }, { id: "D", x: 266, y: 66  },
+          { id: "E", x: 162, y: 214 }, { id: "F", x: 382, y: 214 },
+          { id: "G", x: 178, y: 318 }, { id: "H", x: 478, y: 318 }
+        ];
+        var boxesMarkup = boxes.map(function (b) {
+          var keyTxt = badges[b.id] || "";
+          var fill = keyTxt ? "#E6F4EE" : "#FFFFFF";
+          var stroke = keyTxt ? "#146C4E" : "#13293D";
+          return (
+            '<g>' +
+              '<rect x="' + b.x + '" y="' + b.y + '" width="32" height="28" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+              '<text x="' + (b.x + 16) + '" y="' + (b.y + 19) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#13293D" font-family="ui-monospace, monospace">' + b.id + '</text>' +
+              (keyTxt ? '<text x="' + (b.x + 16) + '" y="' + (b.y + 41) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#146C4E">' + keyTxt + '</text>' : '') +
+            '</g>'
+          );
+        }).join("");
+
+        return (
+          '<svg viewBox="0 0 660 410" role="img" aria-label="Harbourview Botanical Arboretum Orientation Map">' +
+            '<rect x="0" y="0" width="660" height="410" fill="#FFFFFF"/>' +
+            '<text x="295" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="16.5" font-weight="700" fill="#13293D">Harbourview Botanical Arboretum</text>' +
+            '<rect x="36" y="44" width="516" height="326" fill="#FAF9F6" stroke="#13293D" stroke-width="2.2" rx="4"/>' +
+            '<g fill="none" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M 282 370 L 282 228"/><path d="M 282 228 L 412 228"/>' +
+              '<path d="M 282 346 L 80 346 L 80 120 L 146 120"/>' +
+              '<path d="M 282 346 L 494 346"/><path d="M 282 228 L 282 146 L 440 146"/>' +
+            '</g>' +
+            '<g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M 282 370 L 282 228"/><path d="M 282 228 L 412 228"/>' +
+              '<path d="M 282 346 L 80 346 L 80 120 L 146 120"/>' +
+              '<path d="M 282 346 L 494 346"/><path d="M 282 228 L 282 146 L 440 146"/>' +
+            '</g>' +
+            '<text x="58" y="295" font-size="10.5" font-weight="700" fill="#52606D" transform="rotate(-90 58 295)">West Walk</text>' +
+            '<text x="456" y="388" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Coastal Promenade</text>' +
+            '<rect x="148" y="114" width="112" height="44" rx="4" fill="#E6F4EE" stroke="#146C4E" stroke-width="1.6"/>' +
+            '<text x="204" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#13293D">Alpine Rockery</text>' +
+            '<rect x="354" y="114" width="154" height="54" rx="4" fill="#FFFFFF" stroke="#13293D" stroke-width="1.8"/>' +
+            '<text x="431" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#13293D">Timber Pavilion</text>' +
+            '<circle cx="282" cy="228" r="30" fill="#E6F4EE" stroke="#146C4E" stroke-width="1.8"/>' +
+            '<text x="282" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#13293D">Central</text>' +
+            '<text x="282" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#13293D">Pond</text>' +
+            '<rect x="220" y="358" width="124" height="24" rx="3" fill="#13293D"/>' +
+            '<text x="282" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">South Gate</text>' +
+            '<g transform="translate(606,108)">' +
+              '<line x1="0" y1="-26" x2="0" y2="26" stroke="#13293D" stroke-width="2"/>' +
+              '<line x1="-24" y1="0" x2="24" y2="0" stroke="#13293D" stroke-width="2"/>' +
+              '<polygon points="0,-30 -4,-20 4,-20" fill="#13293D"/>' +
+              '<text x="0" y="-36" text-anchor="middle" font-size="12.5" font-weight="800" fill="#13293D">N</text>' +
+              '<text x="0" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#52606D">S</text>' +
+              '<text x="-35" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#52606D">W</text>' +
+              '<text x="35" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#52606D">E</text>' +
+            '</g>' +
+            boxesMarkup +
+          '</svg>'
+        );
+      }
+
+      var l3KeysOn = false;
+      function renderL3Map() {
+        var mount = document.getElementById("l3MapMount");
+        if (mount) mount.innerHTML = buildL3ArboretumMap(l3KeysOn);
+      }
+      renderL3Map();
+
+      var toggleL3Btn = document.getElementById("toggleL3KeyBtn");
+      if (toggleL3Btn) {
+        toggleL3Btn.addEventListener("click", function () {
+          l3KeysOn = !l3KeysOn;
+          toggleL3Btn.textContent = l3KeysOn ? "Hide Q11–16 Keys" : "Highlight Q11–16 Keys";
+          renderL3Map();
+        });
+      }
+      var zoomL3Btn = document.getElementById("zoomL3MapBtn");
+      if (zoomL3Btn) {
+        zoomL3Btn.addEventListener("click", function () {
+          IELTSCore.openModal("Harbourview Botanical Arboretum — Orientation Map", buildL3ArboretumMap(l3KeysOn));
+        });
+      }
+
+      function setMode(mode) {
+        var isPractice = mode === "practice";
+        document.querySelectorAll(".mode-tab").forEach(function (tab) {
+          var active = tab.getAttribute("data-mode") === mode;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.getElementById("panel-masterclass").classList.toggle("active", !isPractice);
+        document.getElementById("panel-practice").classList.toggle("active", isPractice);
+      }
+
+      document.querySelectorAll(".mode-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setMode(tab.getAttribute("data-mode"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      var jumpBtn = document.getElementById("jumpToPracticeBtn");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", function () {
+          setMode("practice");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      IELTSCore.initQuizToggle(document.getElementById("globalQuizBtn"));
+
+      document.querySelectorAll(".local-reveal-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var card = btn.closest(".worked-card");
+          if (!card) return;
+          var rev = card.querySelector(".solution-reveal");
+          if (rev) rev.classList.toggle("hidden");
+        });
+      });
+
+      document.querySelectorAll(".search-input[data-filter-table]").forEach(function (inp) {
+        var tid = inp.getAttribute("data-filter-table");
+        inp.addEventListener("input", function () {
+          var q = inp.value.trim().toLowerCase();
+          var tbl = document.getElementById(tid);
+          if (!tbl) return;
+          tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+            tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+          });
+        });
+      });
+
+      function refreshProgressChips() {
+        var st = IELTSCore.getModuleStats(MOD, { totalLessons: TOTAL_LESSONS, totalTasks: TOTAL_PARTS });
+        var cL = document.getElementById("chipLessons");
+        var cG = document.getElementById("chipGraded");
+        var cB = document.getElementById("chipLatestBand");
+        if (cL) cL.textContent = "Lessons: " + st.lessonsDone + "/" + TOTAL_LESSONS;
+        if (cG) cG.textContent = "Graded: " + st.tasksCompleted + "/" + TOTAL_PARTS;
+        if (cB) cB.textContent = "Latest Band: " + (st.latestBand ? st.latestBand.toFixed(1) : "—");
+      }
+
+      var savedMod = IELTSCore.getModuleState(MOD);
+      document.querySelectorAll("input[data-lesson-id]").forEach(function (cb) {
+        var lid = cb.getAttribute("data-lesson-id");
+        cb.checked = !!(savedMod.lessons && savedMod.lessons[lid]);
+        cb.addEventListener("change", function () {
+          IELTSCore.setLessonDone(MOD, lid, cb.checked);
+          refreshProgressChips();
+          IELTSCore.toast(cb.checked ? "Lesson marked complete." : "Lesson unchecked.");
+        });
+      });
+
+      document.querySelectorAll(".task-pill[data-lis-exam]").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var target = pill.getAttribute("data-lis-exam");
+          document.querySelectorAll(".task-pill[data-lis-exam]").forEach(function (b) {
+            b.classList.toggle("active", b === pill);
+          });
+          ["t1", "t2", "t3", "t4", "t5"].forEach(function (k) {
+            var el = document.getElementById("pane-listening-" + k);
+            if (el) el.style.display = (target === k) ? "block" : "none";
+          });
+          var offEl = document.getElementById("pane-official-listening");
+          if (offEl) offEl.style.display = (target === "official") ? "block" : "none";
+          if (IELTSCore.reapplyHighlights) IELTSCore.reapplyHighlights();
+        });
+      });
+
+      refreshProgressChips();
+      if (window.location.hash === "#practice") setMode("practice");
+    })();
+  </script>
+  <script src="listening-exam-engine.js"></script>
+  <script src="full-listening-test1.js"></script>
+  <script src="full-listening-test2.js"></script>
+  <script src="full-listening-tests-3-to-5.js"></script>
+  <script src="learning-studio.js"></script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>

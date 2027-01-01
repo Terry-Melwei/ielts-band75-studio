@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaking Studio — Band 7.5+ IELTS Studio</title>
+  <meta name="description" content="IELTS Speaking Studio: 10 linked Parts 1–3 mock sets, Part 2 1-min prep + 2-min talk timers, local audio recorder, and optional BYOK AI Examiner." />
+  <meta property="og:title" content="Speaking Studio — Band 7.5+ IELTS Studio" />
+  <meta property="og:description" content="Practice 10 linked IELTS Speaking Parts 1–3 mock sets with interactive cue cards, timers, audio recording, and criterion-by-criterion feedback." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    /* Speaking Workbench — module-specific layout accents built on styles.css tokens */
+    .cue-card {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 12px 0;
+      box-shadow: var(--shadow-xs);
+    }
+    .cue-card-head {
+      background: var(--surface);
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cue-card-body {
+      padding: 16px 18px;
+    }
+    .cue-card-prompt {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .cue-card-body p.cue-lead {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .cue-card-body ul {
+      margin: 0 0 10px 20px;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .cue-card-body li { margin-bottom: 4px; }
+    .cue-followup {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 0.94rem;
+      line-height: 1.56;
+      color: var(--ink-soft);
+    }
+
+    .tense-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue-ink);
+      border: 1px solid var(--blue-border);
+    }
+    .band-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .band-low { background: var(--dont-bg); color: var(--dont-ink); border: 1px solid var(--dont-border); }
+    .band-mid { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+    .band-high { background: var(--emerald-tint); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .band-flag { background: var(--dont-bg); color: var(--ink-soft); border: 1px solid var(--dont-border); }
+
+    .criterion-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--navy);
+      color: var(--white);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .criterion-chip.fc { background: #13293D; }
+    .criterion-chip.lr { background: #146C4E; }
+    .criterion-chip.gra { background: #1E40AF; }
+    .criterion-chip.pron { background: #92400E; }
+
+    .quote-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin: 8px 0 12px;
+      line-height: 1.55;
+    }
+    .bad-mark {
+      background: var(--dont-bg);
+      color: var(--dont-ink);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 600;
+      text-decoration: underline dotted var(--dont-ink);
+    }
+
+    .predict-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .predict-select {
+      padding: 6px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .predict-select:focus { outline: none; border-color: var(--emerald); }
+    .match-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+    .match-chip.show { display: inline-flex; }
+    .match-chip.ok { background: var(--emerald-tint); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .match-chip.diff { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #FDE68A; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .filter-pill.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    .subpart-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .subpart-card.emerald-top { border-color: var(--emerald-border); }
+    .subpart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .subpart-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .sp-q-item {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .sp-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sp-q-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      flex: 1 1 240px;
+    }
+    .word-pill.warn {
+      background: var(--amber-bg);
+      border-color: #FDE68A;
+      color: var(--amber-ink);
+    }
+    textarea.short-composer {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 78px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--white);
+      resize: vertical;
+    }
+    textarea.short-composer:focus,
+    textarea.med-composer:focus,
+    input.audio-path-input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(20, 108, 78, 0.12);
+    }
+    textarea.med-composer {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 112px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink);
+      background: var(--white);
+      resize: vertical;
+    }
+    input.audio-path-input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      background: var(--white);
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .timer-strip.compact {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    .timer-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-soft);
+    }
+    .timer-hint {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .metric-lbl {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .jump-links a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--navy);
+    }
+    .jump-links a:hover {
+      background: var(--emerald-tint);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+      text-decoration: none;
+    }
+    .lesson-card-top {
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+    .complete-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 720px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .timer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Global Topbar -->
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="speaking"></span>
+      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
+    </div>
+  </nav>
+
+  <!-- Secondary Mode Switcher -->
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Workbench mode">
+        <button type="button" class="mode-tab active" id="tab-masterclass" data-mode="masterclass" role="tab" aria-selected="true" aria-controls="panel-masterclass">
+          1. Learn &mdash; Lesson Studio
+        </button>
+        <button type="button" class="mode-tab" id="tab-practice" data-mode="practice" role="tab" aria-selected="false" aria-controls="panel-practice">
+          2. Practice &mdash; Timed Desk
+        </button>
+      </div>
+      <div class="mode-meta">
+        <span class="progress-chip" id="lessonChip">0/5 Lessons</span>
+        <span class="progress-chip" id="setChip">0/10 Mock Sets</span>
+        <span class="progress-chip" id="timeChip">0.0 min logged</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Compact Editorial Header -->
+    <section class="hero">
+      <div class="hero-kicker">Productive Core &bull; IELTS Speaking &bull; Parts 1, 2 &amp; 3</div>
+      <h1>IELTS Speaking Studio &amp; Timed Mock Desk</h1>
+      <p>
+        Calibrate Part 1 naturalness, strip out rehearsed scripts, sustain a 2-minute Part 2 long turn with steady tense control,
+        and practice 10 complete linked Parts 1&ndash;3 Full Exams offline with built-in audio recording and AI grading prompt export.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">Interview: 11&ndash;14 min (3 Parts)</span>
+        <span class="hero-badge">Target Floor: Band 7.0+ Speaking</span>
+        <span class="hero-badge">10 Linked Full Mock Sets</span>
+        <span class="hero-badge">Local Audio Recorder Built In</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MODE 1: WORKSHOP MASTERCLASS (5 Lessons)
+         ================================================================ -->
+    <section id="panel-masterclass" class="mode-panel active" aria-labelledby="tab-masterclass">
+
+      <!-- LESSON 1 -->
+      <h2 class="section-title">
+        <span class="lesson-card-top">
+          <span class="sec-left"><span class="sec-num">L1</span> Format, Timing &amp; Examiner First-Impression Psychology</span>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-cb" data-lesson="l1" />
+            <span>Mark Lesson Complete</span>
+          </label>
+        </span>
+      </h2>
+
+      <article class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Although Part 3 asks the hardest abstract questions, examiners already form their approximate Band estimate during Part 1&mdash;so treating the opening four minutes as a casual warm-up sets a low ceiling before the real discussion starts.
+        </div>
+
+        <p style="font-size:0.9rem;color:var(--ink);margin-bottom:10px;">
+          The Speaking Test is identical for Academic and General Training candidates: a single <strong>11&ndash;14 minute</strong> one-to-one interview (in person or virtually by video call) with one certified examiner. It is always recorded so scores can be reviewed if there is a discrepancy across sections or an appeal, and the examiner awards your score across <strong>four equal criteria</strong> after you leave:
+        </p>
+
+        <div class="grid-4" style="margin:12px 0 16px;">
+          <div class="chain-step" style="border-top-color:#13293D;">
+            <div class="chain-tag">FC &bull; 25%</div>
+            <div class="chain-title">Fluency &amp; Coherence</div>
+            <div class="chain-desc">Length, smooth flow, natural hesitation vs. word-hunting, and logical linking across ideas.</div>
+          </div>
+          <div class="chain-step" style="border-top-color:#146C4E;">
+            <div class="chain-tag">LR &bull; 25%</div>
+            <div class="chain-title">Lexical Resource</div>
+            <div class="chain-desc">Vocabulary range, accurate paraphrase, natural collocation, and appropriate idiomatic language.</div>
+          </div>
+          <div class="chain-step" style="border-top-color:#1E40AF;">
+            <div class="chain-tag">GRA &bull; 25%</div>
+            <div class="chain-title">Grammatical Range &amp; Accuracy</div>
+            <div class="chain-desc">Mix of simple and complex structures, consistent verb tenses, and share of error-free sentences.</div>
+          </div>
+          <div class="chain-step" style="border-top-color:#92400E;">
+            <div class="chain-tag">Pron &bull; 25%</div>
+            <div class="chain-title">Pronunciation</div>
+            <div class="chain-desc">Intonation, stress, connected speech, clarity, and whether L1 accent affects listener effort.</div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);margin:14px 0 8px;">How the 11&ndash;14 Minute Interview Unfolds (Zero-Skip Flow)</h3>
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Opening &bull; ~30 sec</div>
+            <div class="chain-title">ID Check &amp; Greeting</div>
+            <div class="chain-desc">Standard opening line, candidate name, ID verification, and transition straight into Frame 1.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Part 1 &bull; 4:00&ndash;5:20</div>
+            <div class="chain-title">Introduction &amp; Interview</div>
+            <div class="chain-desc">Always opens with <strong>Home</strong> OR <strong>Work/Study</strong>, then 2 everyday topic frames. Examiner forms initial band estimate here.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Part 2 &bull; 3:00&ndash;4:30</div>
+            <div class="chain-title">Individual Long Turn</div>
+            <div class="chain-desc"><strong>1 min prep</strong> (paper + pencil) + <strong>1&ndash;2 min uninterrupted talk</strong> + 1&ndash;2 brief closing questions. Detailed assessment ramps up here.</div>
+          </div>
+          <div class="chain-step" style="border-top-color:var(--amber-border);">
+            <div class="chain-tag">Part 3 &bull; 4:00&ndash;5:00</div>
+            <div class="chain-title">Abstract Discussion</div>
+            <div class="chain-desc">Hardest section. Higher-level abstract issues linked to Part 2, and the examiner is allowed to improvise follow-ups.</div>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Official Time Window</th>
+              <th>Topic Scope &amp; Script Status</th>
+              <th>Can You Ask for Clarification?</th>
+              <th>Examiner Assessment Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Part 1</strong><br />Interview</td>
+              <td>4:00&ndash;5:20<br /><span style="color:var(--ink-soft);font-size:0.78rem;">3 frames total</span></td>
+              <td>Always <strong>Home</strong> OR <strong>Work/Study</strong> + 2 everyday frames (family, hobbies, shopping, food, routines). <strong>Fully scripted.</strong></td>
+              <td><strong>No clarification.</strong> You may only ask the examiner to repeat the question.</td>
+              <td>Sets initial approximate band estimate and tests natural, concise fluency (20&ndash;30w).</td>
+            </tr>
+            <tr>
+              <td><strong>Part 2</strong><br />Long Turn</td>
+              <td>3:00&ndash;4:30<br /><span style="color:var(--ink-soft);font-size:0.78rem;">1 min prep + 1&ndash;2 min talk</span></td>
+              <td>One printed/shown cue card with 2&ndash;3 bullet prompts + &ldquo;And explain&hellip;&rdquo; plus 1&ndash;2 brief closing questions.</td>
+              <td><strong>Yes.</strong> You may ask the examiner to clarify the task card before speaking.</td>
+              <td>Assesses English in detail: uninterrupted coherence, 2-min endurance, and tense control.</td>
+            </tr>
+            <tr>
+              <td><strong>Part 3</strong><br />Discussion</td>
+              <td>4:00&ndash;5:00<br /><span style="color:var(--ink-soft);font-size:0.78rem;">No printed card</span></td>
+              <td>Abstract, societal questions connected to Part 2. <strong>Improvised follow-ups allowed</strong> &mdash; hardest part of the test.</td>
+              <td><strong>Limited.</strong> You may ask for repetition or clarification, though examiner help is restricted.</td>
+              <td>Tests ceiling: abstract reasoning, paraphrasing questions, and extended Band 7&ndash;8 depth.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="trap-banner">
+          <strong>Why Many Strong Readers Still Lose Points Here:</strong> Across publicly reported global IELTS Academic test-taker data, Speaking averages consistently trail Reading and Listening by roughly 0.5&ndash;1.0 Band. Because Speaking is a live human interview, opening with a robotic script or thin 5-word answers anchors you in the Band 5&ndash;6 range before Part 2 even begins.
+        </div>
+      </article>
+
+      <!-- LESSON 2 -->
+      <h2 class="section-title">
+        <span class="lesson-card-top">
+          <span class="sec-left"><span class="sec-num">L2</span> Interactive Part 1 Band Ladder &mdash; &ldquo;Do you like watching TV?&rdquo;</span>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-cb" data-lesson="l2" />
+            <span>Mark Lesson Complete</span>
+          </label>
+        </span>
+      </h2>
+
+      <div class="anchor-card">
+        <strong>Mental Anchor:</strong> Six candidates hear the exact same closed Yes/No question&mdash;watch how small upgrades in <em>grammar accuracy &rarr; paraphrasing &rarr; natural idiom &rarr; multi-tense extension</em> climb from Band 3 to Band 8, while evading the question drops straight into a memorization flag.
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="font-size:0.86rem;color:var(--ink-soft);">
+          Select your estimated Band first for each original Part 1 response, then reveal the examiner verdict. Use the top <strong>Quiz Mode</strong> button to show or hide all verdicts together.
+        </div>
+        <span class="progress-chip" id="ladderScore">0 / 6 verdicts checked</span>
+      </div>
+
+      <div id="bandLadderContainer"></div>
+
+      <article class="card" style="margin-top:6px;">
+        <h3 style="font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);margin-bottom:8px;">What Separates Each Rung (Plus the Activity 1 20&ndash;30 Word Formula)</h3>
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Band 3&ndash;4 &rarr; 4&ndash;5</div>
+            <div class="chain-title">Fix Basic Grammar</div>
+            <div class="chain-desc">Complete the verb phrase accurately (<em>&ldquo;Yes, I like watching TV&rdquo;</em> instead of <em>&ldquo;Yes, I like.&rdquo;</em>).</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Band 4&ndash;5 &rarr; 5&ndash;6</div>
+            <div class="chain-title">Stop Parroting</div>
+            <div class="chain-desc">Replace prompt wording with natural paraphrase (<em>&ldquo;really enjoy doing that&rdquo;</em>) even if brief.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Band 5&ndash;6 &rarr; 6&ndash;7</div>
+            <div class="chain-title">Add Natural Idiom + Detail</div>
+            <div class="chain-desc">Drop in everyday phrasing (<em>&ldquo;the tube&rdquo;</em>) plus frequency/context to push past one short sentence.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Band 6&ndash;7 &rarr; 7&ndash;8</div>
+            <div class="chain-title">20&ndash;30w + Tense Shift</div>
+            <div class="chain-desc">Natural phrasal verb (<em>&ldquo;hooked on&rdquo;</em>) + <strong>Past &rarr; Present &rarr; Future</strong> shift &mdash; without wandering off topic.</div>
+          </div>
+        </div>
+        <div class="small-note">
+          <strong>Part 1 Answer Formula:</strong> Direct answer &rarr; Natural topic vocabulary &rarr; Accurate tense variety &rarr; 1 relevant extra detail (aim for <strong>20&ndash;30 words</strong>; do not ramble).
+        </div>
+      </article>
+
+      <!-- LESSON 3 -->
+      <h2 class="section-title">
+        <span class="lesson-card-top">
+          <span class="sec-left"><span class="sec-num">L3</span> Fatal Traps Gallery (Bad vs. Good Contrast Cards)</span>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-cb" data-lesson="l3" />
+            <span>Mark Lesson Complete</span>
+          </label>
+        </span>
+      </h2>
+
+      <article class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> In a subjective interview, trying too hard to sound &ldquo;impressive&rdquo; via memorized tourist brochures or forced idioms creates the worst possible first impression&mdash;plain, grounded, accurate English beats rehearsed flash every single time.
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.08rem;color:var(--navy);margin:6px 0 6px;">Trap 1: Memorized, Over-Detailed Hometown Speech</h3>
+        <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:8px;">
+          Examiner prompt: <em>&ldquo;Let&rsquo;s talk about where you are from. Do you come from a town, city or village?&rdquo;</em>
+        </p>
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Avoid &bull; 69 words &bull; Clearly Memorized Script</div>
+            <p style="font-family:var(--font-serif);color:var(--ink);margin-bottom:8px;">
+              &ldquo;I come from the city of Guangzhou, which is in the south of China. It is one of the largest and most important metropolises in China and is best known for its vibrant culture, beautiful flowers and delicious cuisine. Guangzhou is a cosmopolitan city that has excellent shopping centres with many designer brands. The Canton Tower, which is located in Guangzhou New City, is a very popular tourist attraction.&rdquo;
+            </p>
+            <div style="font-size:0.81rem;color:var(--crimson-ink);">
+              <strong>Examiner Diagnosis:</strong> Volunteers unrequested tourist-brochure facts. Signals rehearsed answers immediately, undermining trust in your spontaneous fluency on every question that follows.
+            </div>
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Target &bull; 22 words &bull; Natural &amp; Right-Sized</div>
+            <p style="font-family:var(--font-serif);color:var(--ink);margin-bottom:8px;">
+              &ldquo;I come from the city of Guangzhou, in the south of China. It&rsquo;s about a couple of hours from here by train.&rdquo;
+            </p>
+            <div style="font-size:0.81rem;color:var(--emerald-dark);">
+              <strong>Examiner Diagnosis:</strong> Directly answers the question, uses natural conversational phrasing (<em>&ldquo;a couple of hours&rdquo;</em>), and supplies just enough geographic context&mdash;zero extra detail than necessary.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.08rem;color:var(--navy);margin:22px 0 6px;">Trap 2: Forced / Misused Idioms &amp; Unnatural Openers</h3>
+        <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:8px;">
+          Examiner prompt: <em>&ldquo;Let&rsquo;s talk now about small businesses. Are there many small businesses where you live?&rdquo;</em>
+        </p>
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Avoid &bull; 53 words &bull; Forced Idioms &amp; Off-Point Tangent</div>
+            <p style="font-family:var(--font-serif);color:var(--ink);margin-bottom:8px;">
+              &ldquo;<span class="bad-mark">Thank you for this fascinating question.</span> <span class="bad-mark">I&rsquo;m totally convinced that</span> there are many small businesses in my neighbourhood. We now live in <span class="bad-mark">a world of dogs eating dogs</span>, and so <span class="bad-mark">it&rsquo;s natural for enterprises to want</span> <span class="bad-mark">to broaden their horizons</span> by opening new branches and driving <span class="bad-mark">moms and pops stores</span> out of business.&rdquo;
+            </p>
+            <div style="font-size:0.81rem;color:var(--crimson-ink);">
+              <strong>Examiner Diagnosis:</strong> Unnatural opener, garbled idioms, cliché stuffing, and an odd tangent about corporations killing local shops that doesn&rsquo;t match the simple factual question.
+            </div>
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Target &bull; 30 words &bull; Natural Everyday Lexis</div>
+            <p style="font-family:var(--font-serif);color:var(--ink);margin-bottom:8px;">
+              &ldquo;Not really. I mean, there&rsquo;s a small convenience store on the corner, run by this nice older couple, and there&rsquo;s a Chinese pharmacy down the street. But that&rsquo;s about it.&rdquo;
+            </p>
+            <div style="font-size:0.81rem;color:var(--emerald-dark);">
+              <strong>Examiner Diagnosis:</strong> Authentic conversational markers (<em>&ldquo;I mean&rdquo;</em>, <em>&ldquo;that&rsquo;s about it&rdquo;</em>), precise local nouns, natural cadence, and right inside the <strong>20&ndash;30 word</strong> Part 1 sweet spot.
+            </div>
+          </div>
+        </div>
+
+        <table class="data-table" style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>Flawed Phrase in Bad Example</th>
+              <th>Why It Lowers Your Score (LR / FC)</th>
+              <th>Natural Replacement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>&ldquo;Thank you for this fascinating question.&rdquo;</em></td>
+              <td>Robotic, overly formal opener that makes a simple neighborhood question sound comical and rehearsed.</td>
+              <td>Start directly: <em>&ldquo;Not really.&rdquo;</em> / <em>&ldquo;Actually, quite a few.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;I&rsquo;m totally convinced that&hellip;&rdquo;</em></td>
+              <td>Register mismatch&mdash;used for strong debates, not reporting whether shops exist near your flat.</td>
+              <td><em>&ldquo;There are&hellip;&rdquo;</em> / <em>&ldquo;I&rsquo;d say there are only a couple.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;a world of dogs eating dogs&rdquo;</em></td>
+              <td>Garbled idiom form (correct form is <em>&ldquo;a dog-eat-dog world&rdquo;</em>) and overly dramatic for Part 1.</td>
+              <td>Use plain phrasing like <em>&ldquo;competitive&rdquo;</em> only when genuinely relevant.</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;to broaden their horizons&rdquo;</em></td>
+              <td>Overused IELTS cliché inserted in the wrong collocation (people broaden horizons, not chain branches).</td>
+              <td><em>&ldquo;expanding&rdquo;</em> or <em>&ldquo;opening more branches&rdquo;</em> (only if asked).</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;moms and pops stores&rdquo;</em></td>
+              <td>Incorrect pluralization of the compound modifier (correct: <em>&ldquo;mom-and-pop stores&rdquo;</em>).</td>
+              <td><em>&ldquo;small family-run shops&rdquo;</em> or <em>&ldquo;independent stores&rdquo;</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="trap-banner">
+          <strong>Quick Audit &mdash; All 5 Fatal Speaking Traps (Lesson 5):</strong> (1) Memorized, over-detailed Part 1 speeches &bull; (2) Forced idioms &amp; unnatural openers &bull; (3) Evading the question or switching topics (Sherlock Holmes trap) &bull; (4) Parroting exact prompt words (caps around Band 4&ndash;5) &bull; (5) Stopping early or drifting tenses in Part 2.
+        </div>
+      </article>
+
+      <!-- LESSON 4 -->
+      <h2 class="section-title">
+        <span class="lesson-card-top">
+          <span class="sec-left"><span class="sec-num">L4</span> Part 2 Long-Turn Control &amp; Part 3 Abstract Frameworks</span>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-cb" data-lesson="l4" />
+            <span>Mark Lesson Complete</span>
+          </label>
+        </span>
+      </h2>
+
+      <article class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Part 1 rewards <em>concise spontaneity</em>, whereas Part 2 tests <em>2-minute narrative stamina and steady tense control</em>, and Part 3 tests <em>whether you can step back from personal stories into structured abstract reasoning</em>.
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.1rem;color:var(--navy);margin-bottom:8px;">Part 2: Keyword-Only Note Grid &amp; Clock Pacing</h3>
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">0:00&ndash;0:15 Prep</div>
+            <div class="chain-title">Lock the Primary Tense</div>
+            <div class="chain-desc">Spot past vs. present cue wording immediately (e.g., <em>&ldquo;bought&rdquo;</em>, <em>&ldquo;went&rdquo;</em> &rarr; write <strong>PAST!</strong> at the top of your scratchpad).</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">0:15&ndash;1:00 Prep</div>
+            <div class="chain-title">Write Keywords Only</div>
+            <div class="chain-desc">Never write full sentences. Jot 1&ndash;3 bullet triggers per cue prompt plus 2 strong topic collocations.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">2:00 Long Turn</div>
+            <div class="chain-title">Fill the Full 2 Minutes</div>
+            <div class="chain-desc">Remember the examiner script: <em>&ldquo;Don&rsquo;t worry if I stop you.&rdquo;</em> Aim to keep speaking until stopped&mdash;stopping at 60s cuts FC evidence.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Closing Q</div>
+            <div class="chain-title">1&ndash;2 Brief Sentences</div>
+            <div class="chain-desc">Answer the brief follow-up naturally (e.g., <em>&ldquo;Do you still see this person?&rdquo;</em>) without launching a second speech.</div>
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Avoid &bull; Full-Sentence Prep Notes (Wastes 60s)</div>
+            <p style="font-size:0.84rem;color:var(--ink);font-family:var(--font-mono);line-height:1.5;">
+              &ldquo;Last year I bought a mechanical keyboard for my younger brother on his birthday. I chose it because he is a computer science student who studies at night. When he opened the box, he was very happy because...&rdquo;
+            </p>
+            <div style="font-size:0.8rem;color:var(--crimson-ink);margin-top:6px;">
+              Timer rings halfway through prompt 2! Leaves zero notes for <em>&ldquo;why so pleased&rdquo;</em> and causes flat reading-aloud intonation.
+            </div>
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Target &bull; Keyword-Only Grid (Sample Card: Present)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.82rem;font-family:var(--font-mono);">
+              <div style="background:var(--white);padding:7px 9px;border-radius:5px;border:1px solid var(--emerald-border);">
+                <strong>1. WHAT:</strong> silent keyboard<br />tactile keys, compact
+              </div>
+              <div style="background:var(--white);padding:7px 9px;border-radius:5px;border:1px solid var(--emerald-border);">
+                <strong>2. WHO:</strong> younger brother<br />CS undergrad, 20th b&rsquo;day
+              </div>
+              <div style="background:var(--white);padding:7px 9px;border-radius:5px;border:1px solid var(--emerald-border);">
+                <strong>3. WHY:</strong> cheap one broke<br />roommate hates clicking
+              </div>
+              <div style="background:var(--white);padding:7px 9px;border-radius:5px;border:1px solid var(--emerald-border);">
+                <strong>4. PLEASED:</strong> thoughtfulness<br />still uses daily &bull; <strong>PAST!</strong>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;color:var(--emerald-dark);margin-top:6px;">
+              Takes 35 seconds to jot; leaves 25 seconds to mentally rehearse your opening sentence and past-tense verbs (<em>bought, chose, noticed, beamed</em>).
+            </div>
+          </div>
+        </div>
+
+        <div class="exhibit-card" id="p2PacingExhibit">
+          <div class="exhibit-head">
+            <span class="exhibit-title">Exhibit: Part 2 Two-Minute Pacing Architecture</span>
+            <button type="button" class="btn btn-outline btn-sm" id="zoomP2Btn">Zoom Exhibit</button>
+          </div>
+          <div class="exhibit-body" id="p2PacingSvgWrap">
+            <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Part 2 two-minute pacing timeline">
+              <rect x="0" y="0" width="760" height="155" fill="#FAF9F6" rx="6" />
+              <line x1="30" y1="78" x2="730" y2="78" stroke="#CFCBC2" stroke-width="3" />
+              <!-- Segments -->
+              <rect x="30" y="42" width="140" height="36" rx="6" fill="#13293D" />
+              <text x="100" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">0:00&ndash;0:25 Intro / What</text>
+
+              <rect x="178" y="42" width="140" height="36" rx="6" fill="#1E40AF" />
+              <text x="248" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">0:25&ndash;0:50 Who / Context</text>
+
+              <rect x="326" y="42" width="194" height="36" rx="6" fill="#146C4E" />
+              <text x="423" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">0:50&ndash;1:25 Core Story / Why</text>
+
+              <rect x="528" y="42" width="202" height="36" rx="6" fill="#0F513A" />
+              <text x="629" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" font-weight="700">1:25&ndash;2:00 Impact / Reflection</text>
+
+              <!-- Lower Annotations -->
+              <text x="100" y="102" text-anchor="middle" fill="#1F2933" font-family="Arial, sans-serif" font-size="11" font-weight="700">~50 words</text>
+              <text x="100" y="118" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">Frame the event &amp; lock</text>
+              <text x="100" y="131" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">past tense from line 1</text>
+
+              <text x="248" y="102" text-anchor="middle" fill="#1F2933" font-family="Arial, sans-serif" font-size="11" font-weight="700">~50 words</text>
+              <text x="248" y="118" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">Specific person, setting,</text>
+              <text x="248" y="131" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">and background detail</text>
+
+              <text x="423" y="102" text-anchor="middle" fill="#1F2933" font-family="Arial, sans-serif" font-size="11" font-weight="700">~75&ndash;85 words</text>
+              <text x="423" y="118" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">Describe decision process,</text>
+              <text x="423" y="131" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">sensory detail, or obstacle</text>
+
+              <text x="629" y="102" text-anchor="middle" fill="#1F2933" font-family="Arial, sans-serif" font-size="11" font-weight="700">~75&ndash;85 words</text>
+              <text x="629" y="118" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">Explain reaction, lasting effect;</text>
+              <text x="629" y="131" text-anchor="middle" fill="#52606D" font-family="Arial, sans-serif" font-size="10">keep going till examiner stops you</text>
+
+              <text x="380" y="24" text-anchor="middle" fill="#13293D" font-family="Georgia, serif" font-size="13" font-weight="700">Approximate Speaking Target at Natural Pace (120&ndash;150 wpm): ~250&ndash;270 words</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="trap-banner">
+          <strong>Examiner Self-Check Questions:</strong> Before awarding any Part 2 score, check two decisive gates:
+          <strong>(1) Tense Gate:</strong> If the task is set in the past (e.g., <em>&ldquo;an occasion when you went to a crowded place&rdquo;</em> or <em>&ldquo;a present you bought&rdquo;</em>), did you hold past tense consistently&mdash;or slip into present tense?
+          <strong>(2) Clock Gate:</strong> Did you speak for the full two minutes? Never stop at 60&ndash;75 seconds just because you finished the final bullet; deepen your reflection until the examiner holds up a hand and says <em>&ldquo;Thank you.&rdquo;</em>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.1rem;color:var(--navy);margin:22px 0 8px;">Part 3: The 4-Step Abstract Answer Chain</h3>
+        <p style="font-size:0.87rem;color:var(--ink-soft);margin-bottom:8px;">
+          In Part 3, you are <strong>not shown the questions</strong> and must demonstrate four skills: <strong>give opinions</strong>, <strong>discuss in depth</strong>, <strong>express abstract ideas</strong>, and <strong>support opinions</strong>. Use this four-step chain to move smoothly beyond personal anecdote:
+        </p>
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Step 1</div>
+            <div class="chain-title">Rephrase Question</div>
+            <div class="chain-desc">Paraphrase the prompt&rsquo;s key concept in your own words to signal LR flexibility and buy 2 seconds to think.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Step 2</div>
+            <div class="chain-title">Clear Opinion</div>
+            <div class="chain-desc">Take a direct, nuanced stance (<em>&ldquo;I&rsquo;d lean toward a balance, though&hellip;&rdquo;</em>) rather than dodging the choice.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Step 3</div>
+            <div class="chain-title">Causal Reason</div>
+            <div class="chain-desc">Give at least one sensible <em>why/how</em> mechanism explaining the consequence or trade-off.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Step 4</div>
+            <div class="chain-title">Concrete / Societal Contrast</div>
+            <div class="chain-desc">Anchor the idea with a realistic societal example, age-group comparison, or past-vs-present shift.</div>
+          </div>
+        </div>
+
+        <div class="worked-card" style="margin-top:12px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <div class="chain-tag">Worked Part 3 Walkthrough &bull; Abstract Extension</div>
+              <h4 class="card-title">&ldquo;Do you think presents for children should be educational or just for fun?&rdquo;</h4>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm single-reveal-btn" data-target="p3WorkedReveal">Reveal 4-Step Model</button>
+          </div>
+          <p style="font-size:0.84rem;color:var(--ink-soft);">
+            Pause and mentally outline your 4 steps (Rephrase &rarr; Opinion &rarr; Causal Reason &rarr; Societal Contrast) before opening the model breakdown.
+          </p>
+          <div class="solution-reveal" id="p3WorkedReveal">
+            <div class="verdict-box">
+              <p style="font-family:var(--font-serif);font-size:0.95rem;color:var(--navy);line-height:1.65;margin-bottom:10px;">
+                &ldquo;<strong>[1. Rephrase]</strong> When it comes to choosing gifts for youngsters, <strong>[2. Clear Opinion]</strong> I don&rsquo;t think it has to be an either-or decision&mdash;ideally, a gift blends enjoyment with a subtle learning element. <strong>[3. Causal Reason]</strong> The reason is that kids quickly tune out anything that feels like extra homework, so purely academic toys often end up gathering dust, whereas play naturally holds their curiosity and keeps them practising problem-solving without noticing it. <strong>[4. Societal Contrast]</strong> Compared with the simple wooden blocks or board games my generation grew up with, today&rsquo;s parents can pick coding kits or creative building sets that feel entirely like play.&rdquo;
+              </p>
+              <div style="font-size:0.8rem;color:var(--ink-soft);">
+                <strong>Why this hits Band 8.0 criteria:</strong> Zero parroting (<em>&ldquo;choosing gifts for youngsters&rdquo;</em>), balanced direct stance, clear causal mechanism, natural idioms (<em>&ldquo;tune out&rdquo;</em>, <em>&ldquo;gathering dust&rdquo;</em>), and a generational contrast (94 words, ~40&ndash;45 seconds spoken).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small-note">
+          Optional external video guide: <a href="https://www.youtube.com/watch?v=TyYHs1-6Vls&amp;t=86s" target="_blank" rel="noopener noreferrer">IELTS Speaking Test Part 3 &mdash; How to Get a High Score (14:24)</a>.
+        </div>
+      </article>
+
+      <!-- LESSON 5 -->
+      <h2 class="section-title">
+        <span class="lesson-card-top">
+          <span class="sec-left"><span class="sec-num">L5</span> Searchable Official Speaking Band 7 vs. Band 8 Descriptor Matrix</span>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-cb" data-lesson="l5" />
+            <span>Mark Lesson Complete</span>
+          </label>
+        </span>
+      </h2>
+
+      <article class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Moving from Band 7 to Band 8 rarely comes from flashier words&mdash;it comes from shifting hesitation from <em>word-searching</em> to <em>content-thinking</em>, cutting inappropriate idiom attempts, and pushing error-free sentence share past the majority threshold.
+        </div>
+
+        <div class="trap-banner">
+          <strong>Transcript Grading Rule:</strong> Whenever you submit a written transcript <em>without</em> an audio recording, your AI Examiner prompt instructs strict scoring on <strong>FC</strong>, <strong>LR</strong>, and <strong>GRA</strong> while recording <strong><code>Pronunciation: N/A (text transcript)</code></strong>. Record local <code>.webm</code> audio in the Practice Desk to audit your own delivery and intonation. <a href="https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-weight:700;">Official IELTS Speaking Band Descriptors &nearr;</a>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;">
+          <input type="search" class="search-input" id="rubricSearch" placeholder="Search descriptors (e.g., hesitation, paraphrase, majority, accent)..." style="margin-bottom:8px;" />
+          <div class="filter-pills" id="rubricFilterPills">
+            <button type="button" class="filter-pill active" data-crit="all">All Criteria</button>
+            <button type="button" class="filter-pill" data-crit="FC">FC</button>
+            <button type="button" class="filter-pill" data-crit="LR">LR</button>
+            <button type="button" class="filter-pill" data-crit="GRA">GRA</button>
+            <button type="button" class="filter-pill" data-crit="Pronunciation">Pronunciation</button>
+          </div>
+        </div>
+
+        <table class="data-table" id="rubricTable">
+          <thead>
+            <tr>
+              <th style="width:14%;">Criterion</th>
+              <th style="width:22%;">Band 6 Anchor (Floor Check)</th>
+              <th style="width:26%;">Band 7 Reference</th>
+              <th style="width:26%;">Band 8 Reference</th>
+              <th style="width:12%;">7 &rarr; 8 Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-crit="FC">
+              <td><span class="criterion-chip fc">FC</span><br /><strong>Fluency &amp; coherence</strong></td>
+              <td>&ldquo;is willing to speak at length, though may lose coherence at times due to occasional repetition, self-correction or hesitation&rdquo;; &ldquo;uses a range of connectives and discourse markers but not always appropriately&rdquo;</td>
+              <td>&ldquo;speaks at length without noticeable effort or loss of coherence&rdquo;<br />&ldquo;may demonstrate language-related hesitation at times, or some repetition and/or self-correction&rdquo;<br />&ldquo;uses a range of connectives and discourse markers with some flexibility&rdquo;</td>
+              <td>&ldquo;speaks fluently with only occasional repetition or self-correction; hesitation is usually content-related and only rarely to search for language&rdquo;<br />&ldquo;develops topics coherently and appropriately&rdquo;</td>
+              <td>Eliminate searching for words; shift pauses to <em>ideas</em>, not grammar.</td>
+            </tr>
+            <tr data-crit="LR">
+              <td><span class="criterion-chip lr">LR</span><br /><strong>Lexical resource</strong></td>
+              <td>&ldquo;has a wide enough vocabulary to discuss topics at length and make meaning clear in spite of inappropriacies&rdquo;; &ldquo;generally paraphrases successfully&rdquo;</td>
+              <td>&ldquo;uses vocabulary resource flexibly to discuss a variety of topics&rdquo;<br />&ldquo;uses some less common and idiomatic vocabulary and shows some awareness of style and collocation, with some inappropriate choices&rdquo;<br />&ldquo;uses paraphrase effectively&rdquo;</td>
+              <td>&ldquo;uses a wide vocabulary resource readily and flexibly to convey precise meaning&rdquo;<br />&ldquo;uses less common and idiomatic vocabulary skilfully, with occasional inaccuracies&rdquo;<br />&ldquo;uses paraphrase effectively as required&rdquo;</td>
+              <td>Use idioms <em>skilfully</em> &amp; naturally&mdash;drop forced clichés immediately.</td>
+            </tr>
+            <tr data-crit="GRA">
+              <td><span class="criterion-chip gra">GRA</span><br /><strong>Grammatical range &amp; accuracy</strong></td>
+              <td>&ldquo;uses a mix of simple and complex structures, but with limited flexibility&rdquo;; &ldquo;may make frequent mistakes with complex structures, though these rarely cause comprehension problems&rdquo;</td>
+              <td>&ldquo;uses a range of complex structures with some flexibility&rdquo;<br />&ldquo;frequently produces error-free sentences, though some grammatical mistakes persist&rdquo;</td>
+              <td>&ldquo;uses a wide range of structures flexibly&rdquo;<br />&ldquo;produces a majority of error-free sentences with only very occasional inappropriacies or basic/non-systematic errors&rdquo;</td>
+              <td>Hold tense steady on Part 2 narratives; erase recurring slip patterns.</td>
+            </tr>
+            <tr data-crit="Pronunciation">
+              <td><span class="criterion-chip pron">Pron</span><br /><strong>Pronunciation</strong></td>
+              <td>&ldquo;uses a range of pronunciation features with mixed control&rdquo;; &ldquo;shows some effective use of features but this is not sustained&rdquo;; &ldquo;can generally be understood throughout, though mispronunciation of individual words or sounds reduces clarity at times&rdquo;</td>
+              <td>&ldquo;shows all the positive features of Band 6 and some, but not all, of the positive features of Band 8&rdquo;</td>
+              <td>&ldquo;uses a wide range of pronunciation features&rdquo;<br />&ldquo;sustains flexible use of features, with only occasional lapses&rdquo;<br />&ldquo;is easy to understand throughout; L1 accent has minimal effect on intelligibility&rdquo;</td>
+              <td><em>N/A on text transcripts;</em> submit audio for real scoring.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="small-note">Source: Verbatim excerpts from <em>IELTS Speaking band descriptors (public version)</em>.</div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         MODE 2: INTERACTIVE PRACTICE DESK (3 Complete Parts 1–3 Mock Sets)
+         ================================================================ -->
+    <section id="panel-practice" class="mode-panel" aria-labelledby="tab-practice">
+      <div class="anchor-card">
+        <strong>Practice Workflow:</strong> Pick a complete Parts 1&ndash;3 mock set below. Draft or paste your voice-to-text responses, run the live <strong>1-Minute Prep</strong> and <strong>2-Minute Long-Turn</strong> timers for Part 2, optionally record local <code>.webm</code> audio for self-audit, and copy a self-contained grading prompt for ChatGPT, Claude, DeepSeek, or Gemini.
+        <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-weight:700;">Official IELTS.org Speaking Samples &nearr;</a>
+      </div>
+
+      <!-- Set Selector Pills -->
+      <div class="task-selector" id="setSelector" role="tablist" aria-label="Speaking mock sets"></div>
+
+      <!-- Real-Exam Continuous 14-Min Linked Interview Controller -->
+      <div class="full-score-strip" id="spLinkedExamBar" style="margin-bottom:16px;">
+        <div class="fs-metrics">
+          <div>
+            <div class="fs-item-lbl">Full Linked Interview (14m)</div>
+            <div class="fs-item-val" id="fullExamSpClock">14:00</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;" id="spStageStepper">
+            <button type="button" class="btn btn-emerald btn-sm sp-stage-btn" data-sp-stage="1">1. Part 1 (4&ndash;5m)</button>
+            <span style="color:#94A3B8;">&rarr;</span>
+            <button type="button" class="btn btn-outline btn-sm sp-stage-btn" style="background:#FFFFFF;" data-sp-stage="2">2. Part 2 (1m+2m)</button>
+            <span style="color:#94A3B8;">&rarr;</span>
+            <button type="button" class="btn btn-outline btn-sm sp-stage-btn" style="background:#FFFFFF;" data-sp-stage="3">3. Part 3 (4&ndash;5m)</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-emerald btn-sm" id="fullExamSpStart">Start Full 14-Min Interview</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="fullExamSpPause">Pause</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="fullExamSpReset">Reset</button>
+        </div>
+      </div>
+
+      <!-- Active Set Split View -->
+      <div class="practice-split">
+        <!-- LEFT STICKY PANE: Overview, Cue Card, Local Audio Recorder, Live Metrics -->
+        <aside class="sticky-pane">
+          <div class="card" style="padding:18px 20px;">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div>
+                <div class="chain-tag" id="activeSetKicker">Mock Set 1 of 10 &bull; 11&ndash;14 min</div>
+                <h2 class="card-title" id="activeSetTitle">Workshop Classic</h2>
+              </div>
+              <span class="progress-chip" id="activeSetStatus">In Progress</span>
+            </div>
+            <p class="card-sub" id="activeSetSub"></p>
+            <div class="jump-links">
+              <a href="#sec-p1">Part 1</a>
+              <a href="#sec-p2">Part 2</a>
+              <a href="#sec-p3">Part 3</a>
+              <a href="#sec-check">Checklist</a>
+              <a href="#sec-export">Export</a>
+            </div>
+          </div>
+
+          <!-- Official-Style Cue Card -->
+          <div class="cue-card" id="activeCueCardWrap">
+            <div class="cue-card-head">
+              <span>Part 2 Task Card</span>
+              <button type="button" class="btn btn-outline btn-sm" id="zoomCueBtn" style="padding:2px 9px;font-size:0.72rem;">Zoom Card</button>
+            </div>
+            <div class="cue-card-body">
+              <div class="cue-card-prompt" id="cuePromptText"></div>
+              <p class="cue-lead">You should say:</p>
+              <ul id="cueBulletList"></ul>
+              <div style="margin-top:8px;">
+                <span class="tense-pill" id="cueTensePill"></span>
+              </div>
+              <div class="cue-followup">
+                <strong>Closing question after 2 min:</strong> <span id="cueFollowupText"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Local Audio Recorder + Audio Path Field -->
+          <div class="recorder-box">
+            <div id="audioRecorderMount"></div>
+            <label for="audioPathInput" style="display:block;font-size:0.77rem;font-weight:700;color:var(--navy);margin-top:10px;">
+              Saved Audio Filename / Path (optional)
+            </label>
+            <input type="text" id="audioPathInput" class="audio-path-input" placeholder="e.g., ielts_speaking_set1.webm (leave blank for text transcript only)" />
+            <div class="small-note" id="audioRuleNote">
+              Blank = export includes <code>Pronunciation: N/A (text transcript)</code>. Paste a local path after saving audio to request Pronunciation scoring.
+            </div>
+          </div>
+
+          <!-- Live Word Metrics -->
+          <div class="card" style="padding:16px 18px;margin-bottom:0;">
+            <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--navy);">Live Set Telemetry</div>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <div class="metric-val" id="metricP1Avg">0 w</div>
+                <div class="metric-lbl">Part 1 Avg/Q (target 20&ndash;30w)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metricP2Words">0 w</div>
+                <div class="metric-lbl">Part 2 Words (~240&ndash;280w = 2 min)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metricP3Avg">0 w</div>
+                <div class="metric-lbl">Part 3 Avg/Q (target 60w+)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metricTotalWords">0 w</div>
+                <div class="metric-lbl">Total Set Words Saved</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT WORKSPACE PANE: Part 1, Part 2 (Dual Timers), Part 3, Checklist, Exports -->
+        <div>
+          <!-- PART 1 -->
+          <div class="subpart-card" id="sec-p1">
+            <div class="subpart-head">
+              <div>
+                <div class="chain-tag">Part 1 &bull; 4&ndash;5 Minutes &bull; Scripted Interview</div>
+                <h3 class="subpart-title" id="p1TopicTitle">Part 1 Questions</h3>
+              </div>
+              <span class="word-pill" id="p1TotalPill">0 words</span>
+            </div>
+            <p class="small-note" style="margin:-4px 0 12px;">
+              Target <strong>20&ndash;30 natural words</strong> per answer: direct answer + natural paraphrase + 1 grounded detail (avoid memorized speeches or parroting the question).
+            </p>
+            <div id="p1QuestionsContainer"></div>
+            <div style="display:flex;justify-content:flex-end;margin:10px 0 4px;">
+              <button type="button" class="btn btn-primary btn-sm" id="spNextToP2Btn">Proceed to Part 2 Cue Card &rarr;</button>
+            </div>
+            <div class="export-bar">
+              <div class="export-bar-text">Part 1 Export (with strict rubric header)</div>
+              <div class="export-actions">
+                <button type="button" class="btn btn-emerald btn-sm" id="copyP1Btn">Copy Grading Prompt</button>
+                <button type="button" class="btn btn-outline btn-sm" id="aiP1Btn">Grade with AI (BYOK)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="dlP1Btn">Download .md Packet</button>
+              </div>
+            </div>
+            <div id="aiOutP1" style="display:none;"></div>
+          </div>
+
+          <!-- PART 2 -->
+          <div class="subpart-card emerald-top" id="sec-p2">
+            <div class="subpart-head">
+              <div>
+                <div class="chain-tag">Part 2 &bull; 1 Min Prep + 1&ndash;2 Min Long Turn</div>
+                <h3 class="subpart-title">Individual Long Turn Studio</h3>
+              </div>
+              <span class="word-pill" id="p2WordPill">0 words</span>
+            </div>
+
+            <!-- Dual Countdowns (Prep 1:00 + Long Turn 2:00) -->
+            <div class="timer-grid">
+              <div class="timer-strip compact">
+                <div class="timer-top-row">
+                  <span class="timer-label">1-Min Prep Countdown</span>
+                  <span class="timer-clock" id="prepClock">01:00</span>
+                </div>
+                <div class="timer-controls">
+                  <button type="button" class="btn btn-primary btn-sm" id="prepStartBtn">Start 1:00</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="prepPauseBtn">Pause</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="prepResetBtn">Reset</button>
+                </div>
+                <div class="timer-hint" id="prepHint">Bullet keywords only &mdash; never write full sentences.</div>
+              </div>
+
+              <div class="timer-strip compact">
+                <div class="timer-top-row">
+                  <span class="timer-label">2-Min Long-Turn Timer</span>
+                  <span class="timer-clock" id="turnClock">02:00</span>
+                </div>
+                <div class="timer-controls">
+                  <button type="button" class="btn btn-emerald btn-sm" id="turnStartBtn">Start 2:00</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="turnPauseBtn">Pause</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="turnResetBtn">Reset</button>
+                </div>
+                <div class="timer-hint" id="turnHint">Keep speaking until the clock reaches 00:00.</div>
+              </div>
+            </div>
+
+            <label for="p2Scratchpad" style="display:block;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:5px;">
+              Keyword-Only Bullet Scratchpad (1-Minute Prep)
+            </label>
+            <textarea id="p2Scratchpad" class="scratchpad" placeholder="- What: &#10;- Who / Context: &#10;- Why / Core detail: &#10;- Reaction / Impact: &#10;- Primary tense reminder:"></textarea>
+
+            <label for="p2Transcript" style="display:block;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:5px;">
+              Spoken Long-Turn Transcript (or Post-Speaking Dictation)
+            </label>
+            <textarea id="p2Transcript" class="composer" style="min-height:210px;" placeholder="Speak aloud for the full 2 minutes first, then type or paste your voice-to-text transcript here for strict FC / LR / GRA grading..."></textarea>
+
+            <div style="margin-top:12px;">
+              <label for="p2FollowupInput" style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:5px;">
+                <span id="p2FollowupLabel">Brief Closing Question</span>
+                <span class="word-pill" id="p2FollowupPill">0 words</span>
+              </label>
+              <textarea id="p2FollowupInput" class="short-composer" style="min-height:60px;" placeholder="Answer briefly in 1–2 natural sentences..."></textarea>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin:10px 0 4px;">
+              <button type="button" class="btn btn-primary btn-sm" id="spNextToP3Btn">Proceed to Linked Part 3 Discussion &rarr;</button>
+            </div>
+
+            <div class="export-bar">
+              <div class="export-bar-text">Part 2 Export (Cue Card + Scratchpad + Transcript)</div>
+              <div class="export-actions">
+                <button type="button" class="btn btn-emerald btn-sm" id="copyP2Btn">Copy Grading Prompt</button>
+                <button type="button" class="btn btn-outline btn-sm" id="aiP2Btn">Grade with AI (BYOK)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="dlP2Btn">Download .md Packet</button>
+              </div>
+            </div>
+            <div id="aiOutP2" style="display:none;"></div>
+          </div>
+
+          <!-- PART 3 -->
+          <div class="subpart-card" id="sec-p3">
+            <div class="subpart-head">
+              <div>
+                <div class="chain-tag">Part 3 &bull; 4&ndash;5 Minutes &bull; Abstract Discussion</div>
+                <h3 class="subpart-title" id="p3TopicTitle">Part 3 Questions</h3>
+              </div>
+              <span class="word-pill" id="p3TotalPill">0 words</span>
+            </div>
+            <p class="small-note" style="margin:-4px 0 12px;">
+              Apply the 4-step chain: <strong>Rephrase question &rarr; Clear opinion &rarr; Causal reason &rarr; Concrete / societal contrast</strong> (~60&ndash;100 words each).
+            </p>
+            <div id="p3QuestionsContainer"></div>
+            <div style="display:flex;justify-content:flex-end;margin:10px 0 4px;">
+              <button type="button" class="btn btn-emerald btn-sm" id="spFinishCopyBtn">Finish &amp; Copy Full Linked Interview &rarr;</button>
+            </div>
+            <div class="export-bar">
+              <div class="export-bar-text">Part 3 Export (Abstract Discussion &amp; Depth Check)</div>
+              <div class="export-actions">
+                <button type="button" class="btn btn-emerald btn-sm" id="copyP3Btn">Copy Grading Prompt</button>
+                <button type="button" class="btn btn-outline btn-sm" id="aiP3Btn">Grade with AI (BYOK)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="dlP3Btn">Download .md Packet</button>
+              </div>
+            </div>
+            <div id="aiOutP3" style="display:none;"></div>
+          </div>
+
+          <!-- BAND 7->8 SELF-CHECKLIST -->
+          <div class="checklist-box" id="sec-check">
+            <h4>Interactive Band 7 &rarr; 8 Self-Checklist (Autosaved per Mock Set)</h4>
+            <div id="checklistContainer"></div>
+            <div class="complete-toggle-row">
+              <label class="lesson-done-label">
+                <input type="checkbox" id="markSetCompleteCb" />
+                <span>Mark This Mock Set Completed (Syncs with Hub)</span>
+              </label>
+              <span class="small-note" style="margin-top:0;" id="checklistCountNote">0 / 6 checked</span>
+            </div>
+          </div>
+
+          <!-- FULL-SET EXPORT -->
+          <div class="export-bar" id="sec-export">
+            <div class="export-bar-text">Full Mock Set Export (Parts 1 + 2 + 3 + Checklist)</div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-emerald btn-sm" id="copyFullSetBtn">Copy Grading Prompt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="aiFullSetBtn">Grade with AI (BYOK)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="dlFullSetBtn">Download .md Packet</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetSetBtn">Reset Set</button>
+            </div>
+          </div>
+          <div id="aiOutFullSet" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- MODULE-WIDE EXPORT ACROSS ALL 3 SETS -->
+      <div class="export-bar" style="margin-top:26px;background:var(--surface);border-color:var(--line-strong);">
+        <div class="export-bar-text" style="color:var(--navy);">
+          Module-Wide Speaking Export &mdash; bundle all saved responses across Sets 1&ndash;10 into a self-contained AI grading prompt.
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-emerald btn-sm" id="copyAllSetsBtn">Copy All Sets for Coach</button>
+          <button type="button" class="btn btn-outline btn-sm" id="dlAllSetsBtn">Download All Sets .md</button>
+          <button type="button" class="btn btn-danger btn-sm" id="resetModuleBtn">Reset Speaking Progress</button>
+        </div>
+      </div>
+      <!-- Footer References & Compliance -->
+      <footer data-shared-footer></footer>
+    </section>
+  </main>
+
+  <script src="workbench-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var MODULE_ID = "speaking";
+      var TOTAL_LESSONS = 5;
+      var TOTAL_SETS = 10;
+
+      /* ================================================================
+         ORIGINAL DATA: Lesson 2 Part 1 Band Ladder (6 Calibrated Responses)
+         ================================================================ */
+      var BAND_LADDER = [
+        {
+          id: "tv1",
+          num: 1,
+          answer: "Yes, I enjoy.",
+          expectedKey: "3-4",
+          badgeLabel: "Band 3–4",
+          badgeClass: "band-low",
+          verdict: "Extremely brief reply with a missing grammatical object after a transitive verb ('enjoy' requires an object such as 'it'). Signals Band 3 to Band 4.",
+          criteria: "GRA: Incomplete verb phrase. FC: Minimal length with zero natural extension."
+        },
+        {
+          id: "tv2",
+          num: 2,
+          answer: "Yes, I enjoy watching documentaries.",
+          expectedKey: "4-5",
+          badgeLabel: "Band 4–5",
+          badgeClass: "band-low",
+          verdict: "Grammatically accurate, yet repeats the prompt wording almost verbatim with no follow-up reason or personal detail. Typical Band 4 to Band 5.",
+          criteria: "LR: Parrots the prompt instead of paraphrasing. FC: Single basic clause."
+        },
+        {
+          id: "tv3",
+          num: 3,
+          answer: "Yes, I really like unwinding with short shows after dinner.",
+          expectedKey: "5-6",
+          badgeLabel: "Band 5–6",
+          badgeClass: "band-mid",
+          verdict: "Clean grammar and natural paraphrasing ('unwinding with short shows'), though still quite concise. Likely Band 5.5 to Band 6.",
+          criteria: "LR: Natural paraphrase. FC: Accurate but short; leaves limited evidence for Band 7."
+        },
+        {
+          id: "tv4",
+          num: 4,
+          answer: "Definitely — I'm a big fan of science series, and I usually stream an episode or two most evenings to switch off after work.",
+          expectedKey: "6-7",
+          badgeLabel: "Band 6–7",
+          badgeClass: "band-mid",
+          verdict: "Natural phrasing ('big fan', 'switch off') with a concrete frequency detail across a smooth compound sentence. Solid Band 6.5 to Band 7.",
+          criteria: "LR: Idiomatic collocations without sounding forced. FC: Natural length and flow."
+        },
+        {
+          id: "tv5",
+          num: 5,
+          answer: "Honestly, I barely watched anything a couple of years ago, but lately I've been hooked on short wildlife documentaries — in fact, I'll probably finish a new series tonight.",
+          expectedKey: "7-8",
+          badgeLabel: "Band 7–8",
+          badgeClass: "band-high",
+          verdict: "Effortless past → present perfect → future tense shift, natural lexical chunk ('hooked on'), and ideal ~30-word conversational pacing. Band 7.5 to Band 8.",
+          criteria: "GRA: Seamless multi-tense control. LR: Natural, unforced expression. FC: Hits the 25–35w sweet spot."
+        },
+        {
+          id: "tv6",
+          num: 6,
+          answer: "Television is a ubiquitous medium in modern society. Speaking of leisure, my main pastime is playing badminton with friends every Saturday morning without fail.",
+          expectedKey: "flag",
+          badgeLabel: "Off-Topic / Flagged",
+          badgeClass: "band-flag",
+          verdict: "Opens with a stiff textbook cliché and abruptly pivots to a pre-memorized hobby script without answering the question. Immediately triggers examiner scrutiny.",
+          criteria: "FC / Relevance: Evades the direct question and signals rehearsed scripting."
+        }
+      ];
+
+      /* ================================================================
+         ORIGINAL DATA: 10 Complete Linked Parts 1–3 Mock Sets
+         ================================================================ */
+      var CHECKLIST_ITEMS = [
+        { id: "ck_p1_len", label: "Part 1 replies hit ~20\u201330 words naturally (no 5-word stubs, no 60-word speeches)." },
+        { id: "ck_idioms", label: "Zero forced idioms, unnatural openers, or parroted prompt wording." },
+        { id: "ck_p2_notes", label: "Part 2 notes used brief keyword bullets only (never full scripted sentences)." },
+        { id: "ck_p2_time", label: "Part 2 sustained close to the full 2 minutes without stopping early." },
+        { id: "ck_tense", label: "Consistent verb tense held on past-event narratives (zero past-to-present drift)." },
+        { id: "ck_p3_chain", label: "Part 3 answers rephrased the question + gave at least one sensible reason or contrast." }
+      ];
+
+      var MOCK_SETS = [
+        {
+          id: "set1",
+          shortLabel: "Set 1: Neighbourhoods & Spending",
+          kicker: "Mock Set 1 of 10 \u2022 Community & Everyday Choices",
+          title: "Neighbourhoods, Local Shops & Everyday Spending",
+          subtitle: "Calibrate concise Part 1 replies, past-tense narrative control in Part 2, and consumer-culture analysis in Part 3.",
+          p1Topic: "Part 1 \u2014 Neighbourhoods & Local Shops",
+          p1Questions: [
+            "Do you currently live in a busy city district or a quieter residential area?",
+            "What do you appreciate most about the street or neighbourhood where you live?",
+            "Are there many independent cafes or family-run shops near your home?",
+            "When buying everyday items, do you prefer small local stores or large supermarkets? Why?"
+          ],
+          cueCard: {
+            prompt: "Describe a thoughtful gift you chose for someone that made them genuinely happy.",
+            bullets: [
+              "what the gift was",
+              "who you gave it to",
+              "how you decided on that particular item",
+              "And explain why the recipient reacted so warmly."
+            ],
+            tense: "Past Tense Primary (chose, bought, gave, reacted)",
+            followup: "Do you usually enjoy shopping for gifts?"
+          },
+          p3Topic: "Part 3 \u2014 Gift Giving & Modern Consumer Habits",
+          p3Questions: [
+            "Why do people sometimes prefer giving experiences rather than physical objects today?",
+            "How have children's expectations around birthday or holiday gifts changed over recent decades?",
+            "Should gifts for young children focus mainly on learning, or is pure play equally valuable?",
+            "To what extent does seasonal advertising pressure families into overspending?"
+          ]
+        },
+        {
+          id: "set2",
+          shortLabel: "Set 2: Study, Tech & Society",
+          kicker: "Mock Set 2 of 10 \u2022 Academic & Modern Life",
+          title: "Work/Study, Useful Technology & Human Skills",
+          subtitle: "Practice mixing past learning narratives with present-day habits and abstract automation debates.",
+          p1Topic: "Part 1 \u2014 Work/Study & Daily Routines",
+          p1Questions: [
+            "Do you work, or are you a student?",
+            "What do you enjoy most about your current subject or job?",
+            "What is the first thing you usually do after waking up on weekdays?",
+            "Has your daily routine changed much compared with two years ago?"
+          ],
+          cueCard: {
+            prompt: "Describe a useful skill or technology you learned to use recently.",
+            bullets: [
+              "what the skill or technology was",
+              "when and how you learned it",
+              "whether it was difficult to learn",
+              "And explain why it has been useful to you."
+            ],
+            tense: "Mixed Tense (Past for learning + Present Perfect/Present for impact)",
+            followup: "Do you think you will keep using it in the future?"
+          },
+          p3Topic: "Part 3 \u2014 Technology, Automation & Human Skills",
+          p3Questions: [
+            "How has modern technology changed the way people learn new skills compared with previous generations?",
+            "Do you think growing reliance on digital tools is weakening practical everyday skills?",
+            "Which human abilities do you think automation and artificial intelligence will struggle most to replace?",
+            "Should governments or companies be responsible for retraining workers whose jobs are replaced by technology?"
+          ]
+        },
+        {
+          id: "set3",
+          shortLabel: "Set 3: Media, Influence & Ed",
+          kicker: "Mock Set 3 of 10 \u2022 Culture & Analytical Depth",
+          title: "Reading/Films, Influential Person & Education",
+          subtitle: "Push beyond simple personal preferences into thoughtful Band 8 comparisons of mentorship and media influence.",
+          p1Topic: "Part 1 \u2014 Reading, Films & Free Time",
+          p1Questions: [
+            "Do you like reading books or articles in your free time?",
+            "What kinds of films or series do you usually watch to unwind?",
+            "Do you prefer watching a movie at the cinema or at home? Why?",
+            "How do you usually spend a free weekend afternoon?"
+          ],
+          cueCard: {
+            prompt: "Describe a person who strongly influenced how you think or learn.",
+            bullets: [
+              "who this person was",
+              "how you knew them",
+              "what they said or did that influenced you",
+              "And explain how your thinking or learning changed because of them."
+            ],
+            tense: "Past Tense Primary (met, taught, encouraged, shifted, changed)",
+            followup: "Are you still in contact with this person?"
+          },
+          p3Topic: "Part 3 \u2014 Education, Mentorship & Social Change",
+          p3Questions: [
+            "In what ways can a mentor or teacher shape a young person beyond academic grades?",
+            "Do you think traditional classroom teaching is still effective in an era of online information?",
+            "How do social media and online creators influence the way young people form opinions today?",
+            "What qualities separate a genuinely influential role model from someone who is merely popular?"
+          ]
+        },
+        {
+          id: "set4",
+          shortLabel: "Set 4: Hometown & Belongings",
+          kicker: "Mock Set 4 of 10 \u2022 Place, Objects & Identity",
+          title: "Hometown Change, Meaningful Objects & Consumer Identity",
+          subtitle: "Practice describing evolving hometown landscapes, everyday meaningful belongings, and shifting views on material status.",
+          p1Topic: "Part 1 \u2014 Hometown & Living Spaces",
+          p1Questions: [
+            "How has the town or city where you grew up changed over the past ten years?",
+            "Which public space in your hometown would you recommend to a first-time visitor?",
+            "What makes a flat or house feel genuinely comfortable to you?",
+            "If you could redesign one room in your home, what would you change?"
+          ],
+          cueCard: {
+            prompt: "Describe a practical object you own that holds strong personal meaning for you.",
+            bullets: [
+              "what the object is and where it came from",
+              "how long you have kept it",
+              "how often you use or look at it",
+              "And explain why it matters more to you than its monetary price."
+            ],
+            tense: "Mixed Present & Past (have kept it for..., received it when..., still use it to...)",
+            followup: "Would you find it difficult to replace if it were lost?"
+          },
+          p3Topic: "Part 3 \u2014 Material Status, Minimalism & Brand Culture",
+          p3Questions: [
+            "Why do certain possessions signal social status in one era yet lose prestige in another?",
+            "Do younger generations value ownership less than their parents did?",
+            "How effectively does digital marketing convince people to upgrade functional items early?",
+            "Could minimalist lifestyles ever become mainstream in high-consumption cities?"
+          ]
+        },
+        {
+          id: "set5",
+          shortLabel: "Set 5: Achievement & Modern Work",
+          kicker: "Mock Set 5 of 10 \u2022 Career & Ambition",
+          title: "Daily Life, Personal Achievement & Future of Work",
+          subtitle: "Practice articulating concrete past milestones in Part 2 and evaluating workplace incentives and ambition in Part 3.",
+          p1Topic: "Part 1 \u2014 Daily Routines & Time Management",
+          p1Questions: [
+            "Are you more of a morning person or an evening person?",
+            "What part of your daily routine do you enjoy the most?",
+            "Do you prefer planning your day in detail or keeping your schedule flexible?",
+            "Has your daily routine changed much over the past few years?"
+          ],
+          cueCard: {
+            prompt: "Describe a difficult goal or project you completed that made you feel proud.",
+            bullets: [
+              "what the goal or project was",
+              "why it was challenging",
+              "how you managed to complete it",
+              "And explain why completing it made you feel proud."
+            ],
+            tense: "Past Tense Primary (set out to, struggled with, overcame, accomplished)",
+            followup: "Would you take on a similar challenge again?"
+          },
+          p3Topic: "Part 3 \u2014 Ambition, Workplace Motivation & Success",
+          p3Questions: [
+            "Why do some people set much more ambitious goals than others?",
+            "Do you think financial rewards are the most effective way to motivate employees?",
+            "How has remote or hybrid work changed the way people define career success?",
+            "Should schools focus more on resilience and failure than on exam perfection?"
+          ]
+        },
+        {
+          id: "set6",
+          shortLabel: "Set 6: Urban Living & Environment",
+          kicker: "Mock Set 6 of 10 \u2022 Sustainability & Policy",
+          title: "Cities, Environmental Challenges & Public Policy",
+          subtitle: "High-frequency academic policy pool designed to test Band 8 lexical precision and balanced argumentation in Part 3.",
+          p1Topic: "Part 1 \u2014 Parks, Weather & Neighbourhoods",
+          p1Questions: [
+            "Are there many parks or green spaces near where you live?",
+            "What kind of weather do you find most comfortable?",
+            "How has your neighbourhood changed in recent years?",
+            "Do you prefer living in a busy city centre or a quieter suburb?"
+          ],
+          cueCard: {
+            prompt: "Describe an environmental problem in your city or region that concerns you.",
+            bullets: [
+              "what the problem is",
+              "what causes it",
+              "how it affects local residents",
+              "And explain what you think could be done to improve the situation."
+            ],
+            tense: "Present & Modal Conditionals (affects, stems from, could be mitigated if...)",
+            followup: "Do local residents talk about this issue often?"
+          },
+          p3Topic: "Part 3 \u2014 Environmental Responsibility & Urban Policy",
+          p3Questions: [
+            "Who bears greater responsibility for solving environmental problems: individuals or governments?",
+            "Why do many people still struggle to adopt sustainable habits even when they know the risks?",
+            "How can rapidly growing cities balance affordable housing with green public spaces?",
+            "Do international climate agreements actually change national behaviour, or are economic incentives stronger?"
+          ]
+        },
+        {
+          id: "set7",
+          shortLabel: "Set 7: Travel & Global Mobility",
+          kicker: "Mock Set 7 of 10 \u2022 Transport, Tourism & Connectivity",
+          title: "Commuting, Memorable Public Journeys & Sustainable Mobility",
+          subtitle: "Full linked Parts 1\u20133 mock moving from everyday commuting to a past narrative journey and global tourism policy.",
+          p1Topic: "Part 1 \u2014 Daily Commuting & Public Transport",
+          p1Questions: [
+            "How do you usually travel to work or university each day?",
+            "Is public transport reliable and affordable in your city?",
+            "Do you prefer travelling by train, bus, or private car for longer trips?",
+            "Has the way people commute in your area changed over the last five years?"
+          ],
+          cueCard: {
+            prompt: "Describe a memorable journey you made by public transport.",
+            bullets: [
+              "where you travelled to and from",
+              "what kind of public transport you used",
+              "who you were with or who you met along the way",
+              "And explain why this journey stayed in your memory."
+            ],
+            tense: "Past Tense Primary (boarded, delayed, struck up a conversation, left a lasting impression)",
+            followup: "Would you take that exact same route again?"
+          },
+          p3Topic: "Part 3 \u2014 Tourism, Sustainable Mobility & Borderless Travel",
+          p3Questions: [
+            "Why do some major cities struggle to persuade car owners to switch to public transport?",
+            "Does mass international tourism do more to preserve local heritage or erode it?",
+            "Should governments tax short-haul flights heavily to encourage high-speed rail travel?",
+            "How might autonomous electric transit reshape where people choose to live in the next twenty years?"
+          ]
+        },
+        {
+          id: "set8",
+          shortLabel: "Set 8: Health & Public Wellbeing",
+          kicker: "Mock Set 8 of 10 \u2022 Lifestyle, Habits & Healthcare Policy",
+          title: "Daily Habits, Preventive Health & Modern Healthcare Systems",
+          subtitle: "Full linked Parts 1\u20133 mock testing habit descriptions, conditional speculation, and Band 8 public-health reasoning.",
+          p1Topic: "Part 1 \u2014 Sleep, Exercise & Staying Healthy",
+          p1Questions: [
+            "What do you usually do to stay physically active during a busy week?",
+            "Do you think you get enough sleep on weekdays?",
+            "Are healthy food options easy to find near your campus or workplace?",
+            "Did you play any sports regularly when you were in secondary school?"
+          ],
+          cueCard: {
+            prompt: "Describe a healthy habit or physical activity you started recently or would like to start.",
+            bullets: [
+              "what the habit or activity is",
+              "when and where you do it (or plan to do it)",
+              "what motivated you to choose it",
+              "And explain how it improves your daily energy or focus."
+            ],
+            tense: "Present Perfect / Future Conditional (have recently adopted, would help me unwind, keeps my energy steady)",
+            followup: "Is it easy to stick to this habit when you are stressed?"
+          },
+          p3Topic: "Part 3 \u2014 Preventive Medicine, Mental Wellbeing & Healthcare Policy",
+          p3Questions: [
+            "Should national healthcare budgets prioritise preventive education over hospital treatment?",
+            "Why do many young adults experience higher stress levels despite living with greater material convenience?",
+            "How effective are sugar taxes and nutrition labels at changing what families actually buy?",
+            "To what extent should employers be responsible for protecting their staff's mental wellbeing?"
+          ]
+        },
+        {
+          id: "set9",
+          shortLabel: "Set 9: Media & Digital Attention",
+          kicker: "Mock Set 9 of 10 \u2022 Journalism, Podcasts & Information Trust",
+          title: "News Habits, Perspective-Shifting Media & Public Trust",
+          subtitle: "Full linked Parts 1\u20133 mock probing everyday media consumption, past narrative reflection, and Band 8 media-literacy analysis.",
+          p1Topic: "Part 1 \u2014 News Habits, Podcasts & Reading",
+          p1Questions: [
+            "How do you usually keep up with current events each day?",
+            "Do you prefer reading long articles, watching short videos, or listening to podcasts?",
+            "Are you more interested in local news or international news?",
+            "Has the way you follow the news changed since you started university?"
+          ],
+          cueCard: {
+            prompt: "Describe a documentary, podcast, or news article that changed how you view a topic.",
+            bullets: [
+              "what the documentary, podcast, or article was about",
+              "when and why you came across it",
+              "what specific argument or evidence stood out to you",
+              "And explain how it changed your perspective on that issue."
+            ],
+            tense: "Past Tense Primary + Reflection (watched, challenged my assumptions, made me reconsider)",
+            followup: "Did you recommend it to anyone else?"
+          },
+          p3Topic: "Part 3 \u2014 Journalism Trust, Misinformation & the Attention Economy",
+          p3Questions: [
+            "Why do many people find it harder to trust mainstream news outlets today than in the past?",
+            "How do short-form social media feeds affect young people's ability to engage with complex public issues?",
+            "Should technology platforms be legally fined for amplifying false information, or does that risk censorship?",
+            "Can independent subscription journalism survive if most readers expect online news to be free?"
+          ]
+        },
+        {
+          id: "set10",
+          shortLabel: "Set 10: Culture & Heritage",
+          kicker: "Mock Set 10 of 10 \u2022 Architecture, History & Urban Identity",
+          title: "Historic Landmarks, Museums & Preserving Cultural Heritage",
+          subtitle: "Full linked Parts 1\u20133 mock testing descriptive precision, architectural vocabulary, and urban preservation debates.",
+          p1Topic: "Part 1 \u2014 Historic Buildings, Museums & Local Culture",
+          p1Questions: [
+            "Are there many historic buildings or traditional streets in your hometown?",
+            "Do you enjoy visiting museums or heritage exhibitions when you travel?",
+            "Do you prefer the look of modern glass skyscrapers or older traditional architecture?",
+            "Have you ever learned a traditional craft or cultural skill?"
+          ],
+          cueCard: {
+            prompt: "Describe an old building or historic landmark in your region that you find impressive.",
+            bullets: [
+              "what the building or landmark is and where it is located",
+              "what it looks like and when it was built",
+              "what it is used for today",
+              "And explain why you think it is worth preserving."
+            ],
+            tense: "Present & Past Passive Descriptive (was constructed in, features intricate, has been restored as)",
+            followup: "Do tourists visit this place frequently?"
+          },
+          p3Topic: "Part 3 \u2014 Heritage Preservation, Urban Renewal & Cultural Identity",
+          p3Questions: [
+            "Why is it important for rapidly modernising cities to preserve old buildings rather than replacing them with high-rises?",
+            "Who should pay for restoring historic landmarks: taxpayers, private developers, or tourists through entry fees?",
+            "Does turning traditional neighbourhoods into commercial tourist districts preserve culture or dilute it?",
+            "How can architects design new public buildings that respect local heritage without simply copying the past?"
+          ]
+        }
+      ];
+
+      /* ================================================================
+         HELPERS
+         ================================================================ */
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeAvg(nums) {
+        if (!nums || !nums.length) return 0;
+        var sum = 0;
+        for (var i = 0; i < nums.length; i++) sum += Number(nums[i]) || 0;
+        var avg = Math.round(sum / nums.length);
+        return isNaN(avg) ? 0 : avg;
+      }
+
+      function getSetById(id) {
+        for (var i = 0; i < MOCK_SETS.length; i++) {
+          if (MOCK_SETS[i].id === id) return MOCK_SETS[i];
+        }
+        return MOCK_SETS[0];
+      }
+
+      /* ================================================================
+         MODE SWITCHER (Masterclass vs. Practice Desk)
+         ================================================================ */
+      var tabMaster = document.getElementById("tab-masterclass");
+      var tabPractice = document.getElementById("tab-practice");
+      var panelMaster = document.getElementById("panel-masterclass");
+      var panelPractice = document.getElementById("panel-practice");
+
+      function switchMode(mode) {
+        var isMaster = mode === "masterclass";
+        tabMaster.classList.toggle("active", isMaster);
+        tabMaster.setAttribute("aria-selected", isMaster ? "true" : "false");
+        tabPractice.classList.toggle("active", !isMaster);
+        tabPractice.setAttribute("aria-selected", !isMaster ? "true" : "false");
+        panelMaster.classList.toggle("active", isMaster);
+        panelPractice.classList.toggle("active", !isMaster);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabMaster.addEventListener("click", function () { switchMode("masterclass"); });
+      tabPractice.addEventListener("click", function () { switchMode("practice"); });
+
+      /* ================================================================
+         TOPBAR PROGRESS SYNC
+         ================================================================ */
+      function refreshProgressChips() {
+        var st = IELTSCore.getModuleStats(MODULE_ID, { totalLessons: TOTAL_LESSONS, totalTasks: TOTAL_SETS });
+        document.getElementById("lessonChip").textContent = st.lessonsDone + "/" + TOTAL_LESSONS + " Lessons";
+        document.getElementById("setChip").textContent = st.tasksCompleted + "/" + TOTAL_SETS + " Mock Sets";
+        document.getElementById("timeChip").textContent = (st.totalSeconds / 60).toFixed(1) + " min logged";
+        renderSetPills();
+      }
+
+      /* ================================================================
+         MODE 1: LESSON CHECKBOXES & EXHIBITS
+         ================================================================ */
+      function initLessons() {
+        var modState = IELTSCore.getModuleState(MODULE_ID);
+        var cbs = document.querySelectorAll(".lesson-cb");
+        cbs.forEach(function (cb) {
+          var lid = cb.getAttribute("data-lesson");
+          cb.checked = !!(modState.lessons && modState.lessons[lid]);
+          cb.addEventListener("change", function () {
+            IELTSCore.setLessonDone(MODULE_ID, lid, cb.checked);
+            refreshProgressChips();
+          });
+        });
+      }
+
+      document.getElementById("zoomP2Btn").addEventListener("click", function () {
+        var svgHtml = document.getElementById("p2PacingSvgWrap").innerHTML;
+        IELTSCore.openModal("Part 2 Two-Minute Pacing Architecture", svgHtml +
+          '<p style="font-size:0.86rem;color:var(--ink-soft);margin-top:12px;">Use the 1-minute prep window strictly for keyword bullets. Aim for natural steady pace (~120&ndash;150 words per minute) and keep developing your final reflection until the examiner ends the turn at 2:00.</p>');
+      });
+
+      /* ================================================================
+         MODE 1: L2 INTERACTIVE BAND LADDER
+         ================================================================ */
+      var checkedLadderIds = {};
+
+      function updateLadderCount() {
+        var count = Object.keys(checkedLadderIds).length;
+        document.getElementById("ladderScore").textContent = count + " / " + BAND_LADDER.length + " verdicts checked";
+      }
+
+      function renderBandLadder() {
+        var host = document.getElementById("bandLadderContainer");
+        var html = "";
+        BAND_LADDER.forEach(function (item) {
+          var wc = IELTSCore.countWords(item.answer);
+          html +=
+            '<div class="worked-card" data-ladder-id="' + item.id + '">' +
+              '<div class="card-header" style="margin-bottom:6px;">' +
+                '<div>' +
+                  '<div class="chain-tag">Question: &ldquo;Do you like watching TV?&rdquo; &bull; Candidate Response ' + item.num + ' of 6</div>' +
+                  '<span class="small-note" style="margin-top:0;">Word count: ' + wc + ' words</span>' +
+                '</div>' +
+                '<span class="word-pill">Predict First</span>' +
+              '</div>' +
+              '<div class="quote-block">&ldquo;' + escapeHtml(item.answer) + '&rdquo;</div>' +
+              '<div class="predict-row">' +
+                '<label for="pred-' + item.id + '" style="font-size:0.82rem;font-weight:700;color:var(--navy);">Your estimate:</label>' +
+                '<select id="pred-' + item.id + '" class="predict-select" data-ladder="' + item.id + '">' +
+                  '<option value="">Choose a Band range...</option>' +
+                  '<option value="3-4">Band 3–4 (wrong basic grammar)</option>' +
+                  '<option value="4-5">Band 4–5 (parroting prompt wording)</option>' +
+                  '<option value="5-6">Band 5–6 (accurate, too short)</option>' +
+                  '<option value="6-7">Band 6–7 (paraphrase + natural idiom)</option>' +
+                  '<option value="7-8">Band 7–8 (phrasal verb + tense shift)</option>' +
+                  '<option value="flag">Off-topic / Flagged (memorization)</option>' +
+                '</select>' +
+                '<button type="button" class="btn btn-primary btn-sm ladder-reveal-btn" data-target="rev-' + item.id + '" data-ladder="' + item.id + '">Reveal Examiner Verdict</button>' +
+                '<span class="match-chip" id="match-' + item.id + '"></span>' +
+              '</div>' +
+              '<div class="solution-reveal" id="rev-' + item.id + '">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">' +
+                  '<span class="band-badge ' + item.badgeClass + '">' + escapeHtml(item.badgeLabel) + '</span>' +
+                  '<strong style="font-size:0.86rem;color:var(--navy);">Examiner Verdict (Sample #' + item.num + '):</strong>' +
+                '</div>' +
+                '<p style="font-size:0.89rem;color:var(--ink);font-style:italic;margin-bottom:6px;">&ldquo;' + escapeHtml(item.verdict) + '&rdquo;</p>' +
+                '<div style="font-size:0.81rem;color:var(--ink-soft);"><strong>Why:</strong> ' + escapeHtml(item.criteria) + '</div>' +
+              '</div>' +
+            '</div>';
+        });
+        host.innerHTML = html;
+
+        host.querySelectorAll(".ladder-reveal-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var targetId = btn.getAttribute("data-target");
+            var lid = btn.getAttribute("data-ladder");
+            var revEl = document.getElementById(targetId);
+            var selEl = document.getElementById("pred-" + lid);
+            var chipEl = document.getElementById("match-" + lid);
+            var item = BAND_LADDER.filter(function (x) { return x.id === lid; })[0];
+            if (!revEl || !item) return;
+
+            var nowHidden = revEl.classList.contains("hidden");
+            if (nowHidden) {
+              revEl.classList.remove("hidden");
+              btn.textContent = "Hide Verdict";
+              checkedLadderIds[lid] = true;
+              updateLadderCount();
+              if (selEl && selEl.value) {
+                chipEl.classList.add("show");
+                if (selEl.value === item.expectedKey) {
+                  chipEl.className = "match-chip show ok";
+                  chipEl.textContent = "Exact match!";
+                } else {
+                  chipEl.className = "match-chip show diff";
+                  chipEl.textContent = "Actual: " + item.badgeLabel;
+                }
+              } else {
+                chipEl.className = "match-chip";
+                chipEl.textContent = "";
+              }
+            } else {
+              revEl.classList.add("hidden");
+              btn.textContent = "Reveal Examiner Verdict";
+            }
+          });
+        });
+
+        host.querySelectorAll(".predict-select").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var lid = sel.getAttribute("data-ladder");
+            var revEl = document.getElementById("rev-" + lid);
+            var chipEl = document.getElementById("match-" + lid);
+            var item = BAND_LADDER.filter(function (x) { return x.id === lid; })[0];
+            if (!revEl || revEl.classList.contains("hidden") || !item) return;
+            if (!sel.value) {
+              chipEl.className = "match-chip";
+              chipEl.textContent = "";
+              return;
+            }
+            if (sel.value === item.expectedKey) {
+              chipEl.className = "match-chip show ok";
+              chipEl.textContent = "Exact match!";
+            } else {
+              chipEl.className = "match-chip show diff";
+              chipEl.textContent = "Actual: " + item.badgeLabel;
+            }
+          });
+        });
+      }
+
+      /* Single reveal button for L4 Part 3 worked example */
+      document.querySelectorAll(".single-reveal-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-target"));
+          if (!target) return;
+          var isHidden = target.classList.toggle("hidden");
+          btn.textContent = isHidden ? "Reveal 4-Step Model" : "Hide 4-Step Model";
+        });
+      });
+
+      /* Sync global Quiz Toggle and start with solutions hidden so learners predict first */
+      var globalQuizBtn = document.getElementById("globalQuizBtn");
+      renderBandLadder();
+      IELTSCore.initQuizToggle(globalQuizBtn);
+      globalQuizBtn.addEventListener("click", function () {
+        var isHiddenNow = globalQuizBtn.classList.contains("active");
+        document.querySelectorAll(".ladder-reveal-btn").forEach(function (b) {
+          b.textContent = isHiddenNow ? "Reveal Examiner Verdict" : "Hide Verdict";
+        });
+        document.querySelectorAll(".single-reveal-btn").forEach(function (b) {
+          b.textContent = isHiddenNow ? "Reveal 4-Step Model" : "Hide 4-Step Model";
+        });
+      });
+      /* Keep Quiz Mode default consistent across all 4 modules (solutions visible until toggled) */
+
+      /* ================================================================
+         MODE 1: L5 SEARCHABLE BAND 7 VS BAND 8 DESCRIPTOR MATRIX
+         ================================================================ */
+      var activeCritFilter = "all";
+      var rubricSearch = document.getElementById("rubricSearch");
+
+      function applyRubricFilter() {
+        var query = String(rubricSearch.value || "").trim().toLowerCase();
+        var rows = document.querySelectorAll("#rubricTable tbody tr");
+        rows.forEach(function (row) {
+          var crit = row.getAttribute("data-crit");
+          var text = row.textContent.toLowerCase();
+          var critOk = (activeCritFilter === "all" || crit === activeCritFilter);
+          var textOk = (!query || text.indexOf(query) !== -1);
+          row.classList.toggle("hidden-row", !(critOk && textOk));
+        });
+      }
+
+      rubricSearch.addEventListener("input", applyRubricFilter);
+      document.querySelectorAll("#rubricFilterPills .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll("#rubricFilterPills .filter-pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          activeCritFilter = pill.getAttribute("data-crit") || "all";
+          applyRubricFilter();
+        });
+      });
+
+      /* ================================================================
+         MODE 2: INTERACTIVE PRACTICE DESK (3 Mock Sets)
+         ================================================================ */
+      var activeSetId = MOCK_SETS[0].id;
+      var prepTimer = null;
+      var turnTimer = null;
+      var flushTurnElapsed = null;
+
+      function getSetAnswersObject(setId) {
+        var st = IELTSCore.getTaskState(MODULE_ID, setId);
+        return st.answers || {};
+      }
+
+      function buildCombinedSetSummary(setObj, saved) {
+        var ans = saved.answers || {};
+        var lines = [];
+        lines.push("**Part 1 (" + setObj.p1Topic + "):**");
+        setObj.p1Questions.forEach(function (q, idx) {
+          var v = String(ans["p1_" + idx] || "").trim();
+          if (v) lines.push("- Q" + (idx + 1) + " (" + IELTSCore.countWords(v) + "w): " + v);
+        });
+        if (String(ans.p2_transcript || "").trim()) {
+          lines.push("\n**Part 2 Long Turn (" + IELTSCore.countWords(ans.p2_transcript) + "w):**\n" + String(ans.p2_transcript).trim());
+        }
+        if (String(ans.p2_followup || "").trim()) {
+          lines.push("\n**Part 2 Closing Q:** " + String(ans.p2_followup).trim());
+        }
+        lines.push("\n**Part 3 (" + setObj.p3Topic + "):**");
+        setObj.p3Questions.forEach(function (q, idx) {
+          var v = String(ans["p3_" + idx] || "").trim();
+          if (v) lines.push("- Q" + (idx + 1) + " (" + IELTSCore.countWords(v) + "w): " + v);
+        });
+        var joined = lines.join("\n").trim();
+        var hasContent = !!(
+          setObj.p1Questions.some(function (_, i) { return String(ans["p1_" + i] || "").trim().length > 0; }) ||
+          String(ans.p2_transcript || "").trim().length > 0 ||
+          String(ans.p2_followup || "").trim().length > 0 ||
+          setObj.p3Questions.some(function (_, i) { return String(ans["p3_" + i] || "").trim().length > 0; })
+        );
+        return hasContent ? joined : "";
+      }
+
+      function computeSetWordStats(setObj, ans) {
+        var p1Counts = setObj.p1Questions.map(function (_, i) { return IELTSCore.countWords(ans["p1_" + i] || ""); });
+        var p1Sum = p1Counts.reduce(function (a, b) { return a + b; }, 0);
+        var p1NonZero = p1Counts.filter(function (c) { return c > 0; });
+        var p2Words = IELTSCore.countWords(ans.p2_transcript || "");
+        var p2FollowWords = IELTSCore.countWords(ans.p2_followup || "");
+        var p3Counts = setObj.p3Questions.map(function (_, i) { return IELTSCore.countWords(ans["p3_" + i] || ""); });
+        var p3Sum = p3Counts.reduce(function (a, b) { return a + b; }, 0);
+        var p3NonZero = p3Counts.filter(function (c) { return c > 0; });
+        var total = p1Sum + p2Words + p2FollowWords + p3Sum;
+        return {
+          p1Counts: p1Counts,
+          p1Sum: p1Sum,
+          p1Avg: safeAvg(p1NonZero),
+          p2Words: p2Words,
+          p2FollowWords: p2FollowWords,
+          p3Counts: p3Counts,
+          p3Sum: p3Sum,
+          p3Avg: safeAvg(p3NonZero),
+          total: total
+        };
+      }
+
+      function persistActiveSet(patch) {
+        var setObj = getSetById(activeSetId);
+        var prev = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+        var merged = Object.assign({}, prev, patch);
+        var stats = computeSetWordStats(setObj, merged.answers || {});
+        var summaryAnswer = buildCombinedSetSummary(setObj, merged);
+        IELTSCore.saveTaskState(MODULE_ID, activeSetId, Object.assign({}, patch, {
+          title: setObj.shortLabel + " — " + setObj.title,
+          taskType: "Speaking Full Mock Set (Parts 1–3)",
+          wordCount: stats.total,
+          answer: summaryAnswer
+        }));
+        updateLiveMetrics(setObj, merged.answers || {});
+        refreshProgressChips();
+      }
+
+      function updateWordPillP1(el, count) {
+        if (!el) return;
+        el.textContent = count + " words";
+        el.classList.remove("met", "warn");
+        if (count >= 20 && count <= 38) {
+          el.classList.add("met");
+          el.textContent = count + " words (target hit)";
+        } else if (count > 45) {
+          el.classList.add("warn");
+          el.textContent = count + " words (trim down)";
+        } else if (count > 0 && count < 15) {
+          el.classList.add("warn");
+          el.textContent = count + " words (too short)";
+        }
+      }
+
+      function updateWordPillP2(el, count) {
+        if (!el) return;
+        el.classList.remove("met", "warn");
+        if (count >= 220) {
+          el.classList.add("met");
+          el.textContent = count + " words (~2 min pace)";
+        } else if (count >= 120) {
+          el.classList.add("warn");
+          el.textContent = count + " words (extend closer to 2 min)";
+        } else {
+          el.textContent = count + " words";
+        }
+      }
+
+      function updateWordPillP3(el, count) {
+        if (!el) return;
+        el.classList.remove("met", "warn");
+        if (count >= 60) {
+          el.classList.add("met");
+          el.textContent = count + " words (solid depth)";
+        } else if (count > 0 && count < 35) {
+          el.classList.add("warn");
+          el.textContent = count + " words (add reason + contrast)";
+        } else {
+          el.textContent = count + " words";
+        }
+      }
+
+      function updateLiveMetrics(setObj, ans) {
+        var st = computeSetWordStats(setObj, ans);
+        document.getElementById("metricP1Avg").textContent = st.p1Avg + " w";
+        document.getElementById("metricP2Words").textContent = st.p2Words + " w";
+        document.getElementById("metricP3Avg").textContent = st.p3Avg + " w";
+        document.getElementById("metricTotalWords").textContent = st.total + " w";
+        document.getElementById("p1TotalPill").textContent = st.p1Sum + " words total";
+        updateWordPillP2(document.getElementById("p2WordPill"), st.p2Words);
+        document.getElementById("p2FollowupPill").textContent = st.p2FollowWords + " words";
+        document.getElementById("p3TotalPill").textContent = st.p3Sum + " words total";
+      }
+
+      function renderSetPills() {
+        var host = document.getElementById("setSelector");
+        var html = "";
+        MOCK_SETS.forEach(function (s) {
+          var saved = IELTSCore.getTaskState(MODULE_ID, s.id);
+          var isDone = !!(saved.completed || (saved.wordCount && saved.wordCount >= 120));
+          var classes = "task-pill" + (s.id === activeSetId ? " active" : "") + (isDone ? " done-pill" : "");
+          html += '<button type="button" class="' + classes + '" data-set-id="' + s.id + '">' + escapeHtml(s.shortLabel) + (isDone ? " \u2713" : "") + "</button>";
+        });
+        host.innerHTML = html;
+        host.querySelectorAll(".task-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var nextId = btn.getAttribute("data-set-id");
+            if (nextId && nextId !== activeSetId) {
+              saveTimersAndPause();
+              activeSetId = nextId;
+              renderActiveSet();
+            }
+          });
+        });
+      }
+
+      function saveTimersAndPause() {
+        if (prepTimer) prepTimer.pause();
+        if (turnTimer) turnTimer.pause();
+        if (typeof flushTurnElapsed === "function") flushTurnElapsed();
+      }
+
+      function updateAudioNoteDisplay(val) {
+        var noteEl = document.getElementById("audioRuleNote");
+        var trimmed = String(val || "").trim();
+        if (trimmed) {
+          noteEl.innerHTML = "Audio path attached: <code>" + escapeHtml(trimmed) + "</code> &mdash; exported prompt will invite Pronunciation scoring.";
+        } else {
+          noteEl.innerHTML = "Blank = export includes <code>Pronunciation: N/A (text transcript)</code>. Paste a local path after saving audio to request Pronunciation scoring.";
+        }
+      }
+
+      function initPart2Timers(setId) {
+        var prepDisplay = document.getElementById("prepClock");
+        var prepStart = document.getElementById("prepStartBtn");
+        var prepPause = document.getElementById("prepPauseBtn");
+        var prepReset = document.getElementById("prepResetBtn");
+        var prepHint = document.getElementById("prepHint");
+
+        var turnDisplay = document.getElementById("turnClock");
+        var turnStart = document.getElementById("turnStartBtn");
+        var turnPause = document.getElementById("turnPauseBtn");
+        var turnReset = document.getElementById("turnResetBtn");
+        var turnHint = document.getElementById("turnHint");
+
+        /* Clone buttons to strip any listeners from the previously rendered set */
+        function freshClone(el) {
+          var copy = el.cloneNode(true);
+          el.parentNode.replaceChild(copy, el);
+          return copy;
+        }
+        prepStart = freshClone(prepStart);
+        prepPause = freshClone(prepPause);
+        prepReset = freshClone(prepReset);
+        turnStart = freshClone(turnStart);
+        turnPause = freshClone(turnPause);
+        turnReset = freshClone(turnReset);
+
+        var lastRecordedTurn = 0;
+
+        flushTurnElapsed = function () {
+          if (!turnTimer) return;
+          var curElapsed = turnTimer.getElapsed();
+          if (curElapsed > lastRecordedTurn) {
+            var delta = curElapsed - lastRecordedTurn;
+            lastRecordedTurn = curElapsed;
+            var cur = IELTSCore.getTaskState(MODULE_ID, setId);
+            var nextSec = (Number(cur.elapsedSeconds) || 0) + delta;
+            IELTSCore.saveTaskState(MODULE_ID, setId, { elapsedSeconds: nextSec });
+            var st = IELTSCore.getModuleStats(MODULE_ID, { totalLessons: TOTAL_LESSONS, totalTasks: TOTAL_SETS });
+            document.getElementById("timeChip").textContent = (st.totalSeconds / 60).toFixed(1) + " min logged";
+          }
+        };
+
+        prepTimer = IELTSCore.createTimer({
+          targetSeconds: 60,
+          displayEl: prepDisplay,
+          startBtn: prepStart,
+          pauseBtn: prepPause,
+          resetBtn: prepReset,
+          onTick: function (elapsed) {
+            var left = 60 - elapsed;
+            if (left <= 0) prepHint.textContent = "Prep time up — click Start 2:00 and begin speaking!";
+            else if (left <= 15) prepHint.textContent = "Last 15s: lock your opening line & primary verb tense.";
+            else prepHint.textContent = "Bullet keywords only — never write full sentences.";
+          }
+        });
+
+        turnTimer = IELTSCore.createTimer({
+          targetSeconds: 120,
+          displayEl: turnDisplay,
+          startBtn: turnStart,
+          pauseBtn: turnPause,
+          resetBtn: turnReset,
+          onTick: function (elapsed) {
+            var left = 120 - elapsed;
+            if (left <= 0) turnHint.textContent = "Full 2:00 reached! Finish your final thought cleanly.";
+            else if (elapsed >= 90) turnHint.textContent = "Strong length (1:30+). Wrap up with your lasting reflection.";
+            else if (elapsed >= 60) turnHint.textContent = "Halfway there — deepen why it mattered; do not stop early.";
+            else turnHint.textContent = "Keep speaking until the clock reaches 00:00.";
+
+            if (elapsed > lastRecordedTurn && elapsed % 5 === 0) {
+              flushTurnElapsed();
+            } else if (elapsed === 0) {
+              lastRecordedTurn = 0;
+            }
+          }
+        });
+        turnPause.addEventListener("click", function () {
+          if (typeof flushTurnElapsed === "function") flushTurnElapsed();
+        });
+      }
+
+      function renderActiveSet() {
+        var setObj = getSetById(activeSetId);
+        var saved = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+        var ans = saved.answers || {};
+        var checks = saved.checklist || {};
+
+        /* Header & Cue Card */
+        document.getElementById("activeSetKicker").textContent = setObj.kicker;
+        document.getElementById("activeSetTitle").textContent = setObj.title;
+        document.getElementById("activeSetSub").textContent = setObj.subtitle;
+        var setDone = !!(saved.completed || (saved.wordCount && saved.wordCount >= 120));
+        document.getElementById("activeSetStatus").textContent = setDone ? "Completed" : "In Progress";
+
+        document.getElementById("cuePromptText").textContent = setObj.cueCard.prompt;
+        document.getElementById("cueBulletList").innerHTML = setObj.cueCard.bullets.map(function (b) {
+          return "<li>" + escapeHtml(b) + "</li>";
+        }).join("");
+        document.getElementById("cueTensePill").textContent = setObj.cueCard.tense;
+        document.getElementById("cueFollowupText").textContent = "\u201c" + setObj.cueCard.followup + "\u201d";
+
+        /* Audio Recorder & Saved Path */
+        IELTSCore.createAudioRecorder(document.getElementById("audioRecorderMount"), "ielts_speaking_" + setObj.id);
+        var audioInput = document.getElementById("audioPathInput");
+        audioInput.value = saved.audioPath || "";
+        updateAudioNoteDisplay(audioInput.value);
+
+        /* Part 1 Questions */
+        document.getElementById("p1TopicTitle").textContent = setObj.p1Topic;
+        var p1Host = document.getElementById("p1QuestionsContainer");
+        p1Host.innerHTML = setObj.p1Questions.map(function (q, idx) {
+          var key = "p1_" + idx;
+          var val = ans[key] || "";
+          return (
+            '<div class="sp-q-item">' +
+              '<div class="sp-q-head">' +
+                '<span class="sp-q-label"><span class="q-num">P1.' + (idx + 1) + '</span>' + escapeHtml(q) + '</span>' +
+                '<span class="word-pill" id="pill-' + key + '">0 words</span>' +
+              '</div>' +
+              '<textarea class="short-composer" data-field="' + key + '" placeholder="Target: 20–30 natural words (direct answer + paraphrase + 1 extra detail)...">' + escapeHtml(val) + '</textarea>' +
+            '</div>'
+          );
+        }).join("");
+
+        p1Host.querySelectorAll("textarea").forEach(function (ta) {
+          var key = ta.getAttribute("data-field");
+          updateWordPillP1(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
+          ta.addEventListener("input", function () {
+            var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
+            curAns[key] = ta.value;
+            updateWordPillP1(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
+            persistActiveSet({ answers: curAns });
+          });
+        });
+
+        /* Part 2 Inputs + Timers */
+        var p2Notes = document.getElementById("p2Scratchpad");
+        var p2Trans = document.getElementById("p2Transcript");
+        var p2Follow = document.getElementById("p2FollowupInput");
+        document.getElementById("p2FollowupLabel").textContent = "Closing Question: \u201c" + setObj.cueCard.followup + "\u201d";
+        p2Notes.value = ans.p2_notes || "";
+        p2Trans.value = ans.p2_transcript || "";
+        p2Follow.value = ans.p2_followup || "";
+
+        initPart2Timers(setObj.id);
+
+        /* Part 3 Questions */
+        document.getElementById("p3TopicTitle").textContent = setObj.p3Topic;
+        var p3Host = document.getElementById("p3QuestionsContainer");
+        p3Host.innerHTML = setObj.p3Questions.map(function (q, idx) {
+          var key = "p3_" + idx;
+          var val = ans[key] || "";
+          return (
+            '<div class="sp-q-item">' +
+              '<div class="sp-q-head">' +
+                '<span class="sp-q-label"><span class="q-num">P3.' + (idx + 1) + '</span>' + escapeHtml(q) + '</span>' +
+                '<span class="word-pill" id="pill-' + key + '">0 words</span>' +
+              '</div>' +
+              '<textarea class="med-composer" data-field="' + key + '" placeholder="Rephrase question → Clear opinion → Causal reason → Concrete / societal contrast...">' + escapeHtml(val) + '</textarea>' +
+            '</div>'
+          );
+        }).join("");
+
+        p3Host.querySelectorAll("textarea").forEach(function (ta) {
+          var key = ta.getAttribute("data-field");
+          updateWordPillP3(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
+          ta.addEventListener("input", function () {
+            var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
+            curAns[key] = ta.value;
+            updateWordPillP3(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
+            persistActiveSet({ answers: curAns });
+          });
+        });
+
+        /* Self-Checklist */
+        var ckHost = document.getElementById("checklistContainer");
+        ckHost.innerHTML = CHECKLIST_ITEMS.map(function (ck) {
+          return (
+            '<label class="check-item">' +
+              '<input type="checkbox" class="set-ck-cb" data-ck="' + ck.id + '"' + (checks[ck.id] ? " checked" : "") + ' />' +
+              '<span>' + escapeHtml(ck.label) + '</span>' +
+            '</label>'
+          );
+        }).join("");
+
+        function updateCkNote() {
+          var doneCount = 0;
+          ckHost.querySelectorAll(".set-ck-cb").forEach(function (c) { if (c.checked) doneCount += 1; });
+          document.getElementById("checklistCountNote").textContent = doneCount + " / " + CHECKLIST_ITEMS.length + " checked";
+        }
+        updateCkNote();
+
+        ckHost.querySelectorAll(".set-ck-cb").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            var savedNow = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+            var nextCk = Object.assign({}, savedNow.checklist || {});
+            nextCk[cb.getAttribute("data-ck")] = cb.checked;
+            updateCkNote();
+            persistActiveSet({ checklist: nextCk });
+          });
+        });
+
+        var markCb = document.getElementById("markSetCompleteCb");
+        markCb.checked = !!saved.completed;
+
+        updateLiveMetrics(setObj, ans);
+        renderSetPills();
+      }
+
+      /* Wire static Part 2 & audio path inputs once */
+      document.getElementById("p2Scratchpad").addEventListener("input", function () {
+        var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
+        curAns.p2_notes = this.value;
+        persistActiveSet({ answers: curAns });
+      });
+      document.getElementById("p2Transcript").addEventListener("input", function () {
+        var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
+        curAns.p2_transcript = this.value;
+        persistActiveSet({ answers: curAns });
+      });
+      document.getElementById("p2FollowupInput").addEventListener("input", function () {
+        var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
+        curAns.p2_followup = this.value;
+        persistActiveSet({ answers: curAns });
+      });
+      document.getElementById("audioPathInput").addEventListener("input", function () {
+        updateAudioNoteDisplay(this.value);
+        persistActiveSet({ audioPath: this.value });
+      });
+      document.getElementById("markSetCompleteCb").addEventListener("change", function () {
+        persistActiveSet({ completed: this.checked });
+        document.getElementById("activeSetStatus").textContent = this.checked ? "Completed" : "In Progress";
+      });
+
+      document.getElementById("zoomCueBtn").addEventListener("click", function () {
+        var setObj = getSetById(activeSetId);
+        var bulletsHtml = setObj.cueCard.bullets.map(function (b) { return "<li>" + escapeHtml(b) + "</li>"; }).join("");
+        IELTSCore.openModal(
+          "Part 2 Cue Card — " + setObj.shortLabel,
+          '<div class="cue-card" style="margin:0;">' +
+            '<div class="cue-card-head"><span>Official-Style Task Card</span><span>1 min prep &bull; 1&ndash;2 min talk</span></div>' +
+            '<div class="cue-card-body" style="padding:24px;">' +
+              '<div class="cue-card-prompt" style="font-size:1.3rem;">' + escapeHtml(setObj.cueCard.prompt) + '</div>' +
+              '<p class="cue-lead" style="font-size:0.95rem;">You should say:</p>' +
+              '<ul style="font-size:1.05rem;">' + bulletsHtml + '</ul>' +
+              '<div style="margin-top:14px;"><span class="tense-pill">' + escapeHtml(setObj.cueCard.tense) + '</span></div>' +
+              '<div class="cue-followup" style="font-size:0.92rem;"><strong>Closing question:</strong> &ldquo;' + escapeHtml(setObj.cueCard.followup) + '&rdquo;</div>' +
+            '</div>' +
+          '</div>'
+        );
+      });
+
+      /* ================================================================
+         DUAL-GRANULARITY EXPORT BUILDERS (Per-Part, Full-Set, Module-Wide)
+         ================================================================ */
+      function formatAudioNote(saved) {
+        var path = String((saved && saved.audioPath) || "").trim();
+        if (path) {
+          return "Audio file attached: " + path + " (Transcribe and score Pronunciation too.)";
+        }
+        return "No audio file attached — Pronunciation: N/A (text transcript).";
+      }
+
+      function buildChecklistArray(saved) {
+        var ck = (saved && saved.checklist) || {};
+        return CHECKLIST_ITEMS.map(function (item) {
+          return { label: item.label, checked: !!ck[item.id] };
+        });
+      }
+
+      function buildPart1Export(setObj, saved) {
+        var ans = (saved && saved.answers) || {};
+        var totalWords = 0;
+        var items = setObj.p1Questions.map(function (q, idx) {
+          var v = String(ans["p1_" + idx] || "").trim();
+          var wc = IELTSCore.countWords(v);
+          totalWords += wc;
+          return {
+            title: setObj.shortLabel + " — Part 1, Q" + (idx + 1),
+            taskType: "Speaking Part 1 (Interview)",
+            wordCount: wc,
+            wordTarget: "20–30 words",
+            audioNote: formatAudioNote(saved),
+            prompt: q,
+            userAnswer: v
+          };
+        });
+        return IELTSCore.buildExportMarkdown({
+          module: "Speaking",
+          scopeLabel: setObj.shortLabel + " — Part 1 (" + totalWords + "w)",
+          targetMinutes: 5,
+          elapsedSeconds: Number(saved.elapsedSeconds) || 0,
+          items: items
+        });
+      }
+
+      function buildPart2Export(setObj, saved) {
+        var ans = (saved && saved.answers) || {};
+        var transcript = String(ans.p2_transcript || "").trim();
+        var followup = String(ans.p2_followup || "").trim();
+        var promptText = setObj.cueCard.prompt + "\nYou should say:\n- " + setObj.cueCard.bullets.join("\n- ") + "\nClosing Q: " + setObj.cueCard.followup;
+        return IELTSCore.buildExportMarkdown({
+          module: "Speaking",
+          scopeLabel: setObj.shortLabel + " — Part 2 Long Turn",
+          targetMinutes: 4,
+          elapsedSeconds: Number(saved.elapsedSeconds) || 0,
+          items: [{
+            title: setObj.shortLabel + " — Part 2 Individual Long Turn",
+            taskType: "Speaking Part 2 (1 min prep + 1–2 min uninterrupted)",
+            wordCount: IELTSCore.countWords(transcript),
+            wordTarget: "~240–280 words (2 min at natural pace)",
+            audioNote: formatAudioNote(saved),
+            prompt: promptText,
+            planNotes: ans.p2_notes || "",
+            userAnswer: transcript + (followup ? ("\n\n**Closing Question Response:** " + followup) : ""),
+            notes: "Primary Tense Check: " + setObj.cueCard.tense
+          }]
+        });
+      }
+
+      function buildPart3Export(setObj, saved) {
+        var ans = (saved && saved.answers) || {};
+        var totalWords = 0;
+        var items = setObj.p3Questions.map(function (q, idx) {
+          var v = String(ans["p3_" + idx] || "").trim();
+          var wc = IELTSCore.countWords(v);
+          totalWords += wc;
+          return {
+            title: setObj.shortLabel + " — Part 3, Q" + (idx + 1),
+            taskType: "Speaking Part 3 (Abstract Discussion)",
+            wordCount: wc,
+            wordTarget: "60–100 words (Rephrase → Opinion → Reason → Contrast)",
+            audioNote: formatAudioNote(saved),
+            prompt: q,
+            userAnswer: v
+          };
+        });
+        return IELTSCore.buildExportMarkdown({
+          module: "Speaking",
+          scopeLabel: setObj.shortLabel + " — Part 3 (" + totalWords + "w)",
+          targetMinutes: 5,
+          elapsedSeconds: Number(saved.elapsedSeconds) || 0,
+          items: items
+        });
+      }
+
+      function buildFullSetItems(setObj, saved) {
+        var ans = (saved && saved.answers) || {};
+        var audioNote = formatAudioNote(saved);
+        var p1Text = setObj.p1Questions.map(function (q, i) {
+          var v = String(ans["p1_" + i] || "").trim();
+          return "**Q" + (i + 1) + ":** " + q + "\n> " + (v || "*(No response entered)*") + " *(" + IELTSCore.countWords(v) + "w)*";
+        }).join("\n\n");
+        var p3Text = setObj.p3Questions.map(function (q, i) {
+          var v = String(ans["p3_" + i] || "").trim();
+          return "**Q" + (i + 1) + ":** " + q + "\n> " + (v || "*(No response entered)*") + " *(" + IELTSCore.countWords(v) + "w)*";
+        }).join("\n\n");
+        var p2Transcript = String(ans.p2_transcript || "").trim();
+        var p2Follow = String(ans.p2_followup || "").trim();
+        var st = computeSetWordStats(setObj, ans);
+
+        return [
+          {
+            title: setObj.shortLabel + " — Part 1: " + setObj.p1Topic.replace(/^Part 1\s+\u2014\s+/, ""),
+            taskType: "Speaking Part 1 (Interview)",
+            wordCount: st.p1Sum,
+            wordTarget: "20–30 words per Q",
+            audioNote: audioNote,
+            userAnswer: p1Text
+          },
+          {
+            title: setObj.shortLabel + " — Part 2: Individual Long Turn",
+            taskType: "Speaking Part 2 (1 min prep + 1–2 min talk)",
+            wordCount: st.p2Words,
+            wordTarget: "~240–280 words (2 min)",
+            audioNote: audioNote,
+            prompt: setObj.cueCard.prompt + "\n- " + setObj.cueCard.bullets.join("\n- ") + "\nClosing Q: " + setObj.cueCard.followup,
+            planNotes: ans.p2_notes || "",
+            userAnswer: p2Transcript + (p2Follow ? ("\n\n**Closing Q Response:** " + p2Follow) : ""),
+            notes: "Tense Check: " + setObj.cueCard.tense
+          },
+          {
+            title: setObj.shortLabel + " — Part 3: " + setObj.p3Topic.replace(/^Part 3\s+\u2014\s+/, ""),
+            taskType: "Speaking Part 3 (Abstract Discussion)",
+            wordCount: st.p3Sum,
+            wordTarget: "60–100 words per Q",
+            audioNote: audioNote,
+            userAnswer: p3Text,
+            checklist: buildChecklistArray(saved)
+          }
+        ];
+      }
+
+      function buildFullSetExport(setObj, saved) {
+        return IELTSCore.buildExportMarkdown({
+          module: "Speaking",
+          scopeLabel: setObj.shortLabel + " — Complete Mock (Parts 1–3)",
+          targetMinutes: 14,
+          elapsedSeconds: Number(saved.elapsedSeconds) || 0,
+          items: buildFullSetItems(setObj, saved)
+        });
+      }
+
+      function buildAllSetsExport() {
+        var allItems = [];
+        var totalSec = 0;
+        MOCK_SETS.forEach(function (s) {
+          var saved = IELTSCore.getTaskState(MODULE_ID, s.id);
+          totalSec += Number(saved.elapsedSeconds) || 0;
+          var hasAny = !!(saved.answer || (saved.answers && Object.keys(saved.answers).length > 0) || saved.audioPath);
+          if (hasAny) {
+            allItems = allItems.concat(buildFullSetItems(s, saved));
+          }
+        });
+        if (!allItems.length) {
+          allItems.push({
+            title: "No Speaking mock responses saved yet",
+            userAnswer: "Enter transcripts for at least one mock set in the Practice Desk before exporting.",
+            audioNote: "No audio file attached — Pronunciation: N/A (text transcript)."
+          });
+        }
+        return IELTSCore.buildExportMarkdown({
+          module: "Speaking",
+          scopeLabel: "All Saved Mock Sets (Sets 1–" + MOCK_SETS.length + ")",
+          targetMinutes: 42,
+          elapsedSeconds: totalSec,
+          items: allItems
+        });
+      }
+
+      /* Wire Export & Reset Buttons */
+      document.getElementById("copyP1Btn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildPart1Export(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
+      });
+      document.getElementById("dlP1Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        IELTSCore.downloadMarkdown("ielts_speaking_" + s.id + "_part1.md", buildPart1Export(s, IELTSCore.getTaskState(MODULE_ID, activeSetId)));
+      });
+
+      document.getElementById("copyP2Btn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildPart2Export(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
+      });
+      document.getElementById("dlP2Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        IELTSCore.downloadMarkdown("ielts_speaking_" + s.id + "_part2.md", buildPart2Export(s, IELTSCore.getTaskState(MODULE_ID, activeSetId)));
+      });
+
+      document.getElementById("copyP3Btn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildPart3Export(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
+      });
+      document.getElementById("dlP3Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        IELTSCore.downloadMarkdown("ielts_speaking_" + s.id + "_part3.md", buildPart3Export(s, IELTSCore.getTaskState(MODULE_ID, activeSetId)));
+      });
+
+      document.getElementById("copyFullSetBtn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildFullSetExport(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
+      });
+      document.getElementById("dlFullSetBtn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        IELTSCore.downloadMarkdown("ielts_speaking_" + s.id + "_full.md", buildFullSetExport(s, IELTSCore.getTaskState(MODULE_ID, activeSetId)));
+      });
+
+      function runSpeakingAiGrade(btnEl, outEl, partLabel, promptText, transcriptText) {
+        if (!window.IELTSAiExaminer) {
+          IELTSCore.toast("AI Examiner module unavailable.");
+          return;
+        }
+        var orig = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = "Grading...";
+        window.IELTSAiExaminer.gradeSpeaking({
+          partLabel: partLabel,
+          prompt: promptText,
+          transcript: transcriptText
+        }).then(function (res) {
+          window.IELTSAiExaminer.renderDiagnosticCard(outEl, res);
+          IELTSCore.toast(partLabel + " graded by AI Examiner.");
+        }).catch(function (err) {
+          if (err && err.message && err.message !== "AI Examiner is Offline.") {
+            IELTSCore.toast(err.message);
+          }
+        }).finally(function () {
+          btnEl.disabled = false;
+          btnEl.textContent = orig;
+        });
+      }
+
+      document.getElementById("aiP1Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+        var ans = (st && st.answers) || {};
+        var promptTxt = (s.part1.questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
+        var transTxt = (s.part1.questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p1_" + i] || ""); }).join("\n\n");
+        runSpeakingAiGrade(this, document.getElementById("aiOutP1"), s.shortLabel + " Part 1", promptTxt, transTxt);
+      });
+
+      document.getElementById("aiP2Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+        var ans = (st && st.answers) || {};
+        var promptTxt = s.part2.prompt + "\n" + (s.part2.bullets || []).join(" | ");
+        var transTxt = (ans.p2_transcript || "") + (ans.p2_followup ? ("\n\nClosing follow-up: " + ans.p2_followup) : "");
+        runSpeakingAiGrade(this, document.getElementById("aiOutP2"), s.shortLabel + " Part 2", promptTxt, transTxt);
+      });
+
+      document.getElementById("aiP3Btn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+        var ans = (st && st.answers) || {};
+        var promptTxt = (s.part3.questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
+        var transTxt = (s.part3.questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p3_" + i] || ""); }).join("\n\n");
+        runSpeakingAiGrade(this, document.getElementById("aiOutP3"), s.shortLabel + " Part 3", promptTxt, transTxt);
+      });
+
+      document.getElementById("aiFullSetBtn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        var md = buildFullSetExport(s, IELTSCore.getTaskState(MODULE_ID, activeSetId));
+        runSpeakingAiGrade(this, document.getElementById("aiOutFullSet"), s.shortLabel + " Full Interview (Parts 1–3)", s.title, md);
+      });
+
+      document.getElementById("copyAllSetsBtn").addEventListener("click", function () {
+        IELTSCore.copyToClipboard(buildAllSetsExport(), this);
+      });
+      document.getElementById("dlAllSetsBtn").addEventListener("click", function () {
+        IELTSCore.downloadMarkdown("ielts_speaking_all_mock_sets.md", buildAllSetsExport());
+      });
+
+      document.getElementById("resetSetBtn").addEventListener("click", function () {
+        var s = getSetById(activeSetId);
+        if (window.confirm("Clear all saved transcripts, notes, checklist marks, and audio path for " + s.shortLabel + "?")) {
+          saveTimersAndPause();
+          IELTSCore.saveTaskState(MODULE_ID, activeSetId, {
+            title: s.shortLabel + " — " + s.title,
+            answers: {},
+            checklist: {},
+            audioPath: "",
+            wordCount: 0,
+            elapsedSeconds: 0,
+            completed: false,
+            answer: ""
+          });
+          renderActiveSet();
+          refreshProgressChips();
+          IELTSCore.toast(s.shortLabel + " cleared.");
+        }
+      });
+
+      document.getElementById("resetModuleBtn").addEventListener("click", function () {
+        if (window.confirm("Reset all Speaking lesson checkboxes and all " + MOCK_SETS.length + " mock sets?")) {
+          saveTimersAndPause();
+          IELTSCore.resetModule(MODULE_ID);
+          initLessons();
+          renderActiveSet();
+          refreshProgressChips();
+          IELTSCore.toast("All Speaking progress has been reset.");
+        }
+      });
+
+      /* Continuous 14-Min Linked Interview Controller & Stage Stepper */
+      var fullExamSpTimer = IELTSCore.createTimer({
+        targetSeconds: 14 * 60,
+        displayEl: document.getElementById("fullExamSpClock"),
+        startBtn: document.getElementById("fullExamSpStart"),
+        pauseBtn: document.getElementById("fullExamSpPause"),
+        resetBtn: document.getElementById("fullExamSpReset")
+      });
+
+      function setSpeakingStage(stageNum) {
+        document.querySelectorAll(".sp-stage-btn").forEach(function (b) {
+          var active = b.getAttribute("data-sp-stage") === String(stageNum);
+          b.className = "btn btn-sm sp-stage-btn " + (active ? "btn-emerald" : "btn-outline");
+          b.style.background = active ? "" : "#FFFFFF";
+        });
+        var targetId = stageNum === 1 ? "sec-p1" : (stageNum === 2 ? "sec-p2" : "sec-p3");
+        var el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.querySelectorAll(".sp-stage-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setSpeakingStage(Number(btn.getAttribute("data-sp-stage")));
+        });
+      });
+
+      document.getElementById("spNextToP2Btn").addEventListener("click", function () {
+        setSpeakingStage(2);
+        IELTSCore.toast("Stage 2: Part 2 Cue Card — click Start 1:00 for keyword prep.");
+      });
+      document.getElementById("spNextToP3Btn").addEventListener("click", function () {
+        setSpeakingStage(3);
+        IELTSCore.toast("Stage 3: Linked Part 3 Abstract Discussion (4–5 min).");
+      });
+      document.getElementById("spFinishCopyBtn").addEventListener("click", function () {
+        if (fullExamSpTimer) fullExamSpTimer.pause();
+        IELTSCore.copyToClipboard(buildFullSetExport(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
+      });
+
+      /* Boot Sequence */
+      initLessons();
+      renderActiveSet();
+      refreshProgressChips();
+    })();
+  </script>
+  <script src="learning-studio.js"></script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>

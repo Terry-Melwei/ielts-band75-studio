@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Studio — Band 7.5+ IELTS Studio</title>
+  <meta name="description" content="IELTS Academic Writing Studio: 16 original Task 1 &amp; Task 2 prompts, 6 linked 60-minute exams, Band 7 vs 8 rubric studio, and optional BYOK AI Examiner." />
+  <meta property="og:title" content="Writing Studio — Band 7.5+ IELTS Studio" />
+  <meta property="og:description" content="Self-paced IELTS Academic Writing studio with 16 exam-calibrated prompts, interactive timers, and criterion-by-criterion grading." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    /* Module-specific refinements layered onto the shared design system */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .filter-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .filter-pill.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+    .essay-box {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: var(--ink);
+      margin: 12px 0;
+    }
+    .essay-box p { margin-bottom: 12px; }
+    .essay-box p:last-child { margin-bottom: 0; }
+    .essay-meta-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Interactive Annotation Highlights (Lesson 5) */
+    .hl-ref, .hl-sub-a, .hl-sub-b, .hl-coh {
+      border-radius: 3px;
+      padding: 0 2px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mode-ref .hl-ref {
+      background: #DBEAFE;
+      color: #1E3A8A;
+      box-shadow: inset 0 -2px 0 #3B82F6;
+      font-weight: 600;
+    }
+    .mode-sub .hl-sub-a {
+      background: #DCFCE7;
+      color: #14532D;
+      box-shadow: inset 0 -2px 0 #16A34A;
+      font-weight: 600;
+    }
+    .mode-sub .hl-sub-b {
+      background: #FFEDD5;
+      color: #7C2D12;
+      box-shadow: inset 0 -2px 0 #EA580C;
+      font-weight: 600;
+    }
+    .mode-coh .hl-coh {
+      background: #FEF3C7;
+      color: #78350F;
+      box-shadow: inset 0 -2px 0 #D97706;
+      font-weight: 600;
+    }
+    .mode-subj .hl-subj {
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .hl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin: 8px 0 4px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .ex-toggle-btn {
+      margin-top: 10px;
+    }
+    .score-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .rubric-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--white);
+    }
+    .rubric-chip.band4 { background: var(--crimson-ink); }
+    .rubric-chip.band8 { background: var(--emerald-dark); }
+
+    .svg-caption {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .checklist-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--emerald-dark);
+      letter-spacing: 0.5px;
+      margin: 10px 0 4px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .checklist-group-title:first-of-type { margin-top: 4px; border-top: none; padding-top: 0; }
+
+    .pct-lab {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .pct-lab input[type="range"] {
+      flex: 1 1 180px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .pct-readout {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 48px;
+    }
+    .pct-output {
+      font-size: 0.85rem;
+      color: var(--emerald-dark);
+      font-weight: 600;
+      flex: 2 1 260px;
+    }
+
+    .lesson-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .lesson-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      text-decoration: none;
+    }
+    .lesson-jump:hover {
+      background: var(--emerald-tint);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      text-decoration: none;
+    }
+    .lesson-jump.done {
+      border-color: var(--emerald);
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+    }
+
+    .criterion-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .criterion-card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .criterion-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .task-panel { display: none; }
+    .task-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    .module-export-card {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .module-export-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .module-export-card p {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      max-width: 620px;
+    }
+    .btn-ghost-light {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-ghost-light:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .prompt-quote {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .prompt-quote p { margin-bottom: 8px; }
+    .prompt-quote p:last-child { margin-bottom: 0; }
+    .prompt-quote em { font-style: italic; }
+
+    .running-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D97706;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .running-dot.hidden { display: none; }
+
+    .mark-done-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+    .mark-done-inline input { accent-color: var(--emerald); cursor: pointer; }
+
+    .plan-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="writing"></span>
+      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
+    </div>
+  </nav>
+
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Writing module modes">
+        <button type="button" class="mode-tab active" data-mode="masterclass" role="tab" aria-selected="true">
+          1. Learn &mdash; Lesson Studio
+        </button>
+        <button type="button" class="mode-tab" data-mode="practice" role="tab" aria-selected="false">
+          2. Practice &mdash; Timed Desk
+        </button>
+      </div>
+      <div class="mode-meta">
+        <span class="progress-chip" id="writingLessonsChip">Lessons: 0 / 6</span>
+        <span class="progress-chip" id="writingTasksChip">Drafts Ready: 0 / 13</span>
+        <span class="progress-chip" id="writingTimeChip">Time Logged: 0.0 min</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Productive Core &bull; Academic Writing &bull; Task 1 (1/3) + Task 2 (2/3)</div>
+      <h1>Academic Writing: Task 1 &amp; Task 2 Workbench</h1>
+      <p>
+        Master Task 1 &amp; Task 2 structure, examiner autopsies, and Band 7&rarr;8 upgrades one focused lesson at a time,
+        then complete 13 timed prompts or 3 linked 60-minute full exams offline and export Markdown packets for strict rubric grading.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">Task 1: 20 min &bull; &ge;150 words &bull; 1/3 weight</span>
+        <span class="hero-badge">Task 2: 40 min &bull; &ge;250 words &bull; 2/3 weight</span>
+        <span class="hero-badge">4 Criteria: TA/TR &bull; CC &bull; LR &bull; GRA</span>
+        <span class="hero-badge">Target Floor: Band 7.0+</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODE 1: WORKSHOP MASTERCLASS                                       -->
+    <!-- ================================================================== -->
+    <div id="panel-masterclass" class="mode-panel active">
+      <nav class="lesson-nav-strip" aria-label="Jump to lesson">
+        <a class="lesson-jump" href="#lesson-1" data-jump="L1">L1: Task 1 Playbook</a>
+        <a class="lesson-jump" href="#lesson-2" data-jump="L2">L2: Scale-Shift Autopsy</a>
+        <a class="lesson-jump" href="#lesson-3" data-jump="L3">L3: Grouping &amp; Static Data</a>
+        <a class="lesson-jump" href="#lesson-4" data-jump="L4">L4: Task 2 Deconstruction</a>
+        <a class="lesson-jump" href="#lesson-5" data-jump="L5">L5: Multinationals Model</a>
+        <a class="lesson-jump" href="#lesson-6" data-jump="L6">L6: Rubric &amp; Checklists</a>
+      </nav>
+
+      <!-- Quick Criterion Glossary -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title">Exam Assessment Criteria at a Glance (25% Each)</h2>
+            <p class="card-sub">Every Task 1 and Task 2 response is scored on four equally weighted criteria. Task 2 counts for twice as much as Task 1 in the final Writing band.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="criterion-card">
+            <h4>TA / TR</h4>
+            <p><strong>Task Achievement</strong> (T1: overview, trends, accurate key features) / <strong>Task Response</strong> (T2: all parts answered, position, extended ideas).</p>
+          </div>
+          <div class="criterion-card">
+            <h4>CC</h4>
+            <p><strong>Coherence &amp; Cohesion</strong>: logical paragraphing, progression, non-mechanical linking, referencing, and substitution.</p>
+          </div>
+          <div class="criterion-card">
+            <h4>LR</h4>
+            <p><strong>Lexical Resource</strong>: precise academic vocabulary, collocation, paraphrasing, and accurate word form &amp; spelling.</p>
+          </div>
+          <div class="criterion-card">
+            <h4>GRA</h4>
+            <p><strong>Grammatical Range &amp; Accuracy</strong>: varied complex structures, consistent verb tenses, subject-verb agreement, and punctuation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 1 -->
+      <section class="card" id="lesson-1">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 1 &bull; Task 1 Foundation &bull; Visual Data Playbook</div>
+            <h2 class="card-title">L1 — Task 1 Core Architecture &amp; Visual-Type Playbook</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L1" />
+            Mark L1 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Task 1 is not a transcription exercise—it is a 150+ word executive summary that selects the
+          biggest trends, comparisons, or stages in an objective, formal tone so an unseen reader grasps the visual in 30 seconds.
+        </div>
+
+        <h3 style="font-size:0.95rem;color:var(--navy);margin:14px 0 6px;">The 20-Minute Execution Chain</h3>
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Step 1 &bull; 4&ndash;7 min</div>
+            <div class="chain-title">Plan &amp; Brainstorm</div>
+            <div class="chain-desc">Read prompt + axes/units/timeframe. Circle 2&ndash;3 headline trends or contrasts, and assign clear grouped body paragraphs before writing a single word.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Step 2 &bull; 12&ndash;15 min</div>
+            <div class="chain-title">Write (3 or 4 Paragraphs)</div>
+            <div class="chain-desc">Intro (paraphrased summary + 1&ndash;2 sentence Overview) &rarr; 2 grouped Body Paragraphs (or 3 when 8&ndash;10 features exist). Zero bullets, zero opinions.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Step 3 &bull; 1 min</div>
+            <div class="chain-title">Proofread Fast</div>
+            <div class="chain-desc">Audit verb tenses (historical vs. current/future), singular/plural agreement, data accuracy, and ensure word count exceeds 150 words.</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.95rem;color:var(--navy);margin:18px 0 6px;">Academic Task 1 Do&rsquo;s &amp; Don&rsquo;ts</h3>
+        <div class="contrast-grid">
+          <div class="good-ex">
+            <div class="ex-label">Do (High-Scoring Discipline)</div>
+            <ul style="padding-left:18px;line-height:1.6;">
+              <li>Look for the most significant trends, highs/lows, and outliers.</li>
+              <li>Check and maintain relevant verb tenses (past, present, or future).</li>
+              <li>Paraphrase prompt keywords and use accurate synonyms.</li>
+              <li>Plan one clear central theme for each body paragraph.</li>
+            </ul>
+          </div>
+          <div class="bad-ex">
+            <div class="ex-label">Don&rsquo;t (Score Killers)</div>
+            <ul style="padding-left:18px;line-height:1.6;">
+              <li>Try to describe every single detail or minor data point.</li>
+              <li>Rush your answer and ignore prompt instructions.</li>
+              <li>Copy wording directly from the prompt into your introduction.</li>
+              <li>Overuse linking words mechanically at the start of every sentence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.95rem;color:var(--navy);margin:18px 0 8px;">Five Visual Types — Strategic Playbook</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Visual Type</th>
+              <th style="width:42%;">Core Reporting Strategy</th>
+              <th style="width:40%;">Band 7&rarr;8 Trap to Avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Line Graph</strong></td>
+              <td>Track x/y axes &amp; units; report directional movements (<em>rise, fall, plateau, fluctuate</em>), shared trajectories vs. standout outliers.</td>
+              <td>Listing year-by-year numbers mechanically instead of grouping overarching trajectories and key turning points.</td>
+            </tr>
+            <tr>
+              <td><strong>Bar Chart</strong></td>
+              <td>Read axis scales carefully (especially stacked bars or differing scales across two charts); highlight highs, lows, and direct ratios.</td>
+              <td>Omitting minor ranked countries or switching scales silently (e.g., Winter 0&ndash;400 vs. Summer 0&ndash;3,000 medals).</td>
+            </tr>
+            <tr>
+              <td><strong>Pie Chart</strong></td>
+              <td>Lead with the largest slices and sharpest cross-chart differences; leave <em>Other</em> until last. Group categories <strong>across charts</strong>, not one paragraph per chart.</td>
+              <td><strong>Never</strong> use trend verbs (<em>increase, decrease, decline</em>) on single-year static charts.</td>
+            </tr>
+            <tr>
+              <td><strong>Table</strong></td>
+              <td>Identify row and column parameters; cluster comparable highs, lows, and net shifts rather than marching row by row.</td>
+              <td>Dumping raw cells without comparative synthesis (<em>almost twice as high as</em>, <em>three times lower than</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Process / Map</strong></td>
+              <td>State the total number of stages (process) or major spatial transformation (map). Name every stage in sequence using natural passive voice (<em>is shredded, are rolled</em>).</td>
+              <td>Thinking a process diagram needs no overview—you <strong>must</strong> still write an overview summarizing the cycle/start-to-finish arc.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-size:0.95rem;color:var(--navy);margin:18px 0 6px;">Proportion &amp; Fraction Vocabulary Table</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:14%;">Percentage</th>
+              <th style="width:43%;">Proportion Terminology</th>
+              <th style="width:43%;">Fraction Terminology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>5%</strong></td><td>an insignificant amount</td><td>a tiny fraction</td></tr>
+            <tr><td><strong>15%</strong></td><td>a small minority</td><td>a small fraction</td></tr>
+            <tr><td><strong>25%</strong></td><td>a small number</td><td>exactly one-quarter</td></tr>
+            <tr><td><strong>35%</strong></td><td>a fairly sizeable amount</td><td>just over one-third</td></tr>
+            <tr><td><strong>48%</strong></td><td>a good proportion</td><td>almost half / one-half</td></tr>
+            <tr><td><strong>66%</strong></td><td>a large percentage</td><td>approximately two-thirds</td></tr>
+            <tr><td><strong>73%</strong></td><td>a significant majority</td><td>nearly three-quarters</td></tr>
+          </tbody>
+        </table>
+
+        <div class="pct-lab">
+          <label for="pctSlider" style="font-size:0.82rem;font-weight:700;color:var(--navy);">Try Any Percentage:</label>
+          <input type="range" id="pctSlider" min="0" max="100" value="26" />
+          <span class="pct-readout" id="pctReadout">26%</span>
+          <span class="pct-output" id="pctOutput">just over one-quarter &bull; a noticeable share</span>
+        </div>
+
+        <div class="worked-card" style="margin-top:18px;">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.02rem;">Tone &amp; Register Transformer</h3>
+              <p class="card-sub">Task 1 is strictly formal and objective: zero personal pronouns (<em>I, you, we</em>) and zero bullet points.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm ex-toggle-btn" data-toggle-target="toneReveal">Show / Hide Formal Rewrites</button>
+          </div>
+          <div class="contrast-grid">
+            <div class="bad-ex">
+              <div class="ex-label">Informal (Penalizes LR Style)</div>
+              <p style="margin-bottom:6px;">1. <em>&ldquo;As <strong>you</strong> can see from the table&hellip;&rdquo;</em></p>
+              <p style="margin-bottom:6px;">2. <em>&ldquo;As <strong>we</strong> know from the table&hellip;&rdquo;</em></p>
+              <p style="margin-bottom:6px;">3. <em>&ldquo;<strong>I</strong> can see in the table that&hellip;&rdquo;</em></p>
+              <p>4. <em>&ldquo;<strong>You</strong> can tell from the table&hellip;&rdquo;</em></p>
+            </div>
+            <div class="good-ex solution-reveal" id="toneReveal">
+              <div class="ex-label">Formal Academic Register</div>
+              <p style="margin-bottom:6px;">1. <em>&ldquo;The table shows&hellip;&rdquo;</em></p>
+              <p style="margin-bottom:6px;">2. <em>&ldquo;The table indicates / illustrates that&hellip;&rdquo;</em></p>
+              <p style="margin-bottom:6px;">3. <em>&ldquo;It is evident from the table that&hellip;&rdquo;</em></p>
+              <p>4. <em>&ldquo;According to the data presented in the table&hellip;&rdquo;</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 2 -->
+      <section class="card" id="lesson-2">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 2 &bull; Worked Autopsy #1 &bull; Axis Scale-Shift &amp; Overview Discipline</div>
+            <h2 class="card-title">L2 — Task 1 Autopsy: Dual-Panel EV vs. Hybrid Sales (Band 4.5 vs. Band 8.0)</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L2" />
+            Mark L2 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Accurate numbers alone never save a Task 1 essay—if you skip a clear trend overview, miss an axis scale shift, dump all
+          content into one body paragraph, and omit ranked categories, Task Achievement drops straight to <strong>Band 4&ndash;5</strong>.
+        </div>
+
+        <div class="prompt-quote">
+          <p><em>The charts below show annual plug-in hybrid and battery-electric vehicle sales in the top five national markets in 2024.</em></p>
+          <p><em>Summarise the information by selecting and reporting the main features and make comparisons where relevant.</em></p>
+        </div>
+
+        <div class="exhibit-card">
+          <div class="exhibit-head">
+            <span class="exhibit-title">Exhibit 1 — Plug-In Hybrid (Thousands) vs. Battery-Electric (Thousands) Vehicle Sales, 2024</span>
+            <button type="button" class="btn btn-outline btn-sm zoom-btn" data-exhibit="evHybrid">Zoom Full Chart</button>
+          </div>
+          <div class="exhibit-body" id="l2-evhybrid-svg"></div>
+          <p class="svg-caption">Original scale-shift diagnostic chart. Note the <strong>axis scale shift</strong>: Plug-In Hybrid axis runs 0&ndash;400 thousand (stacked compact, SUV, fleet), while Battery-Electric runs 0&ndash;2,400 thousand total units.</p>
+        </div>
+
+        <div class="worked-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.05rem;">Flawed Candidate Answer (Inspect Before Revealing Examiner Verdict)</h3>
+              <p class="card-sub">Read both paragraphs closely: what did this writer get right, and what capped Task Achievement at Band 4.5?</p>
+            </div>
+            <button type="button" class="btn btn-emerald btn-sm ex-toggle-btn" data-toggle-target="evVerdict">Toggle Examiner Verdict &amp; Band 8 Fix</button>
+          </div>
+
+          <div class="essay-box">
+            <p>The charts illustrate the number of hybrid and electric vehicles sold in five countries in 2024. The first graph shows plug-in hybrid sales broken down by compact, SUV, and commercial fleet models, while the second graph shows total battery-electric vehicle sales.</p>
+            <p>There are three countries in both charts: Germany, the United States, and France. In plug-in hybrids, Sweden sold the most with about 350 thousand units, followed by Germany with 290 thousand. However, in battery-electric sales, the United States is the leader with over 2,100 thousand vehicles. The electric cars France sold is far less than that sold by Germany, although France was fourth and Germany was second with a gap of about 950 thousand.</p>
+          </div>
+
+          <div class="solution-reveal" id="evVerdict">
+            <div class="score-chip-row">
+              <span class="rubric-chip band4">Examiner Verdict: TA Band 4.5</span>
+              <span class="rubric-chip">Band 4&ndash;5 Ceiling: purpose-only overview &amp; major omissions</span>
+            </div>
+
+            <div class="trap-banner">
+              <strong>4 Fatal Autopsy Errors in the Sample Essay:</strong>
+              <ol style="padding-left:20px;margin-top:6px;line-height:1.6;">
+                <li><strong>Purpose-Only Overview (Not a Trend Overview):</strong> Sentence 2 merely explains <em>what the charts display</em> instead of reporting <em>main scale contrasts and market leaders</em> (e.g., battery-electric volumes dwarf plug-in hybrids by ~6&times;, and the US leads BEVs while Sweden tops hybrids).</li>
+                <li><strong>Single Body-Paragraph Dump:</strong> Merging both charts into one dense paragraph undermines structural clarity across TA and CC.</li>
+                <li><strong>Major Data Omissions:</strong> Completely skips <strong>Japan</strong> (Hybrid #4, ~195k), <strong>South Korea</strong> (BEV #5, ~580k), and <strong>Norway&rsquo;s 3rd place</strong> in BEVs (~1,120k)—all key top-five categories!</li>
+                <li><strong>GRA Agreement &amp; Pronoun Slip:</strong> <em>&ldquo;The electric cars France sold <s>is</s> <strong>are</strong> far <s>less</s> <strong>fewer</strong> than <s>that</s> <strong>those</strong> sold by Germany&rdquo;</em>. Plus tense drift between <em>sold</em> and <em>is</em>.</li>
+              </ol>
+            </div>
+
+            <h4 style="font-size:0.9rem;color:var(--emerald-dark);margin:14px 0 6px;">Band 8.0+ Structural Fix (Separates Overview, Scales, and Every Top-5 Market)</h4>
+            <div class="essay-box" style="border-left-color:var(--emerald);background:var(--emerald-tint);">
+              <p><span class="essay-meta-tag">Intro + Overview</span>The two bar charts compare 2024 sales volumes of plug-in hybrid and battery-electric vehicles across the five leading national markets, with hybrid figures further subdivided by vehicle segment. Overall, battery-electric sales operated on a dramatically larger scale than plug-in hybrids, and while Sweden led the hybrid table, the United States dominated battery-electric registrations by a wide margin.</p>
+              <p><span class="essay-meta-tag">BP1: Hybrids</span>In the plug-in hybrid segment, Sweden recorded the highest volume at roughly 355,000 units, leading across compact, SUV, and fleet categories alike. Germany ranked second with approximately 290,000 sales, ahead of the United States at around 230,000. Japan and France trailed more closely near the bottom of the top five, posting roughly 195,000 and 175,000 units respectively.</p>
+              <p><span class="essay-meta-tag">BP2: Battery-Electric</span>By contrast, battery-electric volumes reached several times those levels, led decisively by the United States at roughly 2,140,000 vehicles&mdash;more than nine times its hybrid total. Germany occupied second place with approximately 1,620,000 registrations, followed by Norway at 1,120,000. France and South Korea completed the top five with considerably smaller totals of about 670,000 and 580,000 vehicles. Notably, only the United States, Germany, and France appeared in both top-five rankings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 3 -->
+      <section class="card" id="lesson-3">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 3 &bull; Worked Models #2 &bull; Subject Variation &amp; Cross-Chart Grouping</div>
+            <h2 class="card-title">L3 — Fiber Broadband Line Graph &amp; Municipal Water Dual Pie Charts</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L3" />
+            Mark L3 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Cohesive Band 8 writing stops repeating mechanical linkers (<em>Firstly, Moreover</em>) and instead
+          chains sentences smoothly through <strong>subject variation</strong> (on line graphs) and <strong>cross-chart grouping</strong> (on static pie charts).
+        </div>
+
+        <!-- Model A: Fiber Broadband Line Graph -->
+        <div class="worked-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.05rem;">Model A — Dynamic Line Graph: Fiber Broadband per 100 Households (2014&ndash;2024)</h3>
+              <p class="card-sub">Watch how every grammatical subject changes phrase smoothly to avoid clumsy repetition.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm zoom-btn" data-exhibit="fiberLine">Zoom Graph</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="toggleSubjBtn">Highlight Subject Chain</button>
+            </div>
+          </div>
+
+          <div class="exhibit-card" style="margin-top:6px;">
+            <div class="exhibit-body" id="l3-fiber-svg"></div>
+            <p class="svg-caption">Original dynamic line graph. Compare paragraphing options: <strong>4 separate mini-paragraphs (1 per country) is too fragmented</strong>, whereas grouping into <strong>High/Rising Leaders (South Korea &amp; Spain) vs. Gradual Adopters (Canada &amp; Germany)</strong> creates clear comparative flow.</p>
+          </div>
+
+          <div class="essay-box mode-subj" id="fiberEssay">
+            <p><span class="essay-meta-tag">Intro + Overview</span>The line graph tracks residential fiber-optic broadband subscriptions per 100 households across four countries from 2014 to 2024. Overall, adoption rose across every nation over the decade, with South Korea remaining the clear leader throughout while Spain achieved the sharpest surge to nearly match it by 2024.</p>
+            <p><span class="essay-meta-tag">BP1: Leaders</span><span class="hl-subj">Fiber connectivity</span> was already well established in South Korea in 2014 at 68 subscriptions per 100 households. <span class="hl-subj">It</span> climbed steadily to 84 by 2019 and finished at a peak of 91 in 2024. <span class="hl-subj">Spain&rsquo;s uptake</span> followed an even steeper trajectory: starting from just 24 per 100 households, <span class="hl-subj">the Spanish rate</span> more than tripled over the ten-year span to reach 86, narrowing the gap with South Korea to only five points.</p>
+            <p><span class="essay-meta-tag">BP2: Gradual</span>By contrast, <span class="hl-subj">broadband expansion</span> in Canada and Germany progressed far more gradually. <span class="hl-subj">Canadian subscriptions</span> grew consistently from 18 in 2014 to 48 a decade later, whereas <span class="hl-subj">Germany&rsquo;s figure</span> remained the lowest throughout, rising modestly from 9 to 29 per 100 households despite accelerating slightly after 2021.</p>
+          </div>
+
+          <div class="trap-banner">
+            <strong>Examiner Precision Check (TA + CC):</strong> Notice the seamless subject-chain variation (<code>Fiber connectivity &rarr; It &rarr; Spain&rsquo;s uptake &rarr; the Spanish rate &rarr; broadband expansion &rarr; Canadian subscriptions &rarr; Germany&rsquo;s figure</code>) paired with exact chart coordinates (South Korea 68&rarr;91, Spain 24&rarr;86, Canada 18&rarr;48, Germany 9&rarr;29). Always double-check endpoints against the plotted lines!
+          </div>
+        </div>
+
+        <!-- Model B: Municipal Water Pie Charts -->
+        <div class="worked-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.05rem;">Model B — Static Dual Pie Charts: Municipal Water Demand vs. Conservation Spending (2025)</h3>
+              <p class="card-sub">Cross-chart grouping: compare each sector side-by-side instead of isolating Demand and Spending into separate paragraphs.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm zoom-btn" data-exhibit="waterPies">Zoom Charts</button>
+          </div>
+
+          <div class="exhibit-card" style="margin-top:6px;">
+            <div class="exhibit-body" id="l3-water-svg"></div>
+            <p class="svg-caption">Original static single-year dual pie charts (2025). Both charts sum to exactly 100%.</p>
+          </div>
+
+          <div class="contrast-grid">
+            <div class="bad-ex">
+              <div class="ex-label">Common Static Pie Chart Mistake</div>
+              <p>&ldquo;Agricultural irrigation <em>increased</em> to 38%, while commercial use <em>declined</em> to 9%.&rdquo; &mdash; <strong>Wrong!</strong> Single-year 2025 data shows <em>proportions</em>, never trends over time. Also avoid writing BP1 = Chart 1 only, BP2 = Chart 2 only (forces the reader to flip back and forth).</p>
+            </div>
+            <div class="good-ex">
+              <div class="ex-label">3 Essential Static Pie-Chart Rules</div>
+              <ol style="padding-left:18px;line-height:1.58;">
+                <li>Lead with the <strong>largest</strong> slices (<em>residential &amp; agricultural</em>) and the <strong>biggest cross-chart gap</strong> (<em>pipe leak repair vs. irrigation</em>).</li>
+                <li>Group categories <strong>across both charts</strong> in each body paragraph.</li>
+                <li>Leave <em>Other</em> until the end, and vary percentages with fractions (<em>almost two-fifths, just over a quarter, a small minority</em>).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="essay-box solution-reveal" id="waterModel">
+            <p><span class="essay-meta-tag">Intro + Overview</span>The two pie charts compare the breakdown of municipal water demand with the allocation of public water-conservation funding across six sectors in 2025. Overall, agriculture and residential households dominated consumption, whereas conservation budgets were heavily weighted toward pipe-leak upgrades and residential retrofits.</p>
+            <p><span class="essay-meta-tag">BP1: Largest Shares</span>Agricultural irrigation represented the single largest share of water demand at 38%, yet received a comparatively modest 22% of conservation funding. By contrast, residential households accounted for 28% of consumption and attracted nearly a third (31%) of public conservation spending.</p>
+            <p><span class="essay-meta-tag">BP2: Sharpest Gaps</span>The widest mismatch appeared in municipal pipe leakage, which made up just 11% of total demand but absorbed over a quarter (26%) of conservation budgets. Industrial processing showed the opposite pattern, consuming 14% of supply while receiving only 9% of funding.</p>
+            <p><span class="essay-meta-tag">BP3: Minor Categories</span>Commercial buildings and miscellaneous uses formed the smallest proportions in both charts, taking 6% and 3% of water demand and 8% and 4% of conservation spending, respectively.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm ex-toggle-btn" data-toggle-target="waterModel">Show / Hide Model Essay</button>
+        </div>
+      </section>
+
+      <!-- LESSON 4 -->
+      <section class="card" id="lesson-4">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 4 &bull; Task 2 Strategy &bull; Prompt Deconstruction &amp; Wh-Extension</div>
+            <h2 class="card-title">L4 — Task 2 Prompt Deconstruction &amp; Causal Wh-Extension</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L4" />
+            Mark L4 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Because Task 2 carries <strong>two-thirds of your Writing score</strong>, spending 4 minutes locking down
+          the <em>narrowed topic</em>, <em>both exact task parts</em>, and <em>Wh-causal chains</em> prevents the #1 Band 5 catastrophe: writing well about the wrong question.
+        </div>
+
+        <div class="prompt-quote">
+          <p><em>The crime rate among <strong>teenagers</strong> has increased dramatically in many countries.</em></p>
+          <p><em>Discuss some possible <strong>reasons</strong> for this increase and suggest <strong>solutions</strong>.</em></p>
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">1 &bull; Plan (~4 min)</div>
+            <div class="chain-title">Narrowed Topic</div>
+            <div class="chain-desc">Extract 1&ndash;2 defining keywords + any scope modifier: <strong>&ldquo;teenage crime&rdquo;</strong>&mdash;<em>not</em> general adult crime! Missing the scope modifier drops TR toward Band 5.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">2 &bull; Exact Task</div>
+            <div class="chain-title">2 Equal Parts</div>
+            <div class="chain-desc"><strong>Part A:</strong> Why has it risen (reasons)?<br/><strong>Part B:</strong> How to solve it (solutions)?<br/>Check if opinion is asked; if yes, keep one clear position throughout.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">3 &bull; Focus Questions</div>
+            <div class="chain-title">Seed 2 Ideas / BP</div>
+            <div class="chain-desc"><em>Why has teenage crime increased?</em> (a) Breakdown of nuclear family; (b) Lack of activities.<br/><em>What can be done?</em> (a) Gov&rsquo;t family support &amp; stricter penalties; (b) Individual responsibility.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">4 &bull; Wh-Extension</div>
+            <div class="chain-title">Build Causal Depth</div>
+            <div class="chain-desc">Interrogate every seed idea with <strong>Who? Where? Why? When? How? How much/many? What? Which?</strong> to move from bare claim (Band 6) to extended chain (Band 8).</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.95rem;color:var(--navy);margin:14px 0 8px;">4-Paragraph Structure &amp; Word Targets (40 Min: ~4 Plan / ~32 Write / ~4 Proofread)</h3>
+        <div class="grid-3">
+          <div class="criterion-card">
+            <h4>Introduction &bull; 1 Para (~40&ndash;50w)</h4>
+            <p>Paraphrase the narrowed topic cleanly and signal your thesis / roadmap covering both prompt parts. No hooks or fluff.</p>
+          </div>
+          <div class="criterion-card">
+            <h4>Body &bull; &ge;2 Paras (~180&ndash;200+w)</h4>
+            <p>One central topic per paragraph with <strong>roughly equal weight</strong> for each half of the task. Band 8 models often reach 130&ndash;155w per body paragraph.</p>
+          </div>
+          <div class="criterion-card">
+            <h4>Conclusion &bull; 1 Para (~30&ndash;50w)</h4>
+            <p>Mandatory closing synthesis restating core points/position cleanly. Never introduce brand-new arguments; leave <strong>clear visual paragraph breaks</strong>.</p>
+          </div>
+        </div>
+
+        <div class="contrast-grid" style="margin-top:16px;">
+          <div class="bad-ex">
+            <div class="ex-label">Band 5&ndash;6 Trap: Reasons vs. Problems Mix-Up</div>
+            <p>Rushing past the word <em>&ldquo;solutions&rdquo;</em> and writing about the <strong>problems</strong> caused by teenage crime (<em>&ldquo;more young people going to prison&rdquo;</em>, <em>&ldquo;added stress for their parents&rdquo;</em>) instead of the <strong>reasons</strong> behind the rise (<em>&ldquo;boredom&rdquo;</em>, <em>&ldquo;lack of parental supervision&rdquo;</em>) triggers a direct Task Response penalty.</p>
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 8 Wh-Extension Trace</div>
+            <p><strong>Seed:</strong> Lack of things to do &rarr; <strong>Why?</strong> Underfunded youth centres after school &rarr; <strong>Who/How?</strong> Unsupervised teens drift toward peer groups seeking status &rarr; <strong>Result?</strong> Petty vandalism and shoplifting spike in urban districts &rarr; <strong>Concrete Action?</strong> Municipal subsidies for sports &amp; mentorship programmes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 5 -->
+      <section class="card" id="lesson-5">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 5 &bull; Worked Model #3 &bull; Band 8.5 Cohesion &amp; Referencing</div>
+            <h2 class="card-title">L5 — Task 2 Band 8.5 Model: Remote Work &amp; Regional City Revitalisation</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L5" />
+            Mark L5 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Notice why this original model lands cleanly at <strong>Band 8.5</strong> across all four criteria: zero
+          fluff, balanced coverage of urban pressures (BP1) and multi-level policy responses (BP2), effortless Referencing &amp; Substitution, and crisp 20&ndash;30 word sentences.
+        </div>
+
+        <div class="prompt-quote">
+          <p><em>As remote work becomes widespread, growing numbers of professionals are relocating from major financial capitals to smaller regional towns.</em></p>
+          <p><em>What challenges can this shift create for host communities?</em></p>
+          <p><em>What measures can local authorities take to ensure both newcomers and long-term residents benefit?</em></p>
+        </div>
+
+        <div class="worked-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title" style="font-size:1.05rem;">Original Band 8.5 Model Essay (346 Words: 54 / 121 / 122 / 49w)</h3>
+              <p class="card-sub">Switch highlight layers below to inspect how referencing, lexical substitution, and cohesive devices elevate CC &amp; LR.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;" id="l5HighlightBar">
+              <button type="button" class="filter-pill active" data-hl="none">Clean Text</button>
+              <button type="button" class="filter-pill" data-hl="mode-ref">Referencing</button>
+              <button type="button" class="filter-pill" data-hl="mode-sub">Substitution</button>
+              <button type="button" class="filter-pill" data-hl="mode-coh">Cohesive Devices</button>
+            </div>
+          </div>
+
+          <div class="hl-legend" id="l5Legend">
+            <span>Select a highlight layer above to inspect how pronouns, synonyms, and connectors elevate CC &amp; LR naturally.</span>
+          </div>
+
+          <div class="essay-box" id="l5EssayBox">
+            <p><span class="essay-meta-tag">Intro &bull; 54w</span>The rapid expansion of <span class="hl-sub-a">remote work</span> has prompted many skilled professionals to leave congested capitals for <span class="hl-sub-b">smaller regional towns</span>. <span class="hl-coh">Although <span class="hl-ref">this migration</span> can strain housing affordability and public infrastructure in <span class="hl-ref">these communities</span></span>, targeted zoning reforms and civic investment can convert <span class="hl-ref">such inflows</span> into durable local prosperity.</p>
+
+            <p><span class="essay-meta-tag">BP1 &bull; 121w</span>The most immediate pressure caused by <span class="hl-sub-a">location-independent earners</span> relocating to <span class="hl-sub-b">provincial centres</span> is sharp housing inflation. Because <span class="hl-ref">newcomers</span> typically retain metropolitan salaries, <span class="hl-ref">they</span> can easily outbid local teachers, nurses, and hospitality staff for limited rental homes. <span class="hl-coh">Consequently</span>, <span class="hl-sub-b">long-established neighbourhoods</span> risk hollowing out as younger residents are priced away from <span class="hl-ref">their families</span>. <span class="hl-coh">Moreover</span>, sudden population growth can overwhelm <span class="hl-sub-b">small-town clinics</span>, water networks, and commuter rail lines designed for stable demand. In several coastal European towns, <span class="hl-coh">for instance</span>, surging property values driven by <span class="hl-sub-a">distributed workers</span> have coincided with acute shortages of essential service personnel, eroding social cohesion between arrivals and <span class="hl-ref">those</span> who grew up locally.</p>
+
+            <p><span class="essay-meta-tag">BP2 &bull; 122w</span><span class="hl-coh">Nevertheless</span>, municipal leaders can manage <span class="hl-sub-a">telecommuting inflows</span> proactively through coordinated housing and tax policies. <span class="hl-coh">On the supply side</span>, councils should streamline permits for medium-density apartments near transit hubs while reserving a fixed share of new units for local key workers. <span class="hl-coh">In parallel</span>, authorities can channel higher property-tax revenues directly into upgrading clinics, broadband corridors, and public schools, ensuring <span class="hl-ref">existing taxpayers</span> experience tangible service improvements rather than congestion. <span class="hl-coh">Finally</span>, establishing shared co-working hubs and civic mentorship networks encourages <span class="hl-sub-a">remote professionals</span> to patronise <span class="hl-sub-b">independent local enterprises</span> and contribute expertise to regional startups, anchoring <span class="hl-ref">their spending</span> inside the host economy.</p>
+
+            <p><span class="essay-meta-tag">Conclusion &bull; 49w</span><span class="hl-coh">In conclusion</span>, while an unmanaged influx of <span class="hl-sub-a">remote employees</span> can inflate rents and strain services in <span class="hl-sub-b">smaller municipalities</span>, disciplined housing supply, reinvested local tax revenue, and community integration programmes can transform <span class="hl-ref">this demographic shift</span> into a lasting advantage for every resident.</p>
+          </div>
+
+          <button type="button" class="btn btn-emerald btn-sm ex-toggle-btn" data-toggle-target="l5EvalReveal">Toggle Examiner Evaluation (TR / CC / LR / GRA)</button>
+
+          <div class="solution-reveal" id="l5EvalReveal">
+            <div class="score-chip-row">
+              <span class="rubric-chip band8">TR: Band 8.5</span>
+              <span class="rubric-chip band8">CC: Band 8.5</span>
+              <span class="rubric-chip band8">LR: Band 8.5</span>
+              <span class="rubric-chip band8">GRA: Band 8.5</span>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="criterion-card">
+                <h4>Task Response (TR) — Band 8.5</h4>
+                <p>Balanced, deeply extended treatment of both prompt parts (<strong>121w</strong> challenges + <strong>122w</strong> concrete municipal policies), grounded in real-world mechanisms (salary arbitrage, key-worker displacement, tax reinvestment).</p>
+              </div>
+              <div class="criterion-card">
+                <h4>Coherence &amp; Cohesion (CC) — Band 8.5</h4>
+                <p>Clear visual paragraphing, controlled 20&ndash;30 word sentences, and invisible cohesion powered by clean pronouns (<em>this migration, such inflows, their spending</em>) instead of mechanical list linkers.</p>
+              </div>
+              <div class="criterion-card">
+                <h4>Lexical Resource (LR) — Band 8.5</h4>
+                <p>Precise academic collocations (<em>durable local prosperity, outbid local teachers, hollowing out, key-worker housing, patronise independent enterprises</em>) with rich substitution across both core entities.</p>
+              </div>
+              <div class="criterion-card">
+                <h4>Grammatical Range &amp; Accuracy (GRA) — Band 8.5</h4>
+                <p>Error-free blend of concessive clauses (<em>Although...</em>), participle clauses (<em>ensuring existing taxpayers...</em>), relative clauses, and crisp parallel policy lists.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 6 -->
+      <section class="card" id="lesson-6">
+        <div class="card-header">
+          <div>
+            <div class="chain-tag">Lesson 6 &bull; Band 7 vs. Band 8 Benchmarks &amp; Master Checklists</div>
+            <h2 class="card-title">L6 — Searchable Band 7 vs. Band 8 Rubric Comparator &amp; Master Checklists</h2>
+          </div>
+          <label class="lesson-done-label">
+            <input type="checkbox" class="lesson-done-cb" data-lesson="L6" />
+            Mark L6 Complete
+          </label>
+        </div>
+
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Moving from Band 7.0 to Band 8.0 is rarely about fancier vocabulary—it is about eliminating the
+          four exact bottlenecks separating Band 7 from Band 8: underdeveloped extension, mechanical linkers, over-generalisation, and frequent grammar slips.
+          <a href="https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-weight:700;">Official IELTS Band Descriptors &nearr;</a>
+        </div>
+
+        <!-- Interactive 4-Criteria Good vs. Weak Comparison Studio -->
+        <div class="criteria-studio" id="criteriaStudio">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Interactive 4-Criteria Sample Comparator (Green = Strong Band 8.0+ &bull; Gray = Weak)</h3>
+              <p class="card-sub">Click any of the four IELTS assessment criteria below to compare a weak response against a Band 8.0+ rewrite on the exact same prompt.</p>
+            </div>
+            <div class="crit-task-switch" id="critTaskSwitch" role="group" aria-label="Task selector">
+              <button type="button" class="crit-task-btn active" data-ctask="T1">Task 1 (Visual)</button>
+              <button type="button" class="crit-task-btn" data-ctask="T2">Task 2 (Essay)</button>
+            </div>
+          </div>
+
+          <div class="crit-tabs" id="critTabs" role="tablist" aria-label="Assessment criteria">
+            <button type="button" class="crit-tab active" data-ccrit="TA_TR">1. Task Achievement / Response</button>
+            <button type="button" class="crit-tab" data-ccrit="CC">2. Coherence &amp; Cohesion</button>
+            <button type="button" class="crit-tab" data-ccrit="LR">3. Lexical Resource</button>
+            <button type="button" class="crit-tab" data-ccrit="GRA">4. Grammatical Range &amp; Accuracy</button>
+          </div>
+
+          <div id="critStudioBody"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+          <input type="search" class="search-input" id="rubricSearch" placeholder="Search official descriptors (e.g., overview, over-generalise, majority, collocation)..." style="margin-bottom:8px;" />
+          <div class="filter-pills" id="rubricFilterPills" style="margin-bottom:8px;">
+            <button type="button" class="filter-pill active" data-rf="all">All</button>
+            <button type="button" class="filter-pill" data-rf="T1">Task 1</button>
+            <button type="button" class="filter-pill" data-rf="T2">Task 2</button>
+            <button type="button" class="filter-pill" data-rf="TA/TR">TA / TR</button>
+            <button type="button" class="filter-pill" data-rf="CC">CC</button>
+            <button type="button" class="filter-pill" data-rf="LR">LR</button>
+            <button type="button" class="filter-pill" data-rf="GRA">GRA</button>
+          </div>
+        </div>
+
+        <table class="data-table" id="rubricTable">
+          <thead>
+            <tr>
+              <th style="width:12%;">Task / Criterion</th>
+              <th style="width:32%;">Band 7 (Official Public Descriptor)</th>
+              <th style="width:32%;">Band 8 (Official Public Descriptor)</th>
+              <th style="width:24%;">Key Hard Ceiling / Actionable Shift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-task="T1" data-crit="TA/TR">
+              <td><strong>Task 1<br/>TA</strong></td>
+              <td>&ldquo;covers the requirements of the task; (Academic) presents a clear overview of main trends, differences or stages; clearly presents and highlights key features / bullet points but <em>could be more fully extended</em>&rdquo;</td>
+              <td>&ldquo;covers all requirements of the task sufficiently; presents, highlights and illustrates key features / bullet points clearly and appropriately&rdquo;</td>
+              <td>Missing/purpose-only overview = Band 5 ceiling. Inaccurate data = Band 6 ceiling. Omitting top-ranked items = Band 4&ndash;5.</td>
+            </tr>
+            <tr data-task="T1" data-crit="CC">
+              <td><strong>Task 1<br/>CC</strong></td>
+              <td>&ldquo;logically organises information and ideas; there is clear progression throughout; uses a range of cohesive devices appropriately although <em>there may be some under-/over-use</em>&rdquo;</td>
+              <td>&ldquo;sequences information and ideas logically; manages all aspects of cohesion well; uses paragraphing sufficiently and appropriately&rdquo;</td>
+              <td>Replace mechanical front-loaders (<em>Firstly, Moreover</em>) with varied subject referencing &amp; cross-chart grouping.</td>
+            </tr>
+            <tr data-task="T1" data-crit="LR">
+              <td><strong>Task 1<br/>LR</strong></td>
+              <td>&ldquo;uses a sufficient range of vocabulary to allow some flexibility and precision; uses less common lexical items with some awareness of style and collocation; may produce <em>occasional errors in word choice, spelling and/or word formation</em>&rdquo;</td>
+              <td>&ldquo;uses a wide range of vocabulary fluently and flexibly to convey precise meanings; skilfully uses uncommon lexical items but there may be occasional inaccuracies in word choice and collocation; produces <em>rare errors in spelling and/or word formation</em>&rdquo;</td>
+              <td>Mix proportions, fractions, and precise trend adverbs; cut informal pronouns (<em>I/you/we</em>).</td>
+            </tr>
+            <tr data-task="T1" data-crit="GRA">
+              <td><strong>Task 1<br/>GRA</strong></td>
+              <td>&ldquo;uses a variety of complex structures; produces frequent error-free sentences; has good control of grammar and punctuation but <em>may make a few errors</em>&rdquo;</td>
+              <td>&ldquo;uses a wide range of structures; <em>the majority of sentences are error-free</em>; makes only very occasional errors or inappropriacies&rdquo;</td>
+              <td>Lock verb tense to chart dates; check countable comparisons (<em>fewer than those</em>, not <em>less than that</em>).</td>
+            </tr>
+            <tr data-task="T2" data-crit="TA/TR">
+              <td><strong>Task 2<br/>TR</strong></td>
+              <td>&ldquo;addresses all parts of the task; presents a clear position throughout the response; presents, extends and supports main ideas, but there may be a <em>tendency to over-generalise and/or supporting ideas may lack focus</em>&rdquo;</td>
+              <td>&ldquo;sufficiently addresses all parts of the task; presents a well-developed response to the question with relevant, extended and supported ideas&rdquo;</td>
+              <td>Avoid sweeping claims (<em>&ldquo;everyone today&hellip;&rdquo;</em>). Equal weight on both prompt halves (under-developed half = Band 6 ceiling).</td>
+            </tr>
+            <tr data-task="T2" data-crit="CC">
+              <td><strong>Task 2<br/>CC</strong></td>
+              <td>&ldquo;logically organises information and ideas; there is clear progression throughout; uses a range of cohesive devices appropriately although <em>there may be some under-/over-use</em>; presents a clear central topic within each paragraph&rdquo;</td>
+              <td>&ldquo;sequences information and ideas logically; manages all aspects of cohesion well; uses paragraphing sufficiently and appropriately&rdquo;</td>
+              <td>Anchor cohesion inside clauses via Referencing (<em>this development, the former</em>) rather than heavy transition tags.</td>
+            </tr>
+            <tr data-task="T2" data-crit="LR">
+              <td><strong>Task 2<br/>LR</strong></td>
+              <td>&ldquo;uses a sufficient range of vocabulary to allow some flexibility and precision; uses less common lexical items with some awareness of style and collocation; may produce <em>occasional errors in word choice, spelling and/or word formation</em>&rdquo;</td>
+              <td>&ldquo;uses a wide range of vocabulary fluently and flexibly to convey precise meanings; skilfully uses uncommon lexical items but there may be occasional inaccuracies in word choice and collocation; produces <em>rare errors in spelling and/or word formation</em>&rdquo;</td>
+              <td>Use natural noun-phrase substitution across paragraphs instead of repeating prompt keywords identically.</td>
+            </tr>
+            <tr data-task="T2" data-crit="GRA">
+              <td><strong>Task 2<br/>GRA</strong></td>
+              <td>&ldquo;uses a variety of complex structures; produces frequent error-free sentences; has good control of grammar and punctuation but <em>may make a few errors</em>&rdquo;</td>
+              <td>&ldquo;uses a wide range of structures; <em>the majority of sentences are error-free</em>; makes only very occasional errors or inappropriacies&rdquo;</td>
+              <td>Combine conditionals, passives, relative clauses, and modals cleanly; reserve 4 min strictly for proofreading.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="checklist-box" style="margin-top:0;">
+            <h4>14-Point Task 1 Self-Audit Checklist</h4>
+            <div class="checklist-group-title">Task Achievement (TA)</div>
+            <p style="font-size:0.83rem;line-height:1.65;">
+              1. More than 150 words?<br/>
+              2. Clear and effective overview of the task?<br/>
+              3. Main trends identified and covered?<br/>
+              4. All key features of the visual covered adequately?
+            </p>
+            <div class="checklist-group-title">Coherence &amp; Cohesion (CC)</div>
+            <p style="font-size:0.83rem;line-height:1.65;">
+              5. Introduction plus at least two body paragraphs?<br/>
+              6. Information presented in a clear, logical order?<br/>
+              7. Sentences connected well by linking words (no mechanical overuse)?
+            </p>
+            <div class="checklist-group-title">Lexical Resource (LR)</div>
+            <p style="font-size:0.83rem;line-height:1.65;">
+              8. Summary line in the introduction paraphrased well?<br/>
+              9. Wide range of academic vocabulary used?<br/>
+              10. Topic-specific vocabulary included?<br/>
+              11. Free from repetition and spelling mistakes?
+            </p>
+            <div class="checklist-group-title">Grammatical Range &amp; Accuracy (GRA)</div>
+            <p style="font-size:0.83rem;line-height:1.65;">
+              12. Verb tenses used accurately and consistently?<br/>
+              13. Free from careless mistakes (subject-verb agreement, punctuation)?<br/>
+              14. Sentences generally long (15&ndash;25 words) and complex?
+            </p>
+          </div>
+
+          <div class="checklist-box" style="margin-top:0;">
+            <h4>9-Point Task 2 Proofreading Checklist</h4>
+            <ol style="padding-left:18px;font-size:0.84rem;line-height:1.8;">
+              <li><strong>Punctuation:</strong> commas, full stops/periods, capital letters</li>
+              <li><strong>Spelling:</strong> check double consonants &amp; tricky academic words</li>
+              <li><strong>Subject&ndash;verb agreement:</strong> singular vs. plural subjects &amp; verbs</li>
+              <li><strong>Verb tense consistency:</strong> keep time frames coherent</li>
+              <li><strong>Word forms:</strong> adjective / noun / verb / adverb accuracy</li>
+              <li><strong>Articles:</strong> <code>a / an / the</code> on countable &amp; specific nouns</li>
+              <li><strong>Singular, plural &amp; uncountable nouns</strong> (<em>information, equipment, advice</em>)</li>
+              <li><strong>Word order:</strong> natural clause &amp; modifier placement</li>
+              <li><strong>Sentence variety:</strong> deliberate mix of simple, compound, and complex</li>
+            </ol>
+            <div class="trap-banner" style="margin-top:14px;margin-bottom:0;">
+              <strong>5 Final Review Questions:</strong> Check your controlling idea, essay approach, prompt coverage, body topic sentences, and cohesive links every time you finish a draft.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="text-align:right;margin:18px 0 8px;">
+        <button type="button" class="btn btn-emerald" id="jumpToPracticeBtn">Ready? Open Interactive Practice Desk &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODE 2: INTERACTIVE PRACTICE DESK                                  -->
+    <!-- ================================================================== -->
+    <div id="panel-practice" class="mode-panel">
+      <div class="anchor-card">
+        <strong>How This Desk Works:</strong> Pick any timed prompt below, run its independent countdown timer, draft in the autosaved
+        editor (local browser storage—safe to refresh), complete the self-checklist, and use <strong>Copy Grading Prompt (ChatGPT / Claude / DeepSeek / Gemini)</strong> or
+        <strong>Download .md Packet</strong> for strict Band 7&rarr;8 rubric feedback.
+        <a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-weight:700;">Official IELTS.org Writing Samples &nearr;</a>
+      </div>
+
+      <!-- LINKED 60-MINUTE FULL WRITING EXAM CONTROLLER -->
+      <div class="full-score-strip" id="writingFullExamBar" style="margin-bottom:16px;">
+        <div class="fs-metrics">
+          <div>
+            <div class="fs-item-lbl">Full Writing Exam Clock (60m)</div>
+            <div class="fs-item-val" id="wFullClock">60:00</div>
+          </div>
+          <div>
+            <div class="fs-item-lbl">Active Linked Pair</div>
+            <div class="fs-item-val" id="wFullPairLabel">Full Exam A (WT1-1 + WT2-1)</div>
+          </div>
+          <div>
+            <div class="fs-item-lbl">Combined Word Progress</div>
+            <div class="fs-item-val" id="wFullWordReadout">T1: 0/150w &bull; T2: 0/250w</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <select id="wFullExamSelect" class="q-select" style="width:auto;min-width:230px;padding:6px 10px;font-size:0.8rem;" aria-label="Choose Full 60-Min Writing Exam Pair">
+            <option value="examA">Full Exam A &bull; Fiber &amp; Research Funding (WT1-1 + WT2-1)</option>
+            <option value="examB">Full Exam B &bull; Transit &amp; Financial Literacy (WT1-5 + WT2-4)</option>
+            <option value="examC">Full Exam C &bull; Clean Energy &amp; AI (WT1-7 + WT2-6)</option>
+            <option value="examD">Full Exam D &bull; Adult Study &amp; Eco-Tourism (WT1-4 + WT2-5)</option>
+            <option value="examE">Full Exam E &bull; Water &amp; 4-Day Week (WT1-2 + WT2-7)</option>
+            <option value="examF">Full Exam F &bull; Megacity Transit &amp; Space (WT1-8 + WT2-8)</option>
+          </select>
+          <button type="button" class="btn btn-emerald btn-sm" id="wFullStart">Start 60:00</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="wFullPause">Pause</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="wFullReset">Reset</button>
+          <button type="button" class="btn btn-primary btn-sm" id="wFullJumpT1">Part 1 (20m)</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="wFullJumpT2">Part 2 (40m)</button>
+          <button type="button" class="btn btn-emerald btn-sm" id="wFullCopyBtn">Copy Combined 60m Prompt</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="wFullAiBtn">Grade with AI (BYOK)</button>
+          <button type="button" class="btn btn-outline btn-sm" style="background:#FFFFFF;" id="wFullDlBtn">Download .md</button>
+        </div>
+      </div>
+      <div id="wFullAiOut" style="display:none;margin-bottom:16px;"></div>
+
+      <div class="task-selector" id="taskSelector" role="tablist" aria-label="Writing practice tasks">
+        <button type="button" class="task-pill active" data-task="WT1-1">WT1-1 &bull; Fiber Broadband Line <span class="running-dot hidden" data-dot="WT1-1"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-2">WT1-2 &bull; Municipal Water Pies <span class="running-dot hidden" data-dot="WT1-2"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-3">WT1-3 &bull; Glass Recycling Process <span class="running-dot hidden" data-dot="WT1-3"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-4">WT1-4 &bull; Adult Education Bar <span class="running-dot hidden" data-dot="WT1-4"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-5">WT1-5 &bull; 24-Hour Transit Ridership <span class="running-dot hidden" data-dot="WT1-5"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-6">WT1-6 &bull; Solar Glass Manufacturing <span class="running-dot hidden" data-dot="WT1-6"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-7">WT1-7 &bull; Clean Energy &amp; Storage <span class="running-dot hidden" data-dot="WT1-7"></span></button>
+        <button type="button" class="task-pill" data-task="WT1-8">WT1-8 &bull; Megacity Commute Shift <span class="running-dot hidden" data-dot="WT1-8"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-1">WT2-1 &bull; Public Research Funding <span class="running-dot hidden" data-dot="WT2-1"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-2">WT2-2 &bull; Youth Digital Focus <span class="running-dot hidden" data-dot="WT2-2"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-3">WT2-3 &bull; Competition vs. Teamwork <span class="running-dot hidden" data-dot="WT2-3"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-4">WT2-4 &bull; Youth Financial Independence <span class="running-dot hidden" data-dot="WT2-4"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-5">WT2-5 &bull; Coastal Eco-Tourism <span class="running-dot hidden" data-dot="WT2-5"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-6">WT2-6 &bull; AI &amp; University Curricula <span class="running-dot hidden" data-dot="WT2-6"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-7">WT2-7 &bull; Four-Day Working Week <span class="running-dot hidden" data-dot="WT2-7"></span></button>
+        <button type="button" class="task-pill" data-task="WT2-8">WT2-8 &bull; Space vs. Earth Funding <span class="running-dot hidden" data-dot="WT2-8"></span></button>
+      </div>
+
+      <div id="practicePanels"></div>
+
+      <!-- Module-Wide Export Bar -->
+      <section class="module-export-card" aria-label="Module-wide export">
+        <div>
+          <h3>Module-Wide Writing Packet Export</h3>
+          <p>
+            Bundle all saved drafts, planning notes, timers, word counts, and checklist audits across all <code>16</code> Writing tasks
+            into one standardized Markdown grading prompt for ChatGPT, Claude, DeepSeek, or Gemini.
+          </p>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="btn btn-emerald" id="exportAllCopyBtn">Copy Grading Prompt (All 16)</button>
+          <button type="button" class="btn btn-primary" id="exportAllDlBtn" style="border-color:rgba(255,255,255,0.28);">Download .md Packet (All 16)</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="resetWritingBtn">Reset Writing Progress</button>
+        </div>
+      </section>
+    </div>
+
+    <footer data-shared-footer></footer>
+  </main>
+
+  <script src="workbench-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const MODULE_ID = "writing";
+      const TOTAL_LESSONS = 6;
+      const TOTAL_TASKS = 16;
+
+      /* ------------------------------------------------------------------ */
+      /* Crisp Inline SVG Exhibits (Shared across Masterclass, Desk & Zoom) */
+      /* ------------------------------------------------------------------ */
+
+      function svgEvHybrid() {
+        const hybrid = [
+          { country: "Sweden", c: 128, s: 132, f: 95 },
+          { country: "Germany", c: 102, s: 110, f: 78 },
+          { country: "United States", c: 84, s: 88, f: 58 },
+          { country: "Japan", c: 76, s: 65, f: 54 },
+          { country: "France", c: 64, s: 61, f: 50 }
+        ];
+        const bev = [
+          { country: "United States", total: 2140 },
+          { country: "Germany", total: 1620 },
+          { country: "Norway", total: 1120 },
+          { country: "France", total: 670 },
+          { country: "South Korea", total: 580 }
+        ];
+
+        const wLeft = 115, wTop = 44, wWidth = 540, wRowH = 26, wBarH = 16, wMax = 400;
+        let wGrid = "";
+        for (let t = 0; t <= 400; t += 50) {
+          const x = (wLeft + (t / wMax) * wWidth).toFixed(1);
+          wGrid += `<line x1="${x}" y1="${wTop - 6}" x2="${x}" y2="${wTop + hybrid.length * wRowH}" stroke="#E4E2DC" stroke-width="1"/>`;
+          wGrid += `<text x="${x}" y="${wTop + hybrid.length * wRowH + 15}" text-anchor="middle" font-size="10.5" fill="#52606D" font-family="ui-monospace, monospace">${t}</text>`;
+        }
+        let wBars = "";
+        hybrid.forEach(function (d, i) {
+          const y = wTop + i * wRowH;
+          const wc = (d.c / wMax) * wWidth;
+          const ws = (d.s / wMax) * wWidth;
+          const wf = (d.f / wMax) * wWidth;
+          const tot = d.c + d.s + d.f;
+          wBars += `<text x="${wLeft - 10}" y="${y + 12}" text-anchor="end" font-size="11.5" font-weight="600" fill="#1F2933">${d.country}</text>`;
+          wBars += `<rect x="${wLeft}" y="${y}" width="${wc.toFixed(1)}" height="${wBarH}" fill="#146C4E"/>`;
+          wBars += `<rect x="${(wLeft + wc).toFixed(1)}" y="${y}" width="${ws.toFixed(1)}" height="${wBarH}" fill="#64748B"/>`;
+          wBars += `<rect x="${(wLeft + wc + ws).toFixed(1)}" y="${y}" width="${wf.toFixed(1)}" height="${wBarH}" fill="#CBD5E1"/>`;
+          wBars += `<text x="${(wLeft + wc + ws + wf + 6).toFixed(1)}" y="${y + 12}" font-size="10" fill="#52606D" font-family="ui-monospace, monospace">~${tot}k</text>`;
+        });
+
+        const sTop = 266, sMax = 2400;
+        let sGrid = "";
+        for (let t = 0; t <= 2400; t += 400) {
+          const x = (wLeft + (t / sMax) * wWidth).toFixed(1);
+          sGrid += `<line x1="${x}" y1="${sTop - 6}" x2="${x}" y2="${sTop + bev.length * wRowH}" stroke="#E4E2DC" stroke-width="1"/>`;
+          sGrid += `<text x="${x}" y="${sTop + bev.length * wRowH + 15}" text-anchor="middle" font-size="10.5" fill="#52606D" font-family="ui-monospace, monospace">${t.toLocaleString()}</text>`;
+        }
+        let sBars = "";
+        bev.forEach(function (d, i) {
+          const y = sTop + i * wRowH;
+          const wt = (d.total / sMax) * wWidth;
+          sBars += `<text x="${wLeft - 10}" y="${y + 12}" text-anchor="end" font-size="11.5" font-weight="600" fill="#1F2933">${d.country}</text>`;
+          sBars += `<rect x="${wLeft}" y="${y}" width="${wt.toFixed(1)}" height="${wBarH}" rx="2" fill="#13293D"/>`;
+          sBars += `<text x="${(wLeft + wt + 6).toFixed(1)}" y="${y + 12}" font-size="10" fill="#52606D" font-family="ui-monospace, monospace">~${d.total.toLocaleString()}k</text>`;
+        });
+
+        return `
+          <svg viewBox="0 0 720 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plug-in hybrid and battery-electric vehicle sales in top five national markets in 2024">
+            <rect x="0" y="0" width="720" height="438" fill="#FFFFFF" rx="6"/>
+            <text x="360" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#13293D">Plug-In Hybrid Sales — Top 5 Markets, 2024 (Thousands)</text>
+            ${wGrid}${wBars}
+            <text x="${wLeft + wWidth / 2}" y="206" text-anchor="middle" font-size="10.5" fill="#7B8794">Annual registrations (thousands of units)</text>
+            <g transform="translate(240, 214)">
+              <rect x="0" y="0" width="11" height="11" fill="#146C4E" rx="2"/><text x="15" y="9.5" font-size="10.5" fill="#1F2933">Compact</text>
+              <rect x="82" y="0" width="11" height="11" fill="#64748B" rx="2"/><text x="97" y="9.5" font-size="10.5" fill="#1F2933">SUV</text>
+              <rect x="142" y="0" width="11" height="11" fill="#CBD5E1" rx="2"/><text x="157" y="9.5" font-size="10.5" fill="#1F2933">Commercial Fleet</text>
+            </g>
+            <line x1="20" y1="232" x2="700" y2="232" stroke="#E4E2DC" stroke-dasharray="4,4"/>
+            <text x="360" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#13293D">Battery-Electric Sales — Top 5 Markets, 2024 (Thousands)</text>
+            ${sGrid}${sBars}
+            <text x="${wLeft + wWidth / 2}" y="426" text-anchor="middle" font-size="10.5" fill="#7B8794">Total battery-electric registrations (thousands of units)</text>
+          </svg>`;
+      }
+
+      function svgFiberLine() {
+        const years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+        const series = [
+          { name: "South Korea", color: "#1D4ED8", shape: "diamond", vals: [68, 72, 75, 78, 81, 84, 86, 88, 89, 90, 91] },
+          { name: "Spain", color: "#146C4E", shape: "square", vals: [24, 31, 40, 48, 56, 63, 70, 76, 80, 83, 86] },
+          { name: "Canada", color: "#7C6F64", shape: "triangle", vals: [18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48] },
+          { name: "Germany", color: "#6D28D9", shape: "cross", vals: [9, 10, 11, 12, 14, 15, 17, 19, 22, 26, 29] }
+        ];
+        const left = 64, top = 46, w = 610, h = 235, yMax = 100;
+        const xOf = function (i) { return left + (i / (years.length - 1)) * w; };
+        const yOf = function (v) { return top + h - (v / yMax) * h; };
+
+        let grid = "";
+        for (let y = 0; y <= 100; y += 20) {
+          const yy = yOf(y).toFixed(1);
+          grid += `<line x1="${left}" y1="${yy}" x2="${left + w}" y2="${yy}" stroke="${y === 0 ? "#7B8794" : "#E4E2DC"}" stroke-width="${y === 0 ? 1.2 : 1}"/>`;
+          grid += `<text x="${left - 10}" y="${(Number(yy) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#52606D" font-family="ui-monospace, monospace">${y}</text>`;
+        }
+        years.forEach(function (yr, i) {
+          const xx = xOf(i).toFixed(1);
+          grid += `<text x="${xx}" y="${top + h + 18}" text-anchor="middle" font-size="11" fill="#52606D" font-family="ui-monospace, monospace">${yr}</text>`;
+        });
+
+        let paths = "";
+        series.forEach(function (s) {
+          const pts = s.vals.map(function (v, i) { return xOf(i).toFixed(1) + "," + yOf(v).toFixed(1); }).join(" ");
+          paths += `<polyline fill="none" stroke="${s.color}" stroke-width="2.6" points="${pts}" stroke-linejoin="round"/>`;
+          s.vals.forEach(function (v, i) {
+            const cx = xOf(i), cy = yOf(v);
+            if (s.shape === "diamond") {
+              paths += `<polygon points="${cx},${cy - 4.5} ${cx + 4.5},${cy} ${cx},${cy + 4.5} ${cx - 4.5},${cy}" fill="${s.color}"/>`;
+            } else if (s.shape === "square") {
+              paths += `<rect x="${cx - 3.6}" y="${cy - 3.6}" width="7.2" height="7.2" fill="${s.color}"/>`;
+            } else if (s.shape === "triangle") {
+              paths += `<polygon points="${cx},${cy - 4.6} ${cx + 4.4},${cy + 3.6} ${cx - 4.4},${cy + 3.6}" fill="${s.color}"/>`;
+            } else {
+              paths += `<line x1="${cx - 3.5}" y1="${cy - 3.5}" x2="${cx + 3.5}" y2="${cy + 3.5}" stroke="${s.color}" stroke-width="2"/>`;
+              paths += `<line x1="${cx + 3.5}" y1="${cy - 3.5}" x2="${cx - 3.5}" y2="${cy + 3.5}" stroke="${s.color}" stroke-width="2"/>`;
+            }
+          });
+        });
+
+        let legend = "";
+        series.forEach(function (s, idx) {
+          const lx = 140 + idx * 126;
+          legend += `<line x1="${lx}" y1="336" x2="${lx + 20}" y2="336" stroke="${s.color}" stroke-width="2.6"/>`;
+          legend += `<circle cx="${lx + 10}" cy="336" r="3" fill="${s.color}"/>`;
+          legend += `<text x="${lx + 26}" y="340" font-size="11.5" font-weight="600" fill="#1F2933">${s.name}</text>`;
+        });
+
+        return `
+          <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fiber broadband subscriptions per 100 households in South Korea, Spain, Canada, and Germany from 2014 to 2024">
+            <rect x="0" y="0" width="720" height="360" fill="#FFFFFF" rx="6"/>
+            <text x="360" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#13293D">Fiber Broadband Subscriptions per 100 Households (2014&ndash;2024)</text>
+            <line x1="${left}" y1="${top}" x2="${left}" y2="${top + h}" stroke="#7B8794" stroke-width="1.2"/>
+            ${grid}${paths}
+            <text x="20" y="${top + h / 2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#13293D" transform="rotate(-90 20 ${top + h / 2})">Subscriptions per 100 households</text>
+            <text x="${left + w / 2}" y="315" text-anchor="middle" font-size="11.5" font-weight="600" fill="#13293D">Year</text>
+            ${legend}
+          </svg>`;
+      }
+
+      function buildPieSlices(cx, cy, r, items) {
+        let startAngle = -Math.PI / 2;
+        let svg = "";
+        items.forEach(function (it) {
+          const slice = (it.pct / 100) * Math.PI * 2;
+          const endAngle = startAngle + slice;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle);
+          const y2 = cy + r * Math.sin(endAngle);
+          const large = slice > Math.PI ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+          svg += `<path d="${d}" fill="${it.color}" stroke="#FFFFFF" stroke-width="1.8"/>`;
+
+          const mid = startAngle + slice / 2;
+          const lr = it.pct <= 6 ? r + 15 : r * 0.65;
+          const lx = cx + lr * Math.cos(mid);
+          const ly = cy + lr * Math.sin(mid);
+          const txtColor = it.pct <= 6 ? "#1F2933" : (it.darkText ? "#1F2933" : "#FFFFFF");
+          svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="${it.pct <= 6 ? 11 : 12}" font-weight="800" fill="${txtColor}">${it.pct}%</text>`;
+          startAngle = endAngle;
+        });
+        return svg;
+      }
+
+      function svgWaterPies() {
+        const colors = {
+          agri: "#146C4E",
+          res: "#1D4ED8",
+          ind: "#64748B",
+          leak: "#EAB308",
+          comm: "#7E22CE",
+          other: "#38BDF8"
+        };
+        const demand = [
+          { label: "Agriculture", pct: 38, color: colors.agri },
+          { label: "Residential", pct: 28, color: colors.res },
+          { label: "Industrial", pct: 14, color: colors.ind },
+          { label: "Pipe Leakage", pct: 11, color: colors.leak, darkText: true },
+          { label: "Commercial", pct: 6, color: colors.comm },
+          { label: "Other", pct: 3, color: colors.other }
+        ];
+        const funding = [
+          { label: "Residential", pct: 31, color: colors.res },
+          { label: "Pipe Leakage", pct: 26, color: colors.leak, darkText: true },
+          { label: "Agriculture", pct: 22, color: colors.agri },
+          { label: "Industrial", pct: 9, color: colors.ind },
+          { label: "Commercial", pct: 8, color: colors.comm },
+          { label: "Other", pct: 4, color: colors.other }
+        ];
+        const legendItems = [
+          { label: "Agriculture", color: colors.agri },
+          { label: "Residential", color: colors.res },
+          { label: "Industrial", color: colors.ind },
+          { label: "Pipe Leakage", color: colors.leak },
+          { label: "Commercial", color: colors.comm },
+          { label: "Other", color: colors.other }
+        ];
+        let leg = "";
+        legendItems.forEach(function (it, idx) {
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const lx = 116 + col * 188;
+          const ly = 310 + row * 24;
+          leg += `<rect x="${lx}" y="${ly}" width="13" height="13" rx="3" fill="${it.color}"/>`;
+          leg += `<text x="${lx + 20}" y="${ly + 11}" font-size="11.5" font-weight="600" fill="#1F2933">${it.label}</text>`;
+        });
+
+        return `
+          <svg viewBox="0 0 720 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Municipal water demand versus public conservation spending in 2025">
+            <rect x="0" y="0" width="720" height="374" fill="#FFFFFF" rx="6"/>
+            <text x="360" y="25" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#13293D">Municipal Water Demand vs. Conservation Spending &mdash; 2025</text>
+            <text x="195" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#52606D" letter-spacing="0.8">WATER DEMAND (100%)</text>
+            <text x="525" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#52606D" letter-spacing="0.8">CONSERVATION BUDGET (100%)</text>
+            ${buildPieSlices(195, 180, 90, demand)}
+            ${buildPieSlices(525, 180, 90, funding)}
+            <rect x="92" y="298" width="536" height="58" rx="6" fill="#F3F2EE" stroke="#E4E2DC"/>
+            ${leg}
+          </svg>`;
+      }
+
+      function svgGlassProcess() {
+        return `
+          <svg viewBox="0 0 720 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Process diagram showing seven stages of closed-loop glass bottle recycling">
+            <defs>
+              <marker id="glassArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#13293D"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="720" height="424" fill="#FFFFFF" rx="6"/>
+            <text x="360" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#13293D">Closed-Loop Glass Bottle Recycling Process (7 Stages)</text>
+
+            <circle cx="360" cy="216" r="56" fill="#EFF7F3" stroke="#146C4E" stroke-width="2.2" stroke-dasharray="5,4"/>
+            <rect x="336" y="185" width="48" height="24" rx="3" fill="#13293D"/>
+            <text x="360" y="201" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">LOOP</text>
+            <text x="360" y="227" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#0F513A">Glass</text>
+            <text x="360" y="244" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#0F513A">Recovery</text>
+
+            <g transform="translate(388, 46)">
+              <rect x="0" y="0" width="150" height="72" rx="8" fill="#FAF9F6" stroke="#13293D" stroke-width="1.6"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#146C4E">STAGE 1</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#13293D">Bottle Banks</text>
+              <text x="12" y="56" font-size="10.2" fill="#52606D">Consumers deposit used</text>
+              <text x="12" y="67" font-size="10.2" fill="#52606D">bottles by colour bin</text>
+            </g>
+
+            <g transform="translate(546, 150)">
+              <rect x="0" y="0" width="150" height="72" rx="8" fill="#FAF9F6" stroke="#13293D" stroke-width="1.6"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#146C4E">STAGE 2</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#13293D">Haulage</text>
+              <text x="12" y="56" font-size="10.2" fill="#52606D">Municipal trucks deliver</text>
+              <text x="12" y="67" font-size="10.2" fill="#52606D">crates to sorting depot</text>
+            </g>
+
+            <g transform="translate(502, 266)">
+              <rect x="0" y="0" width="188" height="82" rx="8" fill="#FAF9F6" stroke="#13293D" stroke-width="1.6"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#146C4E">STAGE 3</text>
+              <text x="12" y="38" font-size="12" font-weight="700" fill="#13293D">Optical Sorting,</text>
+              <text x="12" y="53" font-size="12" font-weight="700" fill="#13293D">Washing &amp; Crushing</text>
+              <text x="12" y="70" font-size="10.2" fill="#52606D">Reduced into clean cullet</text>
+            </g>
+
+            <g transform="translate(274, 330)">
+              <rect x="0" y="0" width="172" height="72" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#92400E">STAGE 4</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#78350F">Furnace Melting</text>
+              <text x="12" y="56" font-size="10.2" fill="#92400E">Cullet heated to 1,450&deg;C</text>
+              <text x="12" y="67" font-size="10.2" fill="#92400E">with silica sand &amp; soda ash</text>
+            </g>
+
+            <g transform="translate(30, 266)">
+              <rect x="0" y="0" width="184" height="82" rx="8" fill="#FAF9F6" stroke="#13293D" stroke-width="1.6"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#146C4E">STAGE 5</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#13293D">Blow Moulding</text>
+              <text x="12" y="56" font-size="10.5" font-weight="700" fill="#146C4E">Compressed air shaping</text>
+              <text x="12" y="70" font-size="10.2" fill="#52606D">Formed into uniform bottles</text>
+            </g>
+
+            <g transform="translate(24, 150)">
+              <rect x="0" y="0" width="150" height="72" rx="8" fill="#FAF9F6" stroke="#13293D" stroke-width="1.6"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#146C4E">STAGE 6</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#13293D">Annealing</text>
+              <text x="12" y="56" font-size="10.2" fill="#52606D">Slow controlled cooling</text>
+              <text x="12" y="67" font-size="10.2" fill="#52606D">prevents thermal cracks</text>
+            </g>
+
+            <g transform="translate(174, 46)">
+              <rect x="0" y="0" width="166" height="72" rx="8" fill="#EFF7F3" stroke="#146C4E" stroke-width="2"/>
+              <text x="12" y="19" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#0F513A">STAGE 7</text>
+              <text x="12" y="39" font-size="12.5" font-weight="700" fill="#0F513A">Refilling &amp; Retail</text>
+              <text x="12" y="56" font-size="11" font-weight="800" fill="#146C4E">68% closed-loop return</text>
+              <text x="12" y="67" font-size="10" fill="#52606D">Bottled, shipped &amp; resold</text>
+            </g>
+
+            <path d="M 538 82 Q 612 86 620 144" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 622 222 L 614 260" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 502 332 L 452 356" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 274 356 L 220 332" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 106 266 L 98 228" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 100 150 Q 108 88 168 82" fill="none" stroke="#13293D" stroke-width="2.4" marker-end="url(#glassArrow)"/>
+            <path d="M 340 82 L 382 82" fill="none" stroke="#146C4E" stroke-width="2.6" marker-end="url(#glassArrow)"/>
+          </svg>`;
+      }
+
+      function svgAdultEd() {
+        return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adult Continuing Education Enrolment by Gender and Mode">
+          <rect width="720" height="340" fill="#FFFFFF"/>
+          <text x="360" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#13293D">Adult Continuing Education Enrolment by Format (Thousands)</text>
+          <line x1="70" y1="270" x2="680" y2="270" stroke="#13293D" stroke-width="1.6"/>
+          <line x1="70" y1="45" x2="70" y2="270" stroke="#13293D" stroke-width="1.6"/>
+          <line x1="375" y1="45" x2="375" y2="270" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="220" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#13293D">Men</text>
+          <text x="528" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#13293D">Women</text>
+          ${[0,200,400,600,800,1000,1200].map(v => {
+            const y = 270 - (v / 1200) * 210;
+            return `<line x1="70" y1="${y}" x2="680" y2="${y}" stroke="#ECEAE4" stroke-width="1"/><text x="62" y="${y+4}" text-anchor="end" font-size="10.5" fill="#52606D">${v}</text>`;
+          }).join("")}
+          <rect x="92" y="120" width="34" height="150" fill="#64748B"/><rect x="128" y="232" width="34" height="38" fill="#13293D"/>
+          <text x="127" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2005</text>
+          <rect x="188" y="102" width="34" height="168" fill="#64748B"/><rect x="224" y="218" width="34" height="52" fill="#13293D"/>
+          <text x="223" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2015</text>
+          <rect x="284" y="88" width="34" height="182" fill="#64748B"/><rect x="320" y="205" width="34" height="65" fill="#13293D"/>
+          <text x="319" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2025</text>
+          <rect x="402" y="142" width="34" height="128" fill="#64748B"/><rect x="438" y="238" width="34" height="32" fill="#13293D"/>
+          <text x="437" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2005</text>
+          <rect x="498" y="96" width="34" height="174" fill="#64748B"/><rect x="534" y="212" width="34" height="58" fill="#13293D"/>
+          <text x="533" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2015</text>
+          <rect x="594" y="68" width="34" height="202" fill="#64748B"/><rect x="630" y="196" width="34" height="74" fill="#13293D"/>
+          <text x="629" y="288" text-anchor="middle" font-size="11" fill="#1F2933">2025</text>
+          <rect x="215" y="308" width="14" height="14" fill="#13293D"/><text x="235" y="320" font-size="11.5" fill="#1F2933">In-person campus courses</text>
+          <rect x="405" y="308" width="14" height="14" fill="#64748B"/><text x="425" y="320" font-size="11.5" fill="#1F2933">Online &amp; hybrid certificates</text>
+        </svg>`;
+      }
+
+      function svgTransit24h() {
+        const hrs = ["6:00","8:00","10:00","12:00","14:00","16:00","18:00","20:00","22:00","0:00","2:00","4:00","6:00"];
+        const bus = [8,44,24,22,20,28,48,26,14,5,2,2,7];
+        const bike = [4,31,14,19,16,22,36,18,9,3,1,1,3];
+        const pts = arr => arr.map((v,i) => `${70 + i * 49},${255 - (v / 55) * 200}`).join(" ");
+        return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24-hour urban bus versus bikeshare ridership">
+          <rect width="720" height="330" fill="#FFFFFF"/>
+          <text x="360" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#13293D">Weekday City Bus vs. Public Bikeshare Trips Over 24 Hours (Thousands/hr)</text>
+          ${[0,10,20,30,40,50].map(v => {
+            const y = 255 - (v / 55) * 200;
+            return `<line x1="70" y1="${y}" x2="660" y2="${y}" stroke="#ECEAE4"/><text x="62" y="${y+4}" text-anchor="end" font-size="10.5" fill="#52606D">${v}k</text>`;
+          }).join("")}
+          <line x1="70" y1="255" x2="660" y2="255" stroke="#13293D" stroke-width="1.5"/>
+          <line x1="70" y1="50" x2="70" y2="255" stroke="#13293D" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#13293D" stroke-width="2.6" stroke-dasharray="10,4" points="${pts(bus)}"/>
+          <polyline fill="none" stroke="#146C4E" stroke-width="2.6" stroke-dasharray="4,4" points="${pts(bike)}"/>
+          ${hrs.map((h,i) => `<text x="${70 + i * 49}" y="274" text-anchor="middle" font-size="10" fill="#52606D">${h}</text>`).join("")}
+          <line x1="210" y1="305" x2="245" y2="305" stroke="#13293D" stroke-width="2.6" stroke-dasharray="10,4"/>
+          <text x="252" y="309" font-size="11.5" font-weight="700" fill="#13293D">City Bus (peaks 44k at 8am, 48k at 6pm)</text>
+          <line x1="485" y1="305" x2="520" y2="305" stroke="#146C4E" stroke-width="2.6" stroke-dasharray="4,4"/>
+          <text x="527" y="309" font-size="11.5" font-weight="700" fill="#146C4E">Bikeshare (peaks 31k &amp; 36k)</text>
+        </svg>`;
+      }
+
+      function svgSolarGlass() {
+        return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tempered Solar Panel Glass Manufacturing Process">
+          <rect width="720" height="320" fill="#FFFFFF"/>
+          <text x="360" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#13293D">Tempered Solar-Panel Glass Manufacturing (8-Stage Linear Process)</text>
+          ${[
+            [24,48,148,74,"1. Batch Mixing","Low-iron silica sand + limestone + soda"],
+            [196,48,154,74,"2. Float Furnace","Melted at 1,550°C onto molten tin bath"],
+            [374,48,156,74,"3. Texture Rolling","Patterned rollers emboss anti-glare finish"],
+            [554,48,142,74,"4. Precision Cutting","Diamond wheels cut standard 2m panels"],
+            [554,148,142,74,"5. Edge Polishing","Water-cooled belts smooth sharp rims"],
+            [360,148,170,74,"6. Thermal Tempering","Heated to 650°C then air-quenched"],
+            [176,148,160,74,"7. Optical Coating","Anti-reflective silica film sprayed & cured"],
+            [24,148,128,74,"8. Laser QA & Crating","Defect scan, packed & shipped to assembly"]
+          ].map(b => `<g><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="7" fill="#FAF9F6" stroke="#13293D" stroke-width="1.4"/><text x="${b[0]+10}" y="${b[1]+22}" font-size="11.5" font-weight="700" fill="#146C4E">${b[4]}</text><text x="${b[0]+10}" y="${b[1]+42}" font-size="10.2" fill="#1F2933">${b[5]}</text></g>`).join("")}
+          <text x="184" y="88" text-anchor="middle" font-size="15" fill="#13293D">&rarr;</text>
+          <text x="362" y="88" text-anchor="middle" font-size="15" fill="#13293D">&rarr;</text>
+          <text x="542" y="88" text-anchor="middle" font-size="15" fill="#13293D">&rarr;</text>
+          <text x="625" y="139" text-anchor="middle" font-size="15" fill="#13293D">&darr;</text>
+          <text x="542" y="188" text-anchor="middle" font-size="15" fill="#13293D">&larr;</text>
+          <text x="348" y="188" text-anchor="middle" font-size="15" fill="#13293D">&larr;</text>
+          <text x="164" y="188" text-anchor="middle" font-size="15" fill="#13293D">&larr;</text>
+          <text x="24" y="254" font-size="11" fill="#52606D">*Note: Low-iron glass maximizes solar light transmission while tempering boosts hail resistance.</text>
+        </svg>`;
+      }
+
+      function svgCleanEnergy() {
+        const bars = [
+          { country: "Denmark", y15: 56, y25: 84 },
+          { country: "Germany", y15: 29, y25: 59 },
+          { country: "UK", y15: 24, y25: 51 },
+          { country: "Japan", y15: 15, y25: 31 },
+          { country: "USA", y15: 14, y25: 28 }
+        ];
+        const barRows = bars.map(function (b, idx) {
+          const y = 62 + idx * 42;
+          const w15 = b.y15 * 2.1;
+          const w25 = b.y25 * 2.1;
+          return (
+            '<text x="78" y="' + (y + 14) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#13293D">' + b.country + '</text>' +
+            '<rect x="86" y="' + y + '" width="' + w15 + '" height="11" rx="2" fill="#94A3B8"/>' +
+            '<text x="' + (90 + w15) + '" y="' + (y + 9.5) + '" font-size="10" font-weight="700" fill="#52606D">' + b.y15 + '%</text>' +
+            '<rect x="86" y="' + (y + 14) + '" width="' + w25 + '" height="11" rx="2" fill="#146C4E"/>' +
+            '<text x="' + (90 + w25) + '" y="' + (y + 23.5) + '" font-size="10" font-weight="700" fill="#146C4E">' + b.y25 + '%</text>'
+          );
+        }).join("");
+
+        return (
+          '<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Renewable Electricity Share 2015 vs 2025 and Global Grid Storage Investment">' +
+            '<rect x="0" y="0" width="680" height="290" fill="#FFFFFF" rx="6"/>' +
+            /* Left Panel: Bar Chart */
+            '<text x="180" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#13293D">Renewable Electricity Share (%)</text>' +
+            '<rect x="92" y="34" width="12" height="9" rx="2" fill="#94A3B8"/><text x="108" y="42" font-size="10.5" fill="#52606D">2015</text>' +
+            '<rect x="150" y="34" width="12" height="9" rx="2" fill="#146C4E"/><text x="166" y="42" font-size="10.5" fill="#146C4E" font-weight="700">2025</text>' +
+            '<line x1="86" y1="54" x2="86" y2="268" stroke="#CBD5E1" stroke-width="1.2"/>' +
+            barRows +
+            /* Divider */
+            '<line x1="340" y1="18" x2="340" y2="272" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>' +
+            /* Right Panel: Line Chart (Global Grid Battery Storage Investment $B) */
+            '<text x="510" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#13293D">Grid Storage Investment ($B USD)</text>' +
+            '<line x1="382" y1="54" x2="382" y2="238" stroke="#94A3B8" stroke-width="1.4"/>' +
+            '<line x1="382" y1="238" x2="650" y2="238" stroke="#94A3B8" stroke-width="1.4"/>' +
+            '<text x="374" y="242" text-anchor="end" font-size="10" fill="#52606D">0</text>' +
+            '<text x="374" y="196" text-anchor="end" font-size="10" fill="#52606D">20</text>' +
+            '<text x="374" y="150" text-anchor="end" font-size="10" fill="#52606D">40</text>' +
+            '<text x="374" y="104" text-anchor="end" font-size="10" fill="#52606D">60</text>' +
+            '<text x="374" y="58" text-anchor="end" font-size="10" fill="#52606D">80</text>' +
+            '<polyline fill="none" stroke="#13293D" stroke-width="2.6" points="396,233 446,227 496,215 546,185 596,130 642,74"/>' +
+            '<circle cx="396" cy="233" r="4" fill="#146C4E"/><text x="396" y="224" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">2.1</text>' +
+            '<circle cx="446" cy="227" r="4" fill="#146C4E"/><text x="446" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">4.8</text>' +
+            '<circle cx="496" cy="215" r="4" fill="#146C4E"/><text x="496" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">9.9</text>' +
+            '<circle cx="546" cy="185" r="4" fill="#146C4E"/><text x="546" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">23.0</text>' +
+            '<circle cx="596" cy="130" r="4" fill="#146C4E"/><text x="596" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">47.0</text>' +
+            '<circle cx="642" cy="74" r="4" fill="#146C4E"/><text x="642" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">71.5</text>' +
+            '<text x="396" y="255" text-anchor="middle" font-size="10" fill="#52606D">2015</text>' +
+            '<text x="446" y="255" text-anchor="middle" font-size="10" fill="#52606D">2017</text>' +
+            '<text x="496" y="255" text-anchor="middle" font-size="10" fill="#52606D">2019</text>' +
+            '<text x="546" y="255" text-anchor="middle" font-size="10" fill="#52606D">2021</text>' +
+            '<text x="596" y="255" text-anchor="middle" font-size="10" fill="#52606D">2023</text>' +
+            '<text x="642" y="255" text-anchor="middle" font-size="10" fill="#52606D">2025</text>' +
+          '</svg>'
+        );
+      }
+
+      function svgCommuteModes() {
+        const rows = [
+          { city: "Tokyo 2005", rail: 58, bus: 10, active: 17, car: 15 },
+          { city: "Tokyo 2025", rail: 65, bus: 9, active: 16, car: 10 },
+          { city: "London 2005", rail: 32, bus: 18, active: 14, car: 36 },
+          { city: "London 2025", rail: 43, bus: 15, active: 20, car: 22 },
+          { city: "Seoul 2005", rail: 36, bus: 28, active: 12, car: 24 },
+          { city: "Seoul 2025", rail: 48, bus: 21, active: 14, car: 17 },
+          { city: "Toronto 2005", rail: 16, bus: 12, active: 8, car: 64 },
+          { city: "Toronto 2025", rail: 25, bus: 13, active: 12, car: 50 }
+        ];
+        const bars = rows.map(function (r, idx) {
+          const y = 66 + idx * 28 + (Math.floor(idx / 2) * 8);
+          const s = 4.6;
+          const x1 = 112;
+          const w1 = r.rail * s;
+          const w2 = r.bus * s;
+          const w3 = r.active * s;
+          const w4 = r.car * s;
+          return (
+            '<text x="104" y="' + (y + 13) + '" text-anchor="end" font-size="11" font-weight="' + (idx % 2 ? "700" : "500") + '" fill="#13293D">' + r.city + '</text>' +
+            '<rect x="' + x1 + '" y="' + y + '" width="' + w1 + '" height="17" fill="#13293D"/>' +
+            '<text x="' + (x1 + w1 / 2) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">' + r.rail + '%</text>' +
+            '<rect x="' + (x1 + w1) + '" y="' + y + '" width="' + w2 + '" height="17" fill="#146C4E"/>' +
+            '<text x="' + (x1 + w1 + w2 / 2) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">' + r.bus + '%</text>' +
+            '<rect x="' + (x1 + w1 + w2) + '" y="' + y + '" width="' + w3 + '" height="17" fill="#64748B"/>' +
+            '<text x="' + (x1 + w1 + w2 + w3 / 2) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">' + r.active + '%</text>' +
+            '<rect x="' + (x1 + w1 + w2 + w3) + '" y="' + y + '" width="' + w4 + '" height="17" fill="#CBD5E1"/>' +
+            '<text x="' + (x1 + w1 + w2 + w3 + w4 / 2) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#13293D">' + r.car + '%</text>'
+          );
+        }).join("");
+        return (
+          '<svg viewBox="0 0 620 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Urban Commute Mode Share Across Four Megacities 2005 vs 2025">' +
+            '<rect x="0" y="0" width="620" height="330" fill="#FFFFFF" rx="6"/>' +
+            '<text x="310" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#13293D">Urban Commute Mode Share (% of Daily Trips, 2005 vs. 2025)</text>' +
+            '<rect x="118" y="38" width="12" height="10" fill="#13293D"/><text x="134" y="47" font-size="10.5" fill="#13293D">Rail / Metro</text>' +
+            '<rect x="224" y="38" width="12" height="10" fill="#146C4E"/><text x="240" y="47" font-size="10.5" fill="#13293D">Bus</text>' +
+            '<rect x="284" y="38" width="12" height="10" fill="#64748B"/><text x="300" y="47" font-size="10.5" fill="#13293D">Cycle / Walk</text>' +
+            '<rect x="394" y="38" width="12" height="10" fill="#CBD5E1"/><text x="410" y="47" font-size="10.5" fill="#13293D">Private Car</text>' +
+            bars +
+          '</svg>'
+        );
+      }
+
+      const EXHIBITS = {
+        evHybrid: { title: "Plug-In Hybrid vs. Battery-Electric Vehicle Sales (Top 5 Markets, 2024)", render: svgEvHybrid },
+        fiberLine: { title: "Fiber Broadband Subscriptions per 100 Households (2014–2024)", render: svgFiberLine },
+        waterPies: { title: "Municipal Water Demand vs. Conservation Spending (2025)", render: svgWaterPies },
+        glassProcess: { title: "Closed-Loop Glass Bottle Recycling Process (7 Stages)", render: svgGlassProcess },
+        adultEd: { title: "Adult Continuing Education Enrolment by Format (2005–2025)", render: svgAdultEd },
+        transit24h: { title: "Weekday City Bus vs. Public Bikeshare Trips Over 24 Hours", render: svgTransit24h },
+        solarGlass: { title: "Tempered Solar-Panel Glass Manufacturing (8-Stage Process)", render: svgSolarGlass },
+        cleanEnergy: { title: "Renewable Electricity Share (2015 vs 2025) & Grid Storage Investment", render: svgCleanEnergy },
+        commuteModes: { title: "Urban Commute Mode Shift Across Four Megacities (2005 vs. 2025)", render: svgCommuteModes }
+      };
+
+      /* Render Masterclass Exhibits */
+      document.getElementById("l2-evhybrid-svg").innerHTML = EXHIBITS.evHybrid.render();
+      document.getElementById("l3-fiber-svg").innerHTML = EXHIBITS.fiberLine.render();
+      document.getElementById("l3-water-svg").innerHTML = EXHIBITS.waterPies.render();
+
+      /* Wire Zoom Buttons (delegated) */
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".zoom-btn");
+        if (!btn) return;
+        const key = btn.dataset.exhibit;
+        if (!EXHIBITS[key]) return;
+        IELTSCore.openModal(EXHIBITS[key].title, EXHIBITS[key].render());
+      });
+
+      /* ------------------------------------------------------------------ */
+      /* Mode Switching + Quiz Toggle + Lesson Completion Sync              */
+      /* ------------------------------------------------------------------ */
+
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const modePanels = {
+        masterclass: document.getElementById("panel-masterclass"),
+        practice: document.getElementById("panel-practice")
+      };
+
+      function switchMode(mode) {
+        modeTabs.forEach(function (t) {
+          const active = t.dataset.mode === mode;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.keys(modePanels).forEach(function (k) {
+          modePanels[k].classList.toggle("active", k === mode);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      modeTabs.forEach(function (t) {
+        t.addEventListener("click", function () { switchMode(t.dataset.mode); });
+      });
+      document.getElementById("jumpToPracticeBtn").addEventListener("click", function () {
+        switchMode("practice");
+      });
+
+      /* Quiz Toggle */
+      IELTSCore.initQuizToggle(document.getElementById("globalQuizBtn"));
+
+      /* Per-card Reveal Toggle Buttons */
+      document.querySelectorAll(".ex-toggle-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = document.getElementById(btn.dataset.toggleTarget);
+          if (target) target.classList.toggle("hidden");
+        });
+      });
+
+      /* L1 Percentage Slider Lab */
+      const pctSlider = document.getElementById("pctSlider");
+      const pctReadout = document.getElementById("pctReadout");
+      const pctOutput = document.getElementById("pctOutput");
+      function describePct(val) {
+        const n = Math.min(100, Math.max(0, Number(val) || 0));
+        if (n === 0) return "none / zero share";
+        if (n <= 7) return "an insignificant amount • a tiny fraction";
+        if (n <= 12) return "a small minority • just over one-tenth (or under one-tenth)";
+        if (n <= 18) return "a small minority • a small fraction (approx. one-sixth)";
+        if (n <= 22) return "roughly one-fifth • a modest share";
+        if (n >= 24 && n <= 26) return n === 25 ? "exactly one-quarter • a small number" : (n === 24 ? "just under one-quarter" : "just over one-quarter • a sizeable minority");
+        if (n <= 31) return "under one-third • roughly three-tenths";
+        if (n <= 36) return "a fairly sizeable amount • just over one-third";
+        if (n <= 44) return "roughly two-fifths • a substantial proportion";
+        if (n <= 49) return "a good proportion • almost half";
+        if (n === 50) return "exactly half • one in two";
+        if (n <= 58) return "just over half • a narrow majority";
+        if (n <= 69) return "a large percentage • approximately two-thirds";
+        if (n <= 76) return "a significant majority • nearly three-quarters";
+        if (n <= 88) return "an overwhelming majority • roughly four-fifths";
+        return "virtually all • the vast majority";
+      }
+      function updatePctLab() {
+        const n = Math.min(100, Math.max(0, Number(pctSlider.value) || 0));
+        pctReadout.textContent = n + "%";
+        pctOutput.textContent = describePct(n);
+      }
+      pctSlider.addEventListener("input", updatePctLab);
+      updatePctLab();
+
+      /* L3 Subject Highlight Toggle */
+      const toggleSubjBtn = document.getElementById("toggleSubjBtn");
+      const fiberEssay = document.getElementById("fiberEssay");
+      toggleSubjBtn.addEventListener("click", function () {
+        const on = fiberEssay.classList.toggle("mode-subj");
+        toggleSubjBtn.textContent = on ? "Hide Subject Chain" : "Highlight Subject Chain";
+      });
+
+      /* L5 Highlight Layer Switcher */
+      const l5Box = document.getElementById("l5EssayBox");
+      const l5Legend = document.getElementById("l5Legend");
+      const l5Legends = {
+        "none": "<span>Select a highlight layer above to inspect how pronouns, synonyms, and connectors elevate CC &amp; LR naturally.</span>",
+        "mode-ref": '<span><span class="legend-dot" style="background:#DBEAFE;border:1px solid #3B82F6;"></span><strong>Referencing:</strong> Pronouns &amp; determiners referring back cleanly without repeating nouns (<em>this migration, these communities, such inflows, their spending</em>).</span>',
+        "mode-sub": '<span><span class="legend-dot" style="background:#DCFCE7;border:1px solid #16A34A;"></span><strong>Remote workers:</strong> remote work / location-independent earners / distributed workers / telecommuting inflows / remote professionals / remote employees</span> <span><span class="legend-dot" style="background:#FFEDD5;border:1px solid #EA580C;"></span><strong>Host towns:</strong> smaller regional towns / provincial centres / long-established neighbourhoods / small-town clinics / independent local enterprises / smaller municipalities</span>',
+        "mode-coh": '<span><span class="legend-dot" style="background:#FEF3C7;border:1px solid #D97706;"></span><strong>Cohesive Devices:</strong> Concessive clauses, signposting, and natural result links without mechanical spam.</span>'
+      };
+      document.querySelectorAll("#l5HighlightBar .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll("#l5HighlightBar .filter-pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          l5Box.classList.remove("mode-ref", "mode-sub", "mode-coh");
+          if (pill.dataset.hl !== "none") l5Box.classList.add(pill.dataset.hl);
+          l5Legend.innerHTML = l5Legends[pill.dataset.hl] || "";
+        });
+      });
+
+      /* L6 Searchable Rubric Table */
+      const rubricSearch = document.getElementById("rubricSearch");
+      const rubricRows = document.querySelectorAll("#rubricTable tbody tr");
+      let activeRubricFilter = "all";
+      function applyRubricFilter() {
+        const q = (rubricSearch.value || "").trim().toLowerCase();
+        rubricRows.forEach(function (row) {
+          const matchesCat =
+            activeRubricFilter === "all" ||
+            row.dataset.task === activeRubricFilter ||
+            row.dataset.crit === activeRubricFilter;
+          const matchesTxt = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+          row.classList.toggle("hidden-row", !(matchesCat && matchesTxt));
+        });
+      }
+      rubricSearch.addEventListener("input", applyRubricFilter);
+      document.querySelectorAll("#rubricFilterPills .filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll("#rubricFilterPills .filter-pill").forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          activeRubricFilter = pill.dataset.rf;
+          applyRubricFilter();
+        });
+      });
+
+      /* Lesson Checkboxes Sync */
+      function syncTopProgress() {
+        const stats = IELTSCore.getModuleStats(MODULE_ID, { totalLessons: TOTAL_LESSONS, totalTasks: TOTAL_TASKS });
+        document.getElementById("writingLessonsChip").textContent = "Lessons: " + stats.lessonsDone + " / " + TOTAL_LESSONS;
+        document.getElementById("writingTasksChip").textContent = "Drafts Ready: " + stats.tasksCompleted + " / " + TOTAL_TASKS;
+        const mins = (stats.totalSeconds / 60).toFixed(1);
+        document.getElementById("writingTimeChip").textContent = "Time Logged: " + mins + " min";
+
+        const modState = IELTSCore.getModuleState(MODULE_ID);
+        document.querySelectorAll(".lesson-jump").forEach(function (a) {
+          a.classList.toggle("done", !!modState.lessons[a.dataset.jump]);
+        });
+        document.querySelectorAll(".task-pill").forEach(function (pill) {
+          const tid = pill.dataset.task;
+          const tState = modState.tasks[tid] || {};
+          const taskDef = TASKS.find(function (x) { return x.id === tid; });
+          const isReady = !!tState.completed || (typeof tState.wordCount === "number" && taskDef && tState.wordCount >= taskDef.minWords);
+          pill.classList.toggle("done-pill", isReady);
+        });
+      }
+
+      const initModState = IELTSCore.getModuleState(MODULE_ID);
+      document.querySelectorAll(".lesson-done-cb").forEach(function (cb) {
+        const lid = cb.dataset.lesson;
+        cb.checked = !!initModState.lessons[lid];
+        cb.addEventListener("change", function () {
+          IELTSCore.setLessonDone(MODULE_ID, lid, cb.checked);
+          syncTopProgress();
+          IELTSCore.toast((cb.checked ? "Completed " : "Unmarked ") + lid + ".");
+        });
+      });
+
+      /* ------------------------------------------------------------------ */
+      /* Mode 2: 6 Authentic Practice Tasks + Checklists + Timers + Export  */
+      /* ------------------------------------------------------------------ */
+
+      const CHECKLIST_T1 = [
+        { group: "Task Achievement (TA)", text: "More than 150 words?" },
+        { group: "Task Achievement (TA)", text: "Clear and effective overview of the task?" },
+        { group: "Task Achievement (TA)", text: "Main trends identified and covered?" },
+        { group: "Task Achievement (TA)", text: "All key features of the visual covered adequately?" },
+        { group: "Coherence & Cohesion (CC)", text: "Introduction plus at least two body paragraphs?" },
+        { group: "Coherence & Cohesion (CC)", text: "Information presented in a clear, logical order?" },
+        { group: "Coherence & Cohesion (CC)", text: "Sentences connected well by linking words (no mechanical overuse)?" },
+        { group: "Lexical Resource (LR)", text: "Summary line in the introduction paraphrased well?" },
+        { group: "Lexical Resource (LR)", text: "Wide range of academic vocabulary used?" },
+        { group: "Lexical Resource (LR)", text: "Topic-specific vocabulary included?" },
+        { group: "Lexical Resource (LR)", text: "Free from repetition and spelling mistakes?" },
+        { group: "Grammatical Range & Accuracy (GRA)", text: "Verb tenses used accurately and consistently?" },
+        { group: "Grammatical Range & Accuracy (GRA)", text: "Free from careless mistakes (subject-verb agreement, punctuation, etc.)?" },
+        { group: "Grammatical Range & Accuracy (GRA)", text: "Sentences generally long (15–25 words) and complex?" }
+      ];
+
+      const CHECKLIST_T2 = [
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Punctuation (commas, full stops/periods, capital letters)" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Spelling (double consonants & academic vocabulary)" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Subject-verb agreement" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Verb tense consistency" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Word forms (adjectives, nouns, verbs, adverbs)" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Articles (a / an / the)" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Singular, plural, and uncountable nouns" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Word order" },
+        { group: "9-Point Task 2 Proofreading Checklist", text: "Sentence variety (simple, compound, and complex)" }
+      ];
+
+      const TASKS = [
+        {
+          id: "WT1-1",
+          shortTitle: "Dynamic Line Graph — Fiber Broadband Adoption (2014–2024)",
+          taskType: "Task 1 (Dynamic Line Graph) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe line graph below shows the number of residential fiber-optic broadband subscriptions per 100 households in four countries from 2014 to 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "fiberLine",
+          planPlaceholder: "4–7 min plan: Identify unit (subscriptions/100 households), timeframe (2014–2024), headline overview (all four rose; South Korea led throughout while Spain surged steepest), and grouping (BP1: South Korea + Spain; BP2: Canada + Germany).",
+          checklist: CHECKLIST_T1,
+          tips: "Verify exact 2014→2024 endpoints (South Korea 68→91, Spain 24→86, Canada 18→48, Germany 9→29) and vary grammatical subjects smoothly."
+        },
+        {
+          id: "WT1-2",
+          shortTitle: "Static Dual Pie Charts — Municipal Water Demand vs. Conservation (2025)",
+          taskType: "Task 1 (Static Dual Pie Charts) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe pie charts compare municipal water demand and public water-conservation funding across six sectors in 2025.\n\nSummarise the information by selecting and reporting the main features and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "waterPies",
+          planPlaceholder: "4–7 min plan: Group categories ACROSS both charts (BP1: Agriculture 38% vs 22% + Residential 28% vs 31%; BP2: Pipe Leakage 11% vs 26% + Industrial 14% vs 9%; BP3: Commercial & Other). Zero trend verbs!",
+          checklist: CHECKLIST_T1,
+          tips: "Do not use 'increase' or 'decline' on single-year 2025 data. Mix percentages with fractions (nearly two-fifths, just over a quarter, a small minority)."
+        },
+        {
+          id: "WT1-3",
+          shortTitle: "Process Diagram — Closed-Loop Glass Bottle Recycling",
+          taskType: "Task 1 (Process Diagram) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe diagram below illustrates the closed-loop process of recycling glass bottles.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "glassProcess",
+          planPlaceholder: "4–7 min plan: State total stages (7-stage closed loop) in overview. Note key specifications: optical colour sorting into cullet, 1,450°C furnace melting, compressed-air blow moulding, controlled annealing, and 68% closed-loop return.",
+          checklist: CHECKLIST_T1,
+          tips: "Cover every stage in sequence using present simple passive voice ('are sorted', 'is melted') and report key technical specs accurately."
+        },
+        {
+          id: "WT2-1",
+          shortTitle: "Opinion (Agree/Disagree) — Public Research Funding Priorities",
+          taskType: "Task 2 (Opinion / Extent Essay) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nPublicly funded scientific research should focus primarily on solving immediate practical problems rather than pursuing theoretical knowledge with no obvious short-term use.\n\nTo what extent do you agree or disagree with this statement?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Narrowed topic: public research funding (immediate practical utility vs. foundational theoretical inquiry). Stance (consistent Intro → Conclusion). BP1 seed + Wh-chain: ___ | BP2 seed + Wh-chain: ___",
+          checklist: CHECKLIST_T2,
+          tips: "Answer 'To what extent' directly in the Introduction and Conclusion (e.g., partial agreement recognising urgent medical/climate needs while defending foundational research)."
+        },
+        {
+          id: "WT2-2",
+          shortTitle: "Reason & Solution — Youth Attention & Digital Fragmentation",
+          taskType: "Task 2 (Cause & Solution Essay) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nIn many countries, school-age students are finding it increasingly difficult to sustain concentration during extended study sessions.\n\nWhat are the primary reasons for this trend, and what practical measures can schools and families take to address it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Narrowed topic: school-age students sustaining concentration. Part 1 (REASONS, not consequences!): ___ | Part 2 (SOLUTIONS for BOTH schools & families!): ___",
+          checklist: CHECKLIST_T2,
+          tips: "Address CAUSES (short-form algorithmic feeds, insufficient sleep) and practical SOLUTIONS for both schools and families with concrete examples."
+        },
+        {
+          id: "WT2-3",
+          shortTitle: "Discuss Both Views + Opinion — Competition vs. Teamwork",
+          taskType: "Task 2 (Discussion + Opinion Essay) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nSome educators and employers argue that individual competition drives the highest standards of innovation and effort. Others contend that collaborative teamwork produces better long-term outcomes for institutions and society.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Scope: education & workplaces. View 1 (Competition benefits) + Wh-chain: ___ | View 2 (Teamwork benefits) + Wh-chain: ___ | My opinion (state clearly from Intro to Conclusion): ___",
+          checklist: CHECKLIST_T2,
+          tips: "Give roughly equal weight to both views and maintain one clear, hedged personal stance from Introduction through Conclusion."
+        },
+        {
+          id: "WT1-4",
+          shortTitle: "Grouped Bar Chart — Adult Continuing Education by Format (2005–2025)",
+          taskType: "Task 1 (Grouped Bar Chart) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe bar chart shows the number of men and women enrolled in adult continuing education across three benchmark years (2005, 2015, and 2025), separated into in-person campus courses and online/hybrid certificates.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "adultEd",
+          planPlaceholder: "4–7 min plan: Overview (online/hybrid dwarfed campus courses for both genders across all years; female online enrolment rose steepest to overtake men by 2025; campus enrolment also expanded steadily).",
+          checklist: CHECKLIST_T1,
+          tips: "Quote figures in thousands accurately and compare male vs. female trajectories directly across both formats."
+        },
+        {
+          id: "WT1-5",
+          shortTitle: "24-Hour Line Graph — Weekday Bus vs. Public Bikeshare Trips",
+          taskType: "Task 1 (Dynamic Line Graph) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe line graph compares average weekday hourly trips taken on city buses and public bikeshare bicycles over a 24-hour period.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "transit24h",
+          planPlaceholder: "4–7 min plan: Overview (both modes follow a pronounced twin-peak commuter curve at 8:00am and 6:00pm; city buses carry more passengers at every hour, peaking at 48k vs. 36k for bikeshare; overnight usage drops near zero).",
+          checklist: CHECKLIST_T1,
+          tips: "Highlight the twin commuter peaks, midday trough, and overnight floor rather than listing every 2-hour tick mechanically."
+        },
+        {
+          id: "WT1-6",
+          shortTitle: "Process Diagram — Tempered Solar-Panel Glass Manufacturing",
+          taskType: "Task 1 (Linear Process Diagram) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe diagram below shows the eight-stage industrial process by which tempered solar-panel glass is manufactured.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "solarGlass",
+          planPlaceholder: "4–7 min plan: Overview (linear 8-stage industrial process transforming raw low-iron silica sand into coated, laser-inspected solar glass panels via two high-heat phases). Use present simple passive voice.",
+          checklist: CHECKLIST_T1,
+          tips: "Report key thermal figures (1,550°C float furnace, 650°C thermal tempering + air quenching) and panel sizing (2m) cleanly."
+        },
+        {
+          id: "WT2-4",
+          shortTitle: "Opinion — Modest Upbringing & Financial Independence",
+          taskType: "Task 2 (Agree / Disagree Essay) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nYoung adults raised in households with modest financial resources are often better equipped to handle adult responsibilities than those raised in affluent families.\n\nTo what extent do you agree or disagree with this view?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Narrowed topic: household wealth during upbringing → readiness for adult responsibilities. Avoid stereotypes! BP1: budgeting/resilience vs. BP2: mentorship, education access & safety nets.",
+          checklist: CHECKLIST_T2,
+          tips: "Avoid Band 7 over-generalisation ('all wealthy children lack discipline'). Use precise hedging ('may cultivate early budgeting habits')."
+        },
+        {
+          id: "WT2-5",
+          shortTitle: "Outweigh — Coastal Eco-Tourism Expansion",
+          taskType: "Task 2 (Advantages vs. Disadvantages Outweigh) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nRapid growth in international coastal tourism has boosted regional employment, yet it also places mounting pressure on local housing markets and fragile marine ecosystems.\n\nDo the advantages of this development outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Must weigh BOTH sides and state clearly which outweighs! BP1: employment, infrastructure, heritage funding | BP2: housing affordability for locals AND marine ecosystem strain.",
+          checklist: CHECKLIST_T2,
+          tips: "Cover BOTH local housing markets and marine ecosystems explicitly—omitting either half caps Task Response at Band 6."
+        },
+        {
+          id: "WT1-7",
+          shortTitle: "Dual Exhibit — Clean Energy & Grid Storage (2015–2025)",
+          taskType: "Task 1 (Mixed Bar + Line Chart) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Original Exam-Calibrated Mock",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe bar chart compares the proportion of electricity generated from renewable sources in five countries in 2015 and 2025, while the line graph shows global annual investment in grid battery storage over the same ten-year period.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "cleanEnergy",
+          planPlaceholder: "3-min scratchpad — Overview: ALL 5 nations expanded renewable share substantially (Denmark led throughout; Germany & UK roughly doubled), while global grid storage investment surged more than thirtyfold after 2019. BP1: Country renewable shares | BP2: Accelerating storage investment trajectory.",
+          checklist: CHECKLIST_T1,
+          tips: "Synthesize BOTH charts in a single Overview paragraph—never write two separate mini-reports that ignore the link between rising renewables and storage investment."
+        },
+        {
+          id: "WT2-6",
+          shortTitle: "Discuss Both Views — AI & University Curricula",
+          taskType: "Task 2 (Discuss Both Views + Give Your Opinion) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Exam-Calibrated Full Mock C (Task 2)",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nSome educators argue that universities should shift focus away from technical skills that artificial intelligence can automate and emphasise human judgement and ethics instead. Others believe deep technical training remains more essential than ever.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Must discuss View A (human judgement/ethics/critical verification), View B (deep technical literacy needed to audit/build AI safely), AND state a clear, consistent own opinion from Introduction through Conclusion.",
+          checklist: CHECKLIST_T2,
+          tips: "Avoid hiding your opinion until the conclusion! State your balanced stance clearly in the introduction so Task Response clears Band 7→8."
+        },
+        {
+          id: "WT1-8",
+          shortTitle: "Stacked Bar — Megacity Commute Mode Shift (2005 vs. 2025)",
+          taskType: "Task 1 (100% Stacked Bar Comparison) — 1/3 Writing weight",
+          targetMinutes: 20,
+          minWords: 150,
+          sourceLabel: "Exam-Calibrated Full Mock F (Task 1)",
+          prompt: "You should spend about 20 minutes on this task.\n\nThe stacked bar chart compares the proportion of daily commuter trips made by four transport modes across Tokyo, London, Seoul, and Toronto in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+          exhibitKey: "commuteModes",
+          planPlaceholder: "3-min scratchpad — Overview: ALL four cities shifted away from private cars toward rail/metro between 2005 and 2025; Tokyo remained overwhelmingly rail-dominant while Toronto remained the most car-dependent despite a 14-point drop. BP1: Rail/car shift leaders (London & Toronto) | BP2: High-transit baselines (Tokyo & Seoul).",
+          checklist: CHECKLIST_T1,
+          tips: "Compare proportions AND shifts (percentage-point changes) without listing every single bar mechanically."
+        },
+        {
+          id: "WT2-7",
+          shortTitle: "Outweigh — Four-Day Working Week",
+          taskType: "Task 2 (Advantages vs. Disadvantages Outweigh) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Exam-Calibrated Full Mock E (Task 2)",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nAn increasing number of companies are trialling a four-day working week with no reduction in pay. Do the advantages of this development outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Weigh BOTH sides and state clearly which outweighs. BP1: burnout reduction, focused productivity, talent retention | BP2: client-facing/healthcare/manufacturing coverage gaps & compressed-day fatigue.",
+          checklist: CHECKLIST_T2,
+          tips: "Distinguish knowledge-sector offices from 24/7 service industries—nuanced scope control separates Band 8 from Band 7 over-generalisation."
+        },
+        {
+          id: "WT2-8",
+          shortTitle: "Agree / Disagree — Space Exploration vs. Earth Climate Funding",
+          taskType: "Task 2 (Opinion / Extent) — 2/3 Writing weight",
+          targetMinutes: 40,
+          minWords: 250,
+          sourceLabel: "Exam-Calibrated Full Mock F (Task 2)",
+          prompt: "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\nSome people believe governments should suspend expensive space exploration programmes until urgent environmental and social problems on Earth are solved. To what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          exhibitKey: null,
+          planPlaceholder: "4-min scratchpad — Clear extent position from Intro through Conclusion. BP1: acknowledge opportunity cost of taxpayer budgets | BP2: explain why Earth-observation satellites, climate telemetry & materials spin-offs directly aid terrestrial problems.",
+          checklist: CHECKLIST_T2,
+          tips: "Avoid binary clichés; connect concrete space-derived tools (weather/methane satellites, water recycling) directly back to solving Earth's environmental challenges."
+        }
+      ];
+
+      const panelsHost = document.getElementById("practicePanels");
+      const timerInstances = {};
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildChecklistHtml(task, savedChecks) {
+        let html = '<h4>Self-Audit Checklist (' + task.checklist.length + ' Points)</h4>';
+        let lastGroup = "";
+        task.checklist.forEach(function (item, idx) {
+          if (item.group !== lastGroup) {
+            html += '<div class="checklist-group-title">' + escapeHtml(item.group) + '</div>';
+            lastGroup = item.group;
+          }
+          const checked = savedChecks && savedChecks[idx] ? " checked" : "";
+          html +=
+            '<label class="check-item">' +
+              '<input type="checkbox" data-task-ck="' + task.id + '" data-ck-idx="' + idx + '"' + checked + ' />' +
+              '<span>' + escapeHtml((idx + 1) + ". " + item.text) + '</span>' +
+            '</label>';
+        });
+        return html;
+      }
+
+      function buildTaskExportItem(task) {
+        const st = IELTSCore.getTaskState(MODULE_ID, task.id);
+        const answer = st.answer || "";
+        const wc = IELTSCore.countWords(answer);
+        const checks = st.checklist || {};
+        const elapsed = timerInstances[task.id] ? timerInstances[task.id].getElapsed() : (st.elapsedSeconds || 0);
+        return {
+          id: task.id,
+          title: task.id + " — " + task.shortTitle,
+          taskType: task.taskType,
+          timeSpentSec: elapsed,
+          wordCount: wc,
+          wordTarget: "≥ " + task.minWords + " words",
+          prompt: task.prompt,
+          planNotes: st.planNotes || "",
+          userAnswer: answer,
+          checklist: task.checklist.map(function (ck, idx) {
+            return { checked: !!checks[idx], label: ck.text };
+          }),
+          notes: "Source: " + task.sourceLabel + (st.completed ? " | Marked complete by learner." : "")
+        };
+      }
+
+      function renderTaskPanel(task, index) {
+        const saved = IELTSCore.getTaskState(MODULE_ID, task.id);
+        const savedAnswer = saved.answer || "";
+        const savedPlan = saved.planNotes || "";
+        const savedChecks = saved.checklist || {};
+        const wc = IELTSCore.countWords(savedAnswer);
+
+        const panel = document.createElement("div");
+        panel.className = "task-panel" + (index === 0 ? " active" : "");
+        panel.id = "panel-" + task.id;
+        panel.dataset.task = task.id;
+
+        const promptHtml = task.prompt.split("\n\n").map(function (p) {
+          return "<p>" + escapeHtml(p) + "</p>";
+        }).join("");
+
+        const exhibitBlock = task.exhibitKey
+          ? '<div class="exhibit-card">' +
+              '<div class="exhibit-head">' +
+                '<span class="exhibit-title">' + escapeHtml(EXHIBITS[task.exhibitKey].title) + '</span>' +
+                '<button type="button" class="btn btn-outline btn-sm zoom-btn" data-exhibit="' + task.exhibitKey + '">Zoom Full Chart</button>' +
+              '</div>' +
+              '<div class="exhibit-body">' + EXHIBITS[task.exhibitKey].render() + '</div>' +
+            '</div>'
+          : '<div class="card" style="background:var(--canvas);padding:14px 16px;margin-top:12px;">' +
+              '<div class="chain-tag">4-Minute Pre-Write Protocol</div>' +
+              '<ul style="padding-left:18px;font-size:0.84rem;color:var(--ink-soft);line-height:1.62;margin-top:6px;">' +
+                '<li><strong>Minute 1:</strong> Underline the narrowed topic + exact task parts.</li>' +
+                '<li><strong>Minute 2:</strong> Write one Focus Question per body paragraph.</li>' +
+                '<li><strong>Minute 3:</strong> Brainstorm 1&ndash;2 seed ideas per paragraph (equal weight).</li>' +
+                '<li><strong>Minute 4:</strong> Add <em>Why / How / Who</em> causal links + 1 concrete example.</li>' +
+              '</ul>' +
+            '</div>';
+
+        panel.innerHTML =
+          '<div class="practice-split">' +
+            '<!-- Left Sticky Prompt & Visual -->' +
+            '<div class="sticky-pane">' +
+              '<div class="card" style="margin-bottom:0;">' +
+                '<div class="card-header" style="margin-bottom:8px;">' +
+                  '<div>' +
+                    '<div class="chain-tag">' + escapeHtml(task.id + " • " + task.sourceLabel) + '</div>' +
+                    '<h2 class="card-title">' + escapeHtml(task.shortTitle) + '</h2>' +
+                  '</div>' +
+                  '<span class="progress-chip">' + task.targetMinutes + ' min &bull; &ge;' + task.minWords + 'w</span>' +
+                '</div>' +
+                '<div class="prompt-quote">' + promptHtml + '</div>' +
+                exhibitBlock +
+                '<div class="trap-banner" style="margin-bottom:0;"><strong>Focus Reminder:</strong> ' + escapeHtml(task.tips) + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Right Timer, Composer, Checklist & Export -->' +
+            '<div>' +
+              '<div class="card">' +
+                '<div class="timer-strip">' +
+                  '<div>' +
+                    '<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);letter-spacing:0.5px;">Countdown (' + task.targetMinutes + 'm target)</div>' +
+                    '<div class="timer-clock" id="clock-' + task.id + '">00:00</div>' +
+                  '</div>' +
+                  '<div class="timer-controls">' +
+                    '<button type="button" class="btn btn-emerald btn-sm" id="start-' + task.id + '">Start</button>' +
+                    '<button type="button" class="btn btn-outline btn-sm" id="pause-' + task.id + '">Pause</button>' +
+                    '<button type="button" class="btn btn-outline btn-sm" id="reset-' + task.id + '">Reset</button>' +
+                  '</div>' +
+                '</div>' +
+
+                '<label class="plan-label" for="plan-' + task.id + '">Planning Scratchpad (Autosaved)</label>' +
+                '<textarea class="scratchpad" id="plan-' + task.id + '" placeholder="' + escapeHtml(task.planPlaceholder) + '">' + escapeHtml(savedPlan) + '</textarea>' +
+
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+                  '<label class="plan-label" for="draft-' + task.id + '" style="margin-bottom:0;">Your Exam Draft (Autosaved)</label>' +
+                  '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                    '<span class="word-pill' + (wc >= task.minWords ? " met" : "") + '" id="wc-' + task.id + '">' + wc + ' / ' + task.minWords + '+ words</span>' +
+                    '<label class="mark-done-inline">' +
+                      '<input type="checkbox" id="done-' + task.id + '"' + (saved.completed ? " checked" : "") + ' />' +
+                      'Mark ready' +
+                    '</label>' +
+                  '</div>' +
+                '</div>' +
+                '<textarea class="composer" id="draft-' + task.id + '" placeholder="Begin writing your full response here. Leave blank lines between paragraphs so structure is visually clear...">' + escapeHtml(savedAnswer) + '</textarea>' +
+
+                '<div class="export-bar">' +
+                  '<span class="export-bar-text">Submit ' + escapeHtml(task.id) + ' for strict rubric grading</span>' +
+                  '<div class="export-actions">' +
+                    '<button type="button" class="btn btn-emerald btn-sm" id="copy-' + task.id + '">Copy Grading Prompt</button>' +
+                    '<button type="button" class="btn btn-outline btn-sm" id="ai-' + task.id + '">Grade with AI (BYOK)</button>' +
+                    '<button type="button" class="btn btn-primary btn-sm" id="dl-' + task.id + '">Download .md Packet</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="ai-out-' + task.id + '" style="display:none;"></div>' +
+
+                '<div class="checklist-box">' + buildChecklistHtml(task, savedChecks) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        panelsHost.appendChild(panel);
+
+        /* Wire Independent Countdown Timer */
+        const dotEl = document.querySelector('[data-dot="' + task.id + '"]');
+        const startBtn = document.getElementById("start-" + task.id);
+        const pauseBtn = document.getElementById("pause-" + task.id);
+        const resetBtn = document.getElementById("reset-" + task.id);
+
+        timerInstances[task.id] = IELTSCore.createTimer({
+          moduleId: MODULE_ID,
+          taskId: task.id,
+          targetSeconds: task.targetMinutes * 60,
+          displayEl: document.getElementById("clock-" + task.id),
+          startBtn: startBtn,
+          pauseBtn: pauseBtn,
+          resetBtn: resetBtn,
+          onTick: function (sec) {
+            if (sec > 0 && sec % 15 === 0) syncTopProgress();
+          }
+        });
+        startBtn.addEventListener("click", function () { if (dotEl) dotEl.classList.remove("hidden"); });
+        pauseBtn.addEventListener("click", function () { if (dotEl) dotEl.classList.add("hidden"); syncTopProgress(); });
+        resetBtn.addEventListener("click", function () { if (dotEl) dotEl.classList.add("hidden"); syncTopProgress(); });
+
+        /* Wire Autosaved Scratchpad & Draft + Live Word Counter */
+        const planEl = document.getElementById("plan-" + task.id);
+        const draftEl = document.getElementById("draft-" + task.id);
+        const wcEl = document.getElementById("wc-" + task.id);
+        const doneEl = document.getElementById("done-" + task.id);
+
+        planEl.addEventListener("input", function () {
+          IELTSCore.saveTaskState(MODULE_ID, task.id, { planNotes: planEl.value });
+        });
+        draftEl.addEventListener("input", function () {
+          const count = IELTSCore.countWords(draftEl.value);
+          wcEl.textContent = count + " / " + task.minWords + "+ words";
+          wcEl.classList.toggle("met", count >= task.minWords);
+          IELTSCore.saveTaskState(MODULE_ID, task.id, { answer: draftEl.value, wordCount: count });
+          syncTopProgress();
+        });
+        doneEl.addEventListener("change", function () {
+          IELTSCore.saveTaskState(MODULE_ID, task.id, { completed: doneEl.checked });
+          syncTopProgress();
+        });
+
+        /* Wire Interactive Checklist Persistence */
+        panel.querySelectorAll('input[data-task-ck="' + task.id + '"]').forEach(function (ck) {
+          ck.addEventListener("change", function () {
+            const current = IELTSCore.getTaskState(MODULE_ID, task.id).checklist || {};
+            const next = Object.assign({}, current);
+            next[ck.dataset.ckIdx] = ck.checked;
+            IELTSCore.saveTaskState(MODULE_ID, task.id, { checklist: next });
+          });
+        });
+
+        /* Wire Dual Export Buttons (Per Task) */
+        function buildSingleMarkdown() {
+          const item = buildTaskExportItem(task);
+          return IELTSCore.buildExportMarkdown({
+            module: "Writing",
+            scopeLabel: task.id + " — " + task.shortTitle,
+            targetMinutes: task.targetMinutes,
+            elapsedSeconds: item.timeSpentSec,
+            items: [item]
+          });
+        }
+        document.getElementById("copy-" + task.id).addEventListener("click", function (e) {
+          IELTSCore.copyToClipboard(buildSingleMarkdown(), e.currentTarget);
+        });
+        document.getElementById("dl-" + task.id).addEventListener("click", function () {
+          IELTSCore.downloadMarkdown("IELTS_Writing_" + task.id + ".md", buildSingleMarkdown());
+        });
+        document.getElementById("ai-" + task.id).addEventListener("click", function (e) {
+          var btn = e.currentTarget;
+          var outEl = document.getElementById("ai-out-" + task.id);
+          if (!window.IELTSAiExaminer) {
+            IELTSCore.toast("AI Examiner module unavailable.");
+            return;
+          }
+          var orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Grading...";
+          window.IELTSAiExaminer.gradeWriting({
+            taskId: task.id,
+            taskType: task.taskType,
+            prompt: task.prompt,
+            draft: draftEl.value,
+            wordCount: IELTSCore.countWords(draftEl.value)
+          }).then(function (res) {
+            window.IELTSAiExaminer.renderDiagnosticCard(outEl, res);
+            IELTSCore.toast(task.id + " graded by AI Examiner.");
+          }).catch(function (err) {
+            if (err && err.message && err.message !== "AI Examiner is Offline.") {
+              IELTSCore.toast(err.message);
+            }
+          }).finally(function () {
+            btn.disabled = false;
+            btn.textContent = orig;
+          });
+        });
+      }
+
+      TASKS.forEach(renderTaskPanel);
+
+      /* Wire Task Pill Switching */
+      document.querySelectorAll(".task-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          const tid = pill.dataset.task;
+          document.querySelectorAll(".task-pill").forEach(function (p) {
+            p.classList.toggle("active", p.dataset.task === tid);
+          });
+          document.querySelectorAll(".task-panel").forEach(function (pn) {
+            pn.classList.toggle("active", pn.dataset.task === tid);
+          });
+        });
+      });
+
+      /* Module-Wide Export Buttons */
+      function buildAllMarkdown() {
+        const items = TASKS.map(buildTaskExportItem);
+        const totalElapsed = items.reduce(function (acc, it) { return acc + (Number(it.timeSpentSec) || 0); }, 0);
+        return IELTSCore.buildExportMarkdown({
+          module: "Writing",
+          scopeLabel: "All " + TASKS.length + " Practice Tasks (WT1-1 to WT2-8)",
+          targetMinutes: TASKS.length * 30,
+          elapsedSeconds: totalElapsed,
+          items: items
+        });
+      }
+      document.getElementById("exportAllCopyBtn").addEventListener("click", function (e) {
+        IELTSCore.copyToClipboard(buildAllMarkdown(), e.currentTarget);
+      });
+      document.getElementById("exportAllDlBtn").addEventListener("click", function () {
+        IELTSCore.downloadMarkdown("IELTS_Writing_All_Tasks.md", buildAllMarkdown());
+      });
+
+      var wFullAiBtn = document.getElementById("wFullAiBtn");
+      if (wFullAiBtn) {
+        wFullAiBtn.addEventListener("click", function () {
+          if (!window.IELTSAiExaminer) {
+            IELTSCore.toast("AI Examiner module unavailable.");
+            return;
+          }
+          var pair = FULL_EXAMS[activeFullExamKey] || FULL_EXAMS.examA;
+          var t1Obj = TASKS.find(function (t) { return t.id === pair.t1; });
+          var t2Obj = TASKS.find(function (t) { return t.id === pair.t2; });
+          var t1Draft = (document.getElementById("draft-" + pair.t1) || {}).value || "";
+          var t2Draft = (document.getElementById("draft-" + pair.t2) || {}).value || "";
+          var combined =
+            "=== TASK 1 (" + pair.t1 + ") ===\n" + (t1Draft.trim() || "(Not written yet)") +
+            "\n\n=== TASK 2 (" + pair.t2 + ") ===\n" + (t2Draft.trim() || "(Not written yet)");
+          if (IELTSCore.countWords(t1Draft) + IELTSCore.countWords(t2Draft) < 15) {
+            IELTSCore.toast("Draft at least one task in " + pair.label + " before grading.");
+            return;
+          }
+          var orig = wFullAiBtn.textContent;
+          wFullAiBtn.disabled = true;
+          wFullAiBtn.textContent = "Grading...";
+          window.IELTSAiExaminer.gradeWriting({
+            taskId: pair.label,
+            taskType: "Full 60-Min Writing Exam (Task 1 + Task 2)",
+            prompt: "Task 1: " + (t1Obj ? t1Obj.prompt : pair.t1) + "\n\nTask 2: " + (t2Obj ? t2Obj.prompt : pair.t2),
+            draft: combined,
+            wordCount: IELTSCore.countWords(t1Draft) + IELTSCore.countWords(t2Draft)
+          }).then(function (res) {
+            window.IELTSAiExaminer.renderDiagnosticCard(document.getElementById("wFullAiOut"), res);
+            IELTSCore.toast("Combined 60m exam graded by AI Examiner.");
+          }).catch(function (err) {
+            if (err && err.message && err.message !== "AI Examiner is Offline.") {
+              IELTSCore.toast(err.message);
+            }
+          }).finally(function () {
+            wFullAiBtn.disabled = false;
+            wFullAiBtn.textContent = orig;
+          });
+        });
+      }
+
+      /* Linked 60-Min Full Writing Exam Controller */
+      const FULL_EXAMS = {
+        examA: { label: "Full Exam A (WT1-1 + WT2-1)", t1: "WT1-1", t2: "WT2-1" },
+        examB: { label: "Full Exam B (WT1-5 + WT2-4)", t1: "WT1-5", t2: "WT2-4" },
+        examC: { label: "Full Exam C (WT1-7 + WT2-6)", t1: "WT1-7", t2: "WT2-6" },
+        examD: { label: "Full Exam D (WT1-4 + WT2-5)", t1: "WT1-4", t2: "WT2-5" },
+        examE: { label: "Full Exam E (WT1-2 + WT2-7)", t1: "WT1-2", t2: "WT2-7" },
+        examF: { label: "Full Exam F (WT1-8 + WT2-8)", t1: "WT1-8", t2: "WT2-8" }
+      };
+      let activeFullExamKey = "examA";
+      const wFullTimer = IELTSCore.createTimer({
+        targetSeconds: 60 * 60,
+        displayEl: document.getElementById("wFullClock"),
+        startBtn: document.getElementById("wFullStart"),
+        pauseBtn: document.getElementById("wFullPause"),
+        resetBtn: document.getElementById("wFullReset")
+      });
+
+      function selectWritingTask(tid) {
+        document.querySelectorAll(".task-pill").forEach(function (p) {
+          p.classList.toggle("active", p.dataset.task === tid);
+        });
+        document.querySelectorAll(".task-panel").forEach(function (pn) {
+          pn.classList.toggle("active", pn.dataset.task === tid);
+        });
+        if (IELTSCore.reapplyHighlights) IELTSCore.reapplyHighlights();
+      }
+
+      function refreshFullExamReadout() {
+        const pair = FULL_EXAMS[activeFullExamKey];
+        document.getElementById("wFullPairLabel").textContent = pair.label;
+        const s1 = IELTSCore.getTaskState(MODULE_ID, pair.t1);
+        const s2 = IELTSCore.getTaskState(MODULE_ID, pair.t2);
+        const w1 = IELTSCore.countWords((s1 && s1.answer) || "");
+        const w2 = IELTSCore.countWords((s2 && s2.answer) || "");
+        document.getElementById("wFullWordReadout").textContent = "T1: " + w1 + "/150w • T2: " + w2 + "/250w";
+      }
+
+      document.getElementById("wFullExamSelect").addEventListener("change", function () {
+        activeFullExamKey = this.value;
+        refreshFullExamReadout();
+        selectWritingTask(FULL_EXAMS[activeFullExamKey].t1);
+      });
+      document.getElementById("wFullJumpT1").addEventListener("click", function () {
+        selectWritingTask(FULL_EXAMS[activeFullExamKey].t1);
+        this.className = "btn btn-primary btn-sm";
+        document.getElementById("wFullJumpT2").className = "btn btn-outline btn-sm";
+        document.getElementById("wFullJumpT2").style.background = "#FFFFFF";
+      });
+      document.getElementById("wFullJumpT2").addEventListener("click", function () {
+        selectWritingTask(FULL_EXAMS[activeFullExamKey].t2);
+        this.className = "btn btn-primary btn-sm";
+        document.getElementById("wFullJumpT1").className = "btn btn-outline btn-sm";
+        document.getElementById("wFullJumpT1").style.background = "#FFFFFF";
+      });
+      document.getElementById("practicePanels").addEventListener("input", refreshFullExamReadout);
+
+      function buildCombined60mMarkdown() {
+        const pair = FULL_EXAMS[activeFullExamKey];
+        const t1Obj = TASKS.filter(function (t) { return t.id === pair.t1; })[0];
+        const t2Obj = TASKS.filter(function (t) { return t.id === pair.t2; })[0];
+        return IELTSCore.buildExportMarkdown({
+          module: "Writing",
+          scopeLabel: pair.label + " — Linked 60-Min Full Writing Exam",
+          targetMinutes: 60,
+          elapsedSeconds: wFullTimer ? wFullTimer.getElapsed() : 0,
+          items: [buildTaskExportItem(t1Obj), buildTaskExportItem(t2Obj)]
+        });
+      }
+      document.getElementById("wFullCopyBtn").addEventListener("click", function (e) {
+        IELTSCore.copyToClipboard(buildCombined60mMarkdown(), e.currentTarget);
+      });
+      document.getElementById("wFullDlBtn").addEventListener("click", function () {
+        IELTSCore.downloadMarkdown("IELTS_Writing_" + activeFullExamKey + "_60min.md", buildCombined60mMarkdown());
+      });
+      refreshFullExamReadout();
+
+      /* Module Reset */
+      document.getElementById("resetWritingBtn").addEventListener("click", function () {
+        if (!window.confirm("Reset all saved Writing lessons, drafts, checklists, and timers? This cannot be undone.")) return;
+        Object.keys(timerInstances).forEach(function (tid) { timerInstances[tid].pause(); });
+        IELTSCore.resetModule(MODULE_ID);
+        IELTSCore.toast("Writing module progress cleared. Reloading...");
+        window.setTimeout(function () { window.location.reload(); }, 450);
+      });
+
+      /* Interactive 4-Criteria Good vs. Weak Comparison Studio */
+      const CRITERIA_SAMPLES = {
+        T1: {
+          TA_TR: {
+            label: "Task Achievement (Task 1)",
+            band7: "Presents a clear overview of main trends or differences, with key features highlighted though some could be more fully extended.",
+            band8: "Covers all task requirements sufficiently, with a crisp overview and accurately illustrated key features throughout.",
+            topic: "Plug-In Hybrid vs. Battery-Electric Sales (2024)",
+            badBand: "Weak Sample · Band 4.5–5.0",
+            badQuote: "The first graph shows plug-in hybrid sales broken down by compact, SUV, and fleet models, while the second shows total battery-electric sales. Sweden sold 350 thousand hybrids and the US sold 2,100 thousand electric cars.",
+            badNotes: [
+              "Purpose-only opening: describes what the two charts contain rather than synthesizing an actual macro overview (Band 5 ceiling).",
+              "Omits major ranked markets entirely (Japan in hybrids; Norway and South Korea in battery-electric sales)."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Overall, battery-electric vehicle sales operated on a dramatically larger scale than plug-in hybrids across the top five markets, with the United States leading battery-electric registrations by a wide margin while Sweden topped hybrid volumes. Only the United States, Germany, and France appeared in both top-five tables.",
+            goodNotes: [
+              "True macro overview synthesizing scale disparity, top leaders, and cross-chart overlap without dumping raw sub-figures.",
+              "Sets up clean body-paragraph data support covering all five ranked markets."
+            ]
+          },
+          CC: {
+            label: "Coherence & Cohesion (Task 1)",
+            band7: "Logically organises data with appropriate cohesive devices, though occasional under- or over-use of linkers appears.",
+            band8: "Sequences information logically, manages all aspects of cohesion invisibly, and paragraphs cleanly.",
+            topic: "Fiber Broadband Subscriptions per 100 Households (2014–2024)",
+            badBand: "Weak Sample · Band 6.0",
+            badQuote: "Firstly, in South Korea, fiber was 68 in 2014. Secondly, it went up to 91 in 2024. Furthermore, in Spain, fiber was 24 in 2014. Moreover, it rose to 86 in 2024. Lastly, Canada and Germany stayed lower.",
+            badNotes: [
+              "Mechanical front-loaded linkers (Firstly, Secondly, Furthermore, Moreover, Lastly) attract negative examiner attention.",
+              "All four countries compressed into a flat list instead of logical high/rising vs. gradual-adopter grouping."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Fiber connectivity remained highest in South Korea throughout the decade, climbing steadily from 68 to 91 subscriptions per 100 households. Spain's uptake, by contrast, followed the steepest trajectory, more than tripling from 24 to 86 by 2024. Meanwhile, expansion in Canada and Germany progressed more gradually, finishing at 48 and 29 respectively.",
+            goodNotes: [
+              "Zero mechanical list linkers; cohesion runs naturally through subject referencing (Fiber connectivity → Spain's uptake → expansion).",
+              "Logically sequences the leader, the sharpest riser, and the lower-adoption pair."
+            ]
+          },
+          LR: {
+            label: "Lexical Resource (Task 1)",
+            band7: "Uses sufficient range for flexibility and precision, with occasional word-choice or word-formation slips.",
+            band8: "Uses a wide range of vocabulary fluently and flexibly to convey precise meanings and collocations.",
+            topic: "Municipal Water Demand vs. Conservation Spending (2025)",
+            badBand: "Weak Sample · Band 6.0",
+            badQuote: "As you can see from the pie charts, the percentage of water demand for agriculture was 38%, and the percentage of funding decreased to 22%. Also, the percentage for pipe leakage increased to 26%.",
+            badNotes: [
+              "Informal personal pronoun ('As you can see') violates academic register.",
+              "Misuses trend verbs ('decreased', 'increased') on single-year static 2025 data, and repeats 'the percentage' repeatedly."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Agricultural irrigation accounted for nearly two-fifths of municipal water demand (38%), yet received a comparatively modest 22% of conservation budgets. Pipe leakage displayed the sharpest contrast: although leaks represented just 11% of total demand, they absorbed over a quarter (26%) of public funding.",
+            goodNotes: [
+              "Strictly impersonal academic register with zero trend verbs on static proportions.",
+              "Flexible lexical variety: 'accounted for', 'nearly two-fifths', 'comparatively modest', 'over a quarter', 'absorbed'."
+            ]
+          },
+          GRA: {
+            label: "Grammatical Range & Accuracy (Task 1)",
+            band7: "Uses a variety of complex structures with frequent error-free sentences, though minor errors still appear.",
+            band8: "Uses a wide range of structures flexibly; the majority of sentences are error-free.",
+            topic: "Plug-In Hybrid vs. Battery-Electric Sales (2024)",
+            badBand: "Weak Sample · Band 6.0",
+            badQuote: "The electric cars France sold is far less than that sold by Germany, although France was fourth and Germany is second with a gap of about 950 thousand.",
+            badNotes: [
+              "Plural subject-verb and countable comparison errors ('cars ... is far less than that' instead of 'are far fewer than those').",
+              "Inconsistent verb tense switching mid-sentence ('was fourth' vs. 'is second')."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Although France ranked fourth in battery-electric registrations, the 670,000 units it recorded were far fewer than Germany's second-place total of 1.62 million—a gap of nearly one million vehicles.",
+            goodNotes: [
+              "Error-free concessive subordination ('Although...') paired with a clean appositive dash phrase.",
+              "Consistent past tense throughout and accurate countable/uncountable agreement."
+            ]
+          }
+        },
+        T2: {
+          TA_TR: {
+            label: "Task Response (Task 2)",
+            band7: "Addresses all parts of the task with a clear position, though some ideas may be slightly over-generalised.",
+            band8: "Sufficiently addresses all parts of the task with well-developed, extended, and supported ideas.",
+            topic: "Youth Digital Focus: Causes & Solutions",
+            badBand: "Weak Sample · Band 5.5–6.0",
+            badQuote: "Smartphones are a huge problem everywhere today because technology ruins all students. This causes bad grades and stressed parents. Therefore, governments should ban all phones to solve this completely.",
+            badNotes: [
+              "Confuses consequences ('bad grades') with causes and relies on sweeping over-generalisations ('ruins all students', 'ban all phones').",
+              "Underdeveloped one-sentence solution lacking any realistic implementation mechanism."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "A primary driver of declining study stamina is the rapid-reward design of short-form video feeds. When adolescents switch between notifications every few minutes, they lose practice in sustaining attention across complex reading tasks. Addressing this habit requires combining device-free study blocks at home with structured, discussion-led lessons in school that rebuild deep focus gradually.",
+            goodNotes: [
+              "Stays tightly locked onto causes and practical school/family measures with a clear causal chain.",
+              "Measured academic hedging eliminates Band 7 over-generalisation."
+            ]
+          },
+          CC: {
+            label: "Coherence & Cohesion (Task 2)",
+            band7: "Logically organises ideas with a range of cohesive devices, though occasional mechanical linking appears.",
+            band8: "Sequences ideas smoothly, manages referencing and substitution invisibly, and paragraphs cleanly.",
+            topic: "Remote Work & Regional City Revitalisation",
+            badBand: "Weak Sample · Band 6.0",
+            badQuote: "First of all, remote workers have high salaries. Because of this, local residents cannot afford rent. Furthermore, remote workers strain local hospitals. As a result, small towns face problems. In conclusion, this is bad for small towns.",
+            badNotes: [
+              "Heavy mechanical signposts at the start of every single sentence ('First of all', 'Because of this', 'Furthermore', 'As a result').",
+              "Zero referencing or substitution: 'remote workers' and 'small towns' repeat mechanically."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Because location-independent earners typically retain metropolitan salaries, they can easily outbid local teachers and nurses for limited rental homes. Consequently, long-established neighbourhoods risk hollowing out as younger residents are priced away from their families.",
+            goodNotes: [
+              "Cohesion attracts no attention: flows cleanly via Referencing ('they', 'their families') and Substitution ('location-independent earners', 'long-established neighbourhoods')."
+            ]
+          },
+          LR: {
+            label: "Lexical Resource (Task 2)",
+            band7: "Uses sufficient vocabulary for flexibility and precision, with occasional collocation or word-form slips.",
+            band8: "Uses a wide range of vocabulary fluently and flexibly with natural, precise collocations.",
+            topic: "Remote Work & Regional City Revitalisation",
+            badBand: "Weak Sample · Band 6.5",
+            badQuote: "Big inflows of rich workers have bad effects that hurt small shops and make bad effects on housing. If our government helps local people get more houses, they can stay good.",
+            badNotes: [
+              "Informal phrasing ('rich workers', 'stay good') and redundant repetition ('bad effects ... bad effects').",
+              "Vague basic verbs lacking academic collocation precision."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "An unmanaged influx of remote professionals can inflate rents and strain essential municipal services. However, these pressures can be substantially alleviated when councils expand medium-density housing supply and reinvest property-tax revenue into local clinics and transit.",
+            goodNotes: [
+              "Strictly impersonal academic tone with precise collocations ('unmanaged influx', 'substantially alleviated', 'medium-density housing supply')."
+            ]
+          },
+          GRA: {
+            label: "Grammatical Range & Accuracy (Task 2)",
+            band7: "Uses a variety of complex structures with frequent error-free sentences and minor slips.",
+            band8: "Uses a wide range of complex structures flexibly; the majority of sentences are error-free.",
+            topic: "Public Research Funding Priorities",
+            badBand: "Weak Sample · Band 6.0",
+            badQuote: "Science is very important for human life. Many scientist work hard to make medicine, it saves many people every year. Also, some research is abstract and it do not help people now, so people think it waste money.",
+            badNotes: [
+              "Comma splice ('make medicine, it saves'), plural/S-V errors ('Many scientist', 'it do not', 'it waste').",
+              "Monotonous short subject-verb-object clauses with very limited grammatical range."
+            ],
+            goodBand: "Strong Sample · Band 8.0+",
+            goodQuote: "Although applied medical research delivers the most visible improvements to human welfare, restricting public funding exclusively to immediate practical outcomes would be short-sighted. Curiosity-driven inquiry—which rarely promises instant utility—has repeatedly laid the theoretical foundations upon which transformative technologies later depend.",
+            goodNotes: [
+              "Error-free complex range: concessive clause ('Although...'), gerund subject ('restricting...'), non-defining relative clause with em-dashes, and formal preposition + relative ('upon which')."
+            ]
+          }
+        }
+      };
+
+      let activeCritTask = "T1";
+      let activeCritKey = "TA_TR";
+
+      function renderCriteriaStudio() {
+        const body = document.getElementById("critStudioBody");
+        if (!body) return;
+        const item = CRITERIA_SAMPLES[activeCritTask][activeCritKey];
+        if (!item) return;
+
+        body.innerHTML =
+          '<div class="crit-rubric-strip">' +
+            '<div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--navy);margin-bottom:4px;">' +
+              escapeHtml(item.label) + ' &bull; Topic: ' + escapeHtml(item.topic) +
+            '</div>' +
+            '<div><strong>Band 7:</strong> &ldquo;' + escapeHtml(item.band7) + '&rdquo;</div>' +
+            '<div style="margin-top:3px;"><strong>Band 8:</strong> &ldquo;' + escapeHtml(item.band8) + '&rdquo;</div>' +
+          '</div>' +
+          '<div class="contrast-grid" style="margin-top:0;">' +
+            '<div class="bad-ex">' +
+              '<div class="ex-label">Don&rsquo;t &bull; ' + escapeHtml(item.badBand) + '</div>' +
+              '<div class="crit-sample-quote">&ldquo;' + escapeHtml(item.badQuote) + '&rdquo;</div>' +
+              '<ul class="crit-notes">' +
+                item.badNotes.map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+            '<div class="good-ex">' +
+              '<div class="ex-label">Do &bull; ' + escapeHtml(item.goodBand) + '</div>' +
+              '<div class="crit-sample-quote">&ldquo;' + escapeHtml(item.goodQuote) + '&rdquo;</div>' +
+              '<ul class="crit-notes">' +
+                item.goodNotes.map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+      }
+
+      document.querySelectorAll("#critTabs .crit-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCritKey = btn.dataset.ccrit;
+          document.querySelectorAll("#critTabs .crit-tab").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.ccrit === activeCritKey);
+          });
+          renderCriteriaStudio();
+        });
+      });
+
+      document.querySelectorAll("#critTaskSwitch .crit-task-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCritTask = btn.dataset.ctask;
+          document.querySelectorAll("#critTaskSwitch .crit-task-btn").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.ctask === activeCritTask);
+          });
+          renderCriteriaStudio();
+        });
+      });
+
+      renderCriteriaStudio();
+
+      /* Initial Sync */
+      syncTopProgress();
+    })();
+  </script>
+  <script src="learning-studio.js"></script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>

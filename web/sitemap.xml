@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update base URL below if you attach a custom domain in Cloudflare Pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/writing.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/reading.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/listening.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/speaking.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ielts-band75-studio.pages.dev/lexicon.html</loc>
+    <priority>0.9</priority>
+  </url>
+</urlset>

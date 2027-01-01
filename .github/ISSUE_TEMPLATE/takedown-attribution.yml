@@ -1,0 +1,29 @@
+name: "24-Hour Attribution / Takedown Request"
+description: "Report any copyright, trademark, or attribution concern for immediate review and removal within 24 hours"
+title: "[Attribution/Takedown] "
+labels: ["takedown"]
+body:
+  - type: input
+    id: affected_url
+    attributes:
+      label: Affected Page / Section / File
+      placeholder: "e.g., web/reading.html — Exam 1 Passage 2"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Rights, Attribution, or Concern Details
+      placeholder: "Please describe the specific text, media, or attribution notice of concern..."
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Requested Action
+      options:
+        - Remove content within 24 hours
+        - Update attribution / disclaimer wording
+        - Other (specify above)
+    validations:
+      required: true

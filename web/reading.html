@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Reading — Band 7.5+ IELTS Studio</title>
+  <meta name="description" content="IELTS Academic Reading Studio: 5 full 40-question original exams (200 questions), instant Band scoring, distractor autopsy, and TFNG/Headings strategy lessons." />
+  <meta property="og:title" content="Academic Reading — Band 7.5+ IELTS Studio" />
+  <meta property="og:description" content="Practice 5 original 40-question IELTS Academic Reading exams with split-screen passages, timers, and automatic weak-spot tracking." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146C4E'/%3E%3Cpath d='M7 9.5C7 8.4 7.9 7.5 9 7.5h6.5v17H9c-1.1 0-2-.9-2-2v-13zm18 0c0-1.1-.9-2-2-2h-6.5v17H23c1.1 0 2-.9 2-2v-13z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M16 7.5v17' stroke='%23146C4E' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional Privacy-Friendly Analytics (Umami Cloud — cookie-free): uncomment after creating your Umami site; see docs/DEPLOY_CLOUDFLARE.md -->
+  <!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="YOUR_UMAMI_WEBSITE_ID"></script> -->
+  <style>
+    /* Module-local refinements strictly reusing shared design tokens */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-row .search-input {
+      margin-bottom: 0;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+    .filter-chip {
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .filter-chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    .order-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .order-badge.in { background: var(--emerald-tint); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .order-badge.out { background: var(--dont-bg); color: var(--dont-ink); border: 1px solid var(--dont-border); }
+    .order-badge.mixed { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+
+    .trap-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--blue-bg);
+      color: var(--blue-ink);
+      border: 1px solid var(--blue-border);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .trap-tag.RDG-KW { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+    .trap-tag.RDG-FNG { background: var(--dont-bg); color: var(--dont-ink); border-color: var(--dont-border); }
+    .trap-tag.RDG-FORM { background: var(--surface); color: var(--navy); border-color: var(--line-strong); }
+    .trap-tag.RDG-INF { background: var(--blue-bg); color: var(--blue-ink); border-color: var(--blue-border); }
+
+    .kpi-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+    .kpi-tile.navy { border-color: var(--line-strong); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .kpi-lbl { font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .tip-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      line-height: 1.58;
+    }
+    .tip-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .tip-num.prep { background: var(--emerald); }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .vocab-card {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vocab-card.practiced { border-color: var(--emerald-border); background: var(--emerald-tint); }
+    .vocab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .vocab-word { font-family: var(--font-serif); font-size: 1.16rem; font-weight: 700; color: var(--navy); }
+    .vocab-pos { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--emerald-dark); background: var(--emerald-tint); padding: 2px 7px; border-radius: 4px; }
+    .family-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .family-pill { font-size: 0.74rem; background: var(--white); border: 1px solid var(--line-strong); color: var(--ink-soft); padding: 2px 8px; border-radius: 999px; }
+    .vocab-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .vocab-input:focus { outline: none; border-color: var(--emerald); }
+
+    .excerpt-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--ink);
+      margin: 10px 0;
+    }
+    .trap-mark {
+      background: #FEF3C7;
+      border-bottom: 2px solid #D97706;
+      padding: 0 3px;
+      font-weight: 600;
+      border-radius: 2px;
+    }
+    .real-mark {
+      background: #D1FAE5;
+      border-bottom: 2px solid var(--emerald);
+      padding: 0 3px;
+      font-weight: 600;
+      border-radius: 2px;
+    }
+
+    .word-bank, .phrase-bank {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+    }
+    .bank-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--navy); margin-bottom: 8px; }
+    .bank-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bank-chip {
+      font-size: 0.8rem;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 3px 9px;
+      color: var(--ink);
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+      font-size: 0.82rem;
+    }
+
+    .q-section-banner {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 18px 0 12px;
+    }
+    .q-section-banner:first-child { margin-top: 0; }
+    .q-section-banner h4 { font-family: var(--font-serif); font-size: 0.98rem; color: var(--ink); margin-bottom: 2px; }
+    .q-section-banner p { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.45; }
+
+    .summary-cloze {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.89rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .summary-cloze strong.blank-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--emerald-tint);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+      padding: 0 6px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+
+    .radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .radio-pill:hover { border-color: var(--emerald); background: var(--emerald-tint); }
+    .radio-pill input { accent-color: var(--emerald); cursor: pointer; }
+
+    .mcq-options { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--canvas);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .mcq-opt:hover { border-color: var(--emerald); background: var(--emerald-tint); }
+    .mcq-opt input { margin-top: 3px; accent-color: var(--emerald); cursor: pointer; }
+
+    .q-select {
+      width: 100%;
+      max-width: 460px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .q-select:focus { outline: none; border-color: var(--emerald); }
+
+    .locate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--amber-ink);
+      background: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .locate-btn:hover { background: #FEF3C7; }
+
+    .full-score-strip {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .fs-metrics { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .fs-item-lbl { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .fs-item-val { font-family: var(--font-mono); font-size: 1.18rem; font-weight: 800; color: var(--emerald-dark); }
+
+    .passage-title { font-family: var(--font-serif); font-size: 1.28rem; color: var(--navy); margin-bottom: 4px; }
+    .passage-sub { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+
+    .passage-panel { display: none; }
+    .passage-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .portal-item {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+    .portal-item a { font-weight: 700; display: block; }
+    .portal-item span { font-size: 0.76rem; color: var(--ink-soft); }
+
+    .quiz-btn-inline { margin-top: 8px; }
+    .cohort-highlight { background: var(--emerald-tint) !important; font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .tips-grid, .vocab-grid, .bank-grid, .portal-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </span>
+      <span>Band 7.5+</span>
+      <span class="brand-pill">IELTS Studio</span>
+    </a>
+    <div class="nav-links">
+      <span class="nav-dd-mount" data-global-nav-mount data-nav-page="reading"></span>
+      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
+    </div>
+  </nav>
+
+  <!-- Secondary Mode Bar -->
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Reading workbench mode">
+        <button type="button" class="mode-tab active" data-mode="masterclass" role="tab" aria-selected="true">1. Learn &mdash; Lesson Studio</button>
+        <button type="button" class="mode-tab" data-mode="practice" role="tab" aria-selected="false">2. Practice &mdash; Timed Desk</button>
+      </div>
+      <div class="mode-meta">
+        <span class="progress-chip" id="readingProgressChip">0/5 Lessons &bull; 0/15 Graded &bull; Band: &mdash;</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Compact Editorial Header -->
+    <section class="hero">
+      <div class="hero-kicker">Receptive Cushion &bull; Academic Reading &bull; 5 Full Linked Exams</div>
+      <h1>Academic Reading Studio</h1>
+      <p>
+        Turn 60 minutes, three dense texts, and 40 objective questions into a repeatable Band 8.0+ cushion: master pacing and trap patterns in Lesson Studio, then complete 5 full 40-question linked exams (200 original questions) offline.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">60 Min &bull; 3 Texts &bull; 40 Qs</span>
+        <span class="hero-badge">Optimal Split: 15 / 20 / 25 Min</span>
+        <span class="hero-badge">Band 7.0 = 30/40 &bull; Band 8.0 = 35/40</span>
+        <span class="hero-badge">200 Auto-Graded Questions</span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODE 1: WORKSHOP MASTERCLASS (5 LESSONS)                         -->
+    <!-- ================================================================ -->
+    <div id="panel-masterclass" class="mode-panel active">
+
+      <!-- Quick Jump Strip -->
+      <div class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <strong style="font-size:0.8rem;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;">Jump to Lesson:</strong>
+          <a class="btn btn-outline btn-sm" href="#lesson-1">L1 Architecture &amp; Pacing</a>
+          <a class="btn btn-outline btn-sm" href="#lesson-2">L2 15 Question Types</a>
+          <a class="btn btn-outline btn-sm" href="#lesson-3">L3 Band 9 Workflow</a>
+          <a class="btn btn-outline btn-sm" href="#lesson-4">L4 Trap Dissection</a>
+          <a class="btn btn-outline btn-sm" href="#lesson-5">L5 Vocabulary Studio</a>
+        </div>
+        <button type="button" class="btn btn-emerald btn-sm" id="jumpPracticeBtn">Go to 40-Q Practice Desk &rarr;</button>
+      </div>
+
+      <!-- LESSON 1 -->
+      <h2 class="section-title" id="lesson-1">
+        <span class="sec-left"><span class="sec-num">L1</span> Academic Reading Architecture &amp; Pacing</span>
+        <label class="lesson-done-label"><input type="checkbox" class="lesson-chk" data-lesson="l1" /> Mark L1 Complete</label>
+      </h2>
+      <section class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> IELTS Academic Reading is a <strong>timed evidence-retrieval test</strong>, not a literature exam—you never need specialist jargon or cover-to-cover reading to unlock 35+ out of 40.
+        </div>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi-tile navy">
+            <div class="kpi-val">60 min</div>
+            <div class="kpi-lbl">No extra transfer time (paper or computer)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val">3 texts</div>
+            <div class="kpi-lbl">Books, journals, magazines, or newspapers</div>
+          </div>
+          <div class="kpi-tile navy">
+            <div class="kpi-val">40 Qs</div>
+            <div class="kpi-lbl">Equal 1-mark weight per question (zero penalty)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-val">35 / 40</div>
+            <div class="kpi-lbl">Target raw score for a Band 8.0 cushion</div>
+          </div>
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">00&ndash;15 min &bull; Text 1</div>
+            <div class="chain-title">Lock Down Factual Marks</div>
+            <div class="chain-desc">Usually descriptive/factual and the easiest set. Finish in <strong>15 min</strong> to bank a 5-minute buffer for Passage 3.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">15&ndash;35 min &bull; Text 2</div>
+            <div class="chain-title">Handle Mixed Structure</div>
+            <div class="chain-desc">Often discursive with paragraph-matching tasks. Cap spending at <strong>20 min</strong>; flag any tough item and move on.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">35&ndash;60 min &bull; Text 3</div>
+            <div class="chain-title">Protect Analytical Depth</div>
+            <div class="chain-desc">Longest, most abstract argument (Y/N/NG &amp; MCQ). Deploy your full <strong>25 min</strong> buffer—never rush the hardest third.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Final 2 min</div>
+            <div class="chain-title">Zero-Blank Audit</div>
+            <div class="chain-desc">Check spelling, plural <code>-s</code>, word limits, and fill any skipped box—wrong guesses carry <strong>zero penalty</strong>.</div>
+          </div>
+        </div>
+
+        <!-- Inline SVG Exhibit: Pacing Split vs Overrun Trap -->
+        <div class="exhibit-card">
+          <div class="exhibit-head">
+            <span class="exhibit-title">Exhibit 1 — 60-Minute Pacing Allocation: Optimal Buffer vs. Overrun Collapse</span>
+            <button type="button" class="btn btn-outline btn-sm" id="zoomPacingBtn">Zoom Exhibit</button>
+          </div>
+          <div class="exhibit-body" id="pacingSvgWrap">
+            <svg viewBox="0 0 760 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Optimal 15-20-25 minute pacing vs overrun 25-22-13 minute pacing">
+              <text x="12" y="24" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#13293D">Recommended Split (15 / 20 / 25 min) — Protects Passage 3 Analytical Items</text>
+              <rect x="12" y="34" width="184" height="32" rx="4" fill="#146C4E"/>
+              <text x="104" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P1: 15 min (Bank +5m)</text>
+              <rect x="199" y="34" width="245" height="32" rx="4" fill="#1E5F74"/>
+              <text x="321" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P2: 20 min (Standard Cap)</text>
+              <rect x="447" y="34" width="301" height="32" rx="4" fill="#13293D"/>
+              <text x="597" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P3: 25 min (Hardest + Proofread)</text>
+
+              <text x="12" y="96" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#4B5563">Common Trap (25 / 22 / 13 min) — Rushes Final 14 Questions</text>
+              <rect x="12" y="106" width="306" height="32" rx="4" fill="#6B7280"/>
+              <text x="165" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P1: 25 min (Read word-for-word)</text>
+              <rect x="321" y="106" width="269" height="32" rx="4" fill="#9CA3AF"/>
+              <text x="455" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P2: 22 min (Stuck on Headings)</text>
+              <rect x="593" y="106" width="155" height="32" rx="4" fill="#4B5563"/>
+              <text x="670" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P3: 13 min (Panic!)</text>
+            </svg>
+          </div>
+        </div>
+
+        <p style="font-size:0.87rem;color:var(--ink-soft);margin:10px 0 12px;">
+          <strong>Six Assessed Skills:</strong> (1) reading for gist, (2) reading for main ideas, (3) reading for detail,
+          (4) understanding inferences and implied meaning, (5) recognizing a writer's opinions, attitudes, and purpose, and (6) following the development of an argument.
+          Texts are written for a <strong>non-specialist academic audience</strong> and may include diagrams, graphs, or illustrations.
+          <em>Acronyms decoded:</em> <strong>T/F/NG</strong> = True / False / Not Given;
+          <strong>Y/N/NG</strong> = Yes / No / Not Given; <strong>MCQ</strong> = Multiple Choice Question.
+        </p>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);margin:16px 0 8px;">Academic Reading Raw-Score to Band Conversion (40 Questions)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Band Score</th>
+              <th>Raw Score (/40)</th>
+              <th>Max Mistakes Allowed</th>
+              <th>Strategic Role in a 7.5+ Overall Profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Band 9.0</strong></td><td>39&ndash;40</td><td>0&ndash;1</td><td>Maximum cushion (+1.5 above 7.5 target)</td></tr>
+            <tr><td><strong>Band 8.5</strong></td><td>37&ndash;38</td><td>2&ndash;3</td><td>Offsets 7.0 in both Writing &amp; Speaking</td></tr>
+            <tr class="cohort-highlight"><td><strong>Band 8.0</strong></td><td><strong>35&ndash;36</strong></td><td><strong>4&ndash;5</strong></td><td><strong>Recommended Target:</strong> anchors 7.5+ Overall reliably</td></tr>
+            <tr><td><strong>Band 7.5</strong></td><td>32&ndash;34</td><td>6&ndash;8</td><td>Solid pass, thin margin if Writing lands at 6.5</td></tr>
+            <tr class="cohort-highlight"><td><strong>Band 7.0</strong></td><td><strong>30&ndash;31</strong></td><td><strong>9&ndash;10</strong></td><td><strong>Floor Benchmark:</strong> requires ~35/40 (+5 marks) to reach Band 8</td></tr>
+            <tr><td>Band 6.5</td><td>27&ndash;29</td><td>11&ndash;13</td><td>Below target floor; usually caused by pacing overrun</td></tr>
+            <tr><td>Band 6.0</td><td>23&ndash;26</td><td>14&ndash;17</td><td>Surface-word matching &amp; incomplete sections</td></tr>
+            <tr><td>Band 5.5</td><td>19&ndash;22</td><td>18&ndash;21</td><td>Needs systematic question-type &amp; vocabulary work</td></tr>
+            <tr><td>Band 5.0</td><td>16&ndash;18</td><td>22&ndash;24</td><td>High blank rate or major paraphrase gaps</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);margin:18px 0 8px;">Searchable Band 7 vs. Band 8 Reader Profile &amp; Benchmark Diagnostic</h3>
+        <input type="search" class="search-input" data-table="bandTable" placeholder="Filter criteria (e.g., pacing, headings, synonyms, spelling, T/F/NG)..." />
+        <table class="data-table" id="bandTable">
+          <thead>
+            <tr>
+              <th>Skill Dimension</th>
+              <th>Band 7.0 Reader (~30&ndash;31/40)</th>
+              <th>Band 8.0+ Reader (~35&ndash;36/40)</th>
+              <th>Key Lever to Gain +5 Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pacing Control</strong></td>
+              <td>Spends 22&ndash;24 min on Passages 1&ndash;2; guesses final 5&ndash;6 items in Passage 3.</td>
+              <td>Hits 15 / 20 / 25 checkpoints consistently; checks every item in final 2 min.</td>
+              <td>Stop reading full passages before viewing questions.</td>
+            </tr>
+            <tr>
+              <td><strong>Matching Headings</strong></td>
+              <td>Picks headings from a salient mid-paragraph noun or repeated word.</td>
+              <td>Reads the whole paragraph (especially the final sentence) to verify main thesis.</td>
+              <td>Apply Lesson 4 Whole-Paragraph Rule (see L4).</td>
+            </tr>
+            <tr>
+              <td><strong>Paraphrase &amp; Synonyms</strong></td>
+              <td>Matches literal words reliably, but stalls on abstract paraphrased stems.</td>
+              <td>Maps concepts rapidly across word families, clauses, and opposite framing.</td>
+              <td>Log full word families &amp; read BBC / <em>The Economist</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>T/F/NG &amp; Y/N/NG</strong></td>
+              <td>Confuses unstated plausible claims (<code>NOT GIVEN</code>) with <code>FALSE/NO</code>.</td>
+              <td>Tests direct contradiction vs. silence and audits quantifiers (<em>all, only, recently</em>).</td>
+              <td>Ban outside knowledge; use the 3-step decision tree.</td>
+            </tr>
+            <tr>
+              <td><strong>Word Forms &amp; Spelling</strong></td>
+              <td>Loses 2&ndash;3 easy marks changing word form, dropping plural <code>-s</code>, or exceeding limits.</td>
+              <td>Copies exact grammatical form and spelling verbatim within word cap.</td>
+              <td>Audit word count &amp; grammar agreement on every gap.</td>
+            </tr>
+            <tr>
+              <td><strong>MCQ Distractors</strong></td>
+              <td>Picks the option containing recognizable passage phrases rather than full meaning.</td>
+              <td>Eliminates partial-match or extreme options before confirming the writer's intent.</td>
+              <td>Verify every clause of the chosen A&ndash;D option.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="trap-banner">
+          <strong>Why Reading Is Your High-ROI Cushion:</strong>
+          Across publicly reported global IELTS Academic performance statistics, test-takers consistently outperform their Writing and Speaking scores in Reading and Listening.
+          Securing Band 8.0&ndash;8.5 (35&ndash;38/40) here gives your overall average a strong buffer toward <strong>Band 7.5+ Overall</strong>.
+        </div>
+      </section>
+
+      <!-- LESSON 2 -->
+      <h2 class="section-title" id="lesson-2">
+        <span class="sec-left"><span class="sec-num">L2</span> Searchable 15 Question Types &amp; Passage-Order Matrix</span>
+        <label class="lesson-done-label"><input type="checkbox" class="lesson-chk" data-lesson="l2" /> Mark L2 Complete</label>
+      </h2>
+      <section class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Knowing whether a question type runs <strong>in passage order</strong> determines your scanning path—read sequentially like a zipper for in-order sets, and anchor-map paragraphs first for out-of-order sets.
+        </div>
+
+        <div class="filter-row">
+          <input type="search" class="search-input" id="qTypeSearch" data-table="qTypeTable" placeholder="Search 15 question types, strategies, or traps..." />
+          <button type="button" class="filter-chip active" data-order-filter="all">All 15 Types</button>
+          <button type="button" class="filter-chip" data-order-filter="in">In Passage Order</button>
+          <button type="button" class="filter-chip" data-order-filter="mixed">Usually In Order / Mixed</button>
+          <button type="button" class="filter-chip" data-order-filter="out">NOT in Order</button>
+        </div>
+
+        <table class="data-table" id="qTypeTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question Type (15 Canonical IELTS Types)</th>
+              <th>Passage Order</th>
+              <th>Core Scanning &amp; Execution Strategy</th>
+              <th>Primary Trap to Avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-order="out"><td>1</td><td><strong>Matching Headings</strong></td><td><span class="order-badge out">NOT in Order</span></td><td>Read heading list quickly; read each paragraph completely (opening + final sentence) and summarize its single main idea before picking.</td><td>Grabbing a heading from one repeated keyword (e.g., <em>&ldquo;animals&rdquo;</em>) instead of whole-paragraph meaning.</td></tr>
+            <tr data-order="out"><td>2</td><td><strong>Matching Paragraph Information</strong></td><td><span class="order-badge out">NOT in Order</span></td><td>Do this set <strong>last</strong> for that passage (after in-order items familiarize you with every paragraph). Scan for unique concepts, numbers, or examples.</td><td>Paragraphs can be used more than once when stated; specific detail &ne; main heading.</td></tr>
+            <tr data-order="out"><td>3</td><td><strong>Matching Features</strong></td><td><span class="order-badge out">NOT in Order</span></td><td>Circle every researcher name, date, or category in the passage first, then evaluate the list of statements against each cluster.</td><td>Attributing Person A's quoted critique to Person B in the same paragraph.</td></tr>
+            <tr data-order="in"><td>4</td><td><strong>Matching Sentence Endings</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Read the incomplete sentence stems first (they run sequentially), locate the match in the text, then choose the grammatically &amp; logically fitting ending.</td><td>Picking an ending that sounds true generally but fails grammar or passage meaning.</td></tr>
+            <tr data-order="in"><td>5</td><td><strong>Short Answer Questions</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Underline the <em>wh-</em> question word + content anchor; check exact word/number cap; copy exact wording verbatim from the located sentence.</td><td>Writing extra filler words (e.g., articles/prepositions) that breach the word limit.</td></tr>
+            <tr data-order="in"><td>6</td><td><strong>Multiple Choice Questions (MCQ)</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Read the stem first, locate the passage zone, predict your answer in your own words, then eliminate wrong A&ndash;D options one by one.</td><td>Choosing an option stuffed with familiar passage words that distorts the clause.</td></tr>
+            <tr data-order="in"><td>7</td><td><strong>True / False / Not Given (T/F/NG)</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Compare factual claims strictly against passage facts. Confirm exact match (<code>TRUE</code>), direct contradiction (<code>FALSE</code>), or silence (<code>NOT GIVEN</code>).</td><td>Answering <code>FALSE</code> when the detail is merely unstated, or importing real-world facts.</td></tr>
+            <tr data-order="in"><td>8</td><td><strong>Yes / No / Not Given (Y/N/NG)</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Track the <strong>writer's claims, views, and stance</strong> (not raw facts alone). Pay attention to hedging verbs (<em>suggests, doubts, overstates</em>).</td><td>Mixing up a quoted opponent's view with what the writer personally argues.</td></tr>
+            <tr data-order="out"><td>9</td><td><strong>Choosing Answers from a List of Options</strong></td><td><span class="order-badge out">NOT in Order</span></td><td>Identify the exact question focus (e.g., &ldquo;Which TWO advantages...&rdquo;), scan the relevant section, and cross off contradicted options systematically.</td><td>Selecting an option mentioned in the text as a problem or rejected idea.</td></tr>
+            <tr data-order="out"><td>10</td><td><strong>Choosing a Title</strong></td><td><span class="order-badge out">NOT in Order</span></td><td>Compare candidate titles against the <strong>whole text</strong> (title, opening thesis, and final conclusion) rather than one vivid paragraph.</td><td>Picking a catchy title that covers only Paragraph 1&ndash;2 (too narrow).</td></tr>
+            <tr data-order="in"><td>11</td><td><strong>Sentence Completion</strong></td><td><span class="order-badge in">In Passage Order</span></td><td>Predict the required part of speech before scanning. Copy the exact word form verbatim and re-read the completed sentence for grammar fit.</td><td>Altering singular/plural or noun/verb form from the passage word.</td></tr>
+            <tr data-order="mixed"><td>12</td><td><strong>Summary Completion</strong></td><td><span class="order-badge mixed">Usually In Order</span></td><td>Check whether answers come from the passage or a <strong>word/phrase box</strong>. Locate the 1&ndash;3 paragraphs summarized, predict grammar class, and match synonyms.</td><td>Selecting a word-box synonym that disagrees with the blank's grammar (e.g., adj vs. noun).</td></tr>
+            <tr data-order="mixed"><td>13</td><td><strong>Table Completion</strong></td><td><span class="order-badge mixed">Usually In Order</span></td><td>Read row and column headers first to predict each cell's category (date, place, material, effect), then scan row by row using anchor nouns.</td><td>Skipping across columns and inserting the right noun into the wrong row.</td></tr>
+            <tr data-order="mixed"><td>14</td><td><strong>Flow Chart Completion</strong></td><td><span class="order-badge mixed">Usually In Order</span></td><td>Follow process arrows strictly (cause &rarr; stage &rarr; output). Scan for sequencing verbs (<em>initially, subsequently, once cooled</em>).</td><td>Missing passive/active flips between the passage sentence and the chart box.</td></tr>
+            <tr data-order="out"><td>15</td><td><strong>Diagram Completion</strong></td><td><span class="order-badge mixed">Usually Localized</span></td><td>Study the visual label arrows first to understand spatial layout, then locate the 1&ndash;2 descriptive paragraphs detailing the machine or system.</td><td>Label order on the diagram may not follow sentence order inside the paragraph.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="worked-card" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="chain-tag">Sequencing Check &bull; Combined Question Sets</div>
+              <div class="card-title">Quick Sequencing Drill: Which Order Should You Tackle a Passage?</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm card-reveal-btn">Hide / Show Solution</button>
+          </div>
+          <p style="font-size:0.87rem;color:var(--ink-soft);margin-top:8px;">
+            Suppose Passage 2 gives you <strong>Questions 14&ndash;19 (Matching Headings)</strong> and <strong>Questions 20&ndash;26 (Summary Completion)</strong>.
+            Which sequence helps you read the passage only once without losing accuracy?
+          </p>
+          <div class="solution-reveal">
+            <div class="anchor-card" style="margin-bottom:0;">
+              <strong>Answer:</strong> Preview the <strong>Summary Completion (in order)</strong> keywords alongside the <strong>Matching Headings</strong> list before reading. As you read each paragraph once from start to finish, solve that paragraph's heading immediately <em>and</em> underline Summary anchors simultaneously—never read the same passage twice cold!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 3 -->
+      <h2 class="section-title" id="lesson-3">
+        <span class="sec-left"><span class="sec-num">L3</span> Band 9 Reading Workflow &amp; High-Speed Scanning</span>
+        <label class="lesson-done-label"><input type="checkbox" class="lesson-chk" data-lesson="l3" /> Mark L3 Complete</label>
+      </h2>
+      <section class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> High scorers invert the naive reading habit—<strong>read the questions first</strong> so every sentence you scan hunts a specific target instead of dumping fragile detail into short-term memory.
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Stage 1 &bull; 10 sec</div>
+            <div class="chain-title">Title &amp; Subheading</div>
+            <div class="chain-desc">Read the article title and any subtitle to activate your topic schema before looking at a single paragraph.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Stage 2 &bull; 45 sec</div>
+            <div class="chain-title">Questions First</div>
+            <div class="chain-desc">Read the first 2&ndash;3 questions (plus question type rules &amp; word limits) before entering the passage body.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Stage 3 &bull; Live Scan</div>
+            <div class="chain-title">Anchor Names &amp; Dates</div>
+            <div class="chain-desc">Read Paragraph 1 while underlining names, dates, numbers, and capitalized anchors that lock your eye in place.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Stage 4 &bull; Verify</div>
+            <div class="chain-title">Paraphrase Match</div>
+            <div class="chain-desc">Match <em>meaning</em> via synonyms rather than identical keywords. Ignore topic panic—no outside degree is tested.</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Stage 5 &bull; Copy</div>
+            <div class="chain-title">Exact-Form Copy</div>
+            <div class="chain-desc">Lift spelling and word form verbatim from the text without altering suffixes, tense, or singular/plural.</div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.05rem;color:var(--navy);margin:14px 0 8px;">13 High-Leverage Band 9 Reading Habits</h3>
+        <p style="font-size:0.81rem;color:var(--ink-soft);margin-bottom:8px;">
+          <span style="display:inline-block;width:10px;height:10px;background:var(--navy);border-radius:50%;margin-right:4px;"></span><strong>Navy (Exam-Day Execution)</strong> &nbsp;&bull;&nbsp;
+          <span style="display:inline-block;width:10px;height:10px;background:var(--emerald);border-radius:50%;margin-right:4px;"></span><strong>Emerald (Pre-Exam Preparation)</strong>
+        </p>
+        <div class="tips-grid">
+          <div class="tip-card"><span class="tip-num">1</span><span>Look for the <strong>heading and/or title</strong> of the article first.</span></div>
+          <div class="tip-card"><span class="tip-num">2</span><span>Start by <strong>reviewing the question section</strong> before reading the text.</span></div>
+          <div class="tip-card"><span class="tip-num">3</span><span>Exploit the fact that <strong>most questions appear in passage order</strong>.</span></div>
+          <div class="tip-card"><span class="tip-num">4</span><span>Read the <strong>first questions</strong>, then read the <strong>first paragraph</strong> in the text.</span></div>
+          <div class="tip-card"><span class="tip-num prep">5</span><span>Learn all <strong>15 question types</strong> before sitting the exam.</span></div>
+          <div class="tip-card"><span class="tip-num">6</span><span><strong>Underline names</strong>, dates, and equally important anchor information while reading.</span></div>
+          <div class="tip-card"><span class="tip-num">7</span><span><strong>Don't panic</strong> if the topic is unfamiliar to you.</span></div>
+          <div class="tip-card"><span class="tip-num">8</span><span><strong>Spelling matters</strong> on your answer sheet—spelling mistakes lose full marks.</span></div>
+          <div class="tip-card"><span class="tip-num">9</span><span><strong>Don't change the form</strong> of the word before writing it on your answer sheet.</span></div>
+          <div class="tip-card"><span class="tip-num prep">10</span><span>Develop your <strong>speed-reading skills</strong> (skimming &amp; scanning, zero subvocalization).</span></div>
+          <div class="tip-card"><span class="tip-num prep">11</span><span>Build vocabulary by reading <strong>only in English</strong> for at least 2 months pre-test.</span></div>
+          <div class="tip-card"><span class="tip-num prep">12</span><span>Practice reading <strong>&ldquo;complicated&rdquo; articles</strong> (e.g., BBC, <em>The Economist</em>).</span></div>
+          <div class="tip-card"><span class="tip-num prep">13</span><span>Practice full Reading Tests at home under <strong>exam-like timed conditions</strong>.</span></div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="bad-ex">
+            <div class="ex-label">Avoid &bull; Cover-to-Cover Reading</div>
+            Reading all 800 words first before opening Questions 1&ndash;13 wastes 5&ndash;7 minutes per passage. By the time you inspect Question 1, details have faded and you end up re-reading the entire passage a second time.
+          </div>
+          <div class="good-ex">
+            <div class="ex-label">Band 9 &bull; Questions-First Zipper</div>
+            Title (10s) &rarr; read Q1&ndash;3 anchors &rarr; scan Paragraph A until Q1 is located &rarr; verify meaning &amp; copy exact word form &rarr; advance smoothly down Paragraph B for Q2&ndash;3. One disciplined pass solves the entire set.
+          </div>
+        </div>
+
+        <div class="worked-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="chain-tag">Self-Audit Checkpoint</div>
+              <div class="card-title">Three Reflection Checkpoints for Band 8&ndash;9 Reading</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm card-reveal-btn">Hide / Show Solution</button>
+          </div>
+          <ol style="margin:8px 0 0 20px;font-size:0.87rem;color:var(--ink);">
+            <li>Which common reading habit wastes 5&ndash;7 minutes per passage before you even earn a single mark?</li>
+            <li>What exact transcription mistake costs Band 7.5 readers easy marks on completion questions?</li>
+            <li>Which two pre-exam reading habits build academic paraphrase speed most reliably?</li>
+          </ol>
+          <div class="solution-reveal">
+            <ol style="margin-left:20px;font-size:0.85rem;color:var(--ink);">
+              <li><strong>Reading the entire text carefully from start to finish before reading the questions.</strong></li>
+              <li><strong>Altering word forms</strong> (or careless transcription spelling errors) when transferring words from the text—always copy the exact spelling and grammatical form shown in the passage.</li>
+              <li>(a) Read <strong>only in English</strong> for at least two months before the test, and (b) regularly tackle <strong>complex authentic journalism</strong> (e.g., BBC, <em>The Economist</em>) alongside timed mock exams.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 4 -->
+      <h2 class="section-title" id="lesson-4">
+        <span class="sec-left"><span class="sec-num">L4</span> High-Impact Trap Dissection Gallery</span>
+        <label class="lesson-done-label"><input type="checkbox" class="lesson-chk" data-lesson="l4" /> Mark L4 Complete</label>
+      </h2>
+      <section class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> The 5-mark gap between Band 7 (30/40) and Band 8 (35/40) rarely comes from weak English—it comes from <strong>three deliberate test-maker traps</strong> you can neutralize before exam day.
+        </div>
+
+        <!-- Trap 1: Whole-Paragraph Rule for Matching Headings -->
+        <div class="worked-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="chain-tag"><span class="trap-tag RDG-KW">RDG-KW</span> Trap 1 &bull; Whole-Paragraph Rule for Matching Headings</div>
+              <div class="card-title">Surface Keyword vs. Central Thesis Dissection</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm card-reveal-btn">Hide / Show Solution</button>
+          </div>
+          <div class="excerpt-box">
+            <strong>Illustrative Paragraph (Acoustic Bio-Monitoring):</strong><br />
+            &ldquo;Marine biologists long struggled to track nocturnal reef recovery because divers disturb timid juvenile fish. In 2021, however, coastal ecologists <span class="trap-mark">placed inexpensive hydrophones inside damaged coral lagoons</span> to record snapping shrimp and fish vocalisations. Although divers initially feared that passing ferry traffic would drown out natural soundscapes, machine-learning filters isolated biological choruses accurately. <span class="real-mark">Replaying healthy reef recordings over underwater speakers subsequently doubled juvenile fish settlement on degraded patches within six weeks.</span>&rdquo;
+          </div>
+          <p style="font-size:0.86rem;"><strong>Choose the correct heading:</strong> &nbsp; <code>i) Noise pollution caused by coastal ferries</code> &nbsp; vs. &nbsp; <code>vi) Using acoustic recordings to accelerate reef recovery</code></p>
+          <div class="solution-reveal">
+            <div class="contrast-grid">
+              <div class="bad-ex">
+                <div class="ex-label">Trap Choice &bull; Heading (i) &ldquo;Noise pollution caused by coastal ferries&rdquo;</div>
+                Matches one surface detail (<em>&ldquo;passing ferry traffic&rdquo;</em>) in the middle of the paragraph. Fails because ferries are only a minor hurdle that was overcome—not the paragraph's main purpose!
+              </div>
+              <div class="good-ex">
+                <div class="ex-label">Verified Key &bull; Heading (vi) &ldquo;Using acoustic recordings to accelerate reef recovery&rdquo;</div>
+                Reading the <strong>entire paragraph</strong> captures both halves: placing hydrophones + the <strong>final-sentence breakthrough</strong> (replaying recordings doubled fish settlement). Always check the closing sentence before locking a heading.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap 2: T/F/NG & Y/N/NG Decision Tree + Quantifiers -->
+        <div class="worked-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="chain-tag"><span class="trap-tag RDG-FNG">RDG-FNG</span> Trap 2 &bull; T/F/NG &amp; Y/N/NG Decision Tree + Quantifier Traps</div>
+              <div class="card-title">Contradiction vs. Silence (Never Guess with Outside Knowledge)</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm card-reveal-btn">Hide / Show Solution</button>
+          </div>
+
+          <div class="causal-chain">
+            <div class="chain-step accent">
+              <div class="chain-tag">Check 1 &bull; Match?</div>
+              <div class="chain-title">TRUE / YES</div>
+              <div class="chain-desc">The passage states or clearly implies the <strong>exact same proposition</strong>—including scope, timeframe, and certainty level.</div>
+            </div>
+            <div class="chain-step" style="border-color:var(--dont-border);background:var(--dont-bg);">
+              <div class="chain-tag" style="color:var(--dont-ink);">Check 2 &bull; Opposite?</div>
+              <div class="chain-title">FALSE / NO</div>
+              <div class="chain-desc">The passage makes the statement <strong>impossible or directly opposite</strong> (e.g., text says &ldquo;no fertilisers&rdquo; vs. Q says &ldquo;will need fertilisers&rdquo;).</div>
+            </div>
+            <div class="chain-step" style="border-color:var(--amber-border);background:var(--amber-bg);">
+              <div class="chain-tag" style="color:var(--amber-ink);">Check 3 &bull; Silent?</div>
+              <div class="chain-title">NOT GIVEN</div>
+              <div class="chain-desc">Neither confirmed nor ruled out—usually adds a <strong>missing timeframe, comparison, or motive</strong> absent from the passage.</div>
+            </div>
+          </div>
+
+          <h4 style="font-size:0.86rem;color:var(--navy);margin:12px 0 6px;">Quantifier &amp; Modifier Trap Table (One Word Can Flip the Verdict)</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Question Trigger Word</th>
+                <th>What It Demands</th>
+                <th>Common Passage Mismatch</th>
+                <th>Typical Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>all / every / entirely</strong></td><td>100% with zero exceptions</td><td>Passage says <em>&ldquo;most&rdquo;, &ldquo;some&rdquo;, &ldquo;many&rdquo;</em></td><td><code>FALSE</code> / <code>NO</code></td></tr>
+              <tr><td><strong>only / solely / exclusively</strong></td><td>No other cause or option exists</td><td>Passage lists 2+ causes or benefits</td><td><code>FALSE</code> / <code>NO</code></td></tr>
+              <tr><td><strong>always / never</strong></td><td>Zero exceptions across all time</td><td>Passage says <em>&ldquo;often&rdquo;, &ldquo;rarely&rdquo;, &ldquo;in 1994&rdquo;</em></td><td><code>FALSE</code> / <code>NO</code></td></tr>
+              <tr><td><strong>most / majority</strong></td><td>&gt;50% explicitly confirmed</td><td>Passage says <em>&ldquo;several&rdquo;</em> or gives no share</td><td><code>NOT GIVEN</code></td></tr>
+              <tr><td><strong>recently / newly changed</strong></td><td>Explicit comparison with earlier state</td><td>Passage gives only a current forecast/fact</td><td><code>NOT GIVEN</code></td></tr>
+              <tr><td><strong>more / greater than X</strong></td><td>Direct comparison between A and B</td><td>Passage describes A and B separately, uncompared</td><td><code>NOT GIVEN</code></td></tr>
+            </tbody>
+          </table>
+
+          <div class="solution-reveal">
+            <div class="contrast-grid" style="margin-top:8px;">
+              <div class="bad-ex">
+                <div class="ex-label">Trap Example &bull; Unstated Comparison (NOT GIVEN)</div>
+                Statement: <em>&ldquo;The bumblebees used in Icelandic greenhouses are imported primarily from the <strong>Netherlands</strong>.&rdquo;</em><br />
+                The passage states that growers use imported bumblebees, never naming their country of origin &rarr; <strong>NOT GIVEN</strong> (not <code>FALSE</code>).
+              </div>
+              <div class="good-ex">
+                <div class="ex-label">Trap Example &bull; Direct Polarity Flip (FALSE)</div>
+                Statement: <em>&ldquo;Modern LED arrays consume <strong>more electricity</strong> than older sodium lamps.&rdquo;</em><br />
+                Passage explicitly states LEDs cut electrical consumption by nearly 40% &rarr; direct contradiction = <strong>FALSE</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap 3: Word-Form & Word-Limit Traps -->
+        <div class="worked-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="chain-tag"><span class="trap-tag RDG-FORM">RDG-FORM</span> Trap 3 &bull; Word-Form &amp; Word-Limit Traps</div>
+              <div class="card-title">Never Alter Grammatical Form or Exceed Word Caps</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm card-reveal-btn">Hide / Show Solution</button>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:6px;">
+            Counting rule: <strong><code>a / the / in</code></strong> each count as 1 word; hyphenated compounds (e.g., <strong><code>climate-controlled</code></strong>) count as 1 word; numerals (e.g., <strong><code>52</code></strong>) count as 1 number.
+            When instructions read <code>NO MORE THAN TWO WORDS</code>, three words score <strong>0</strong> even if the core noun is right.
+          </p>
+          <div class="solution-reveal">
+            <div class="contrast-grid">
+              <div class="bad-ex">
+                <div class="ex-label">Scores 0 &bull; Altered Form / Word-Limit Breach</div>
+                &bull; Writing <code>rotating stacked trays</code> (3 words &gt; 2-word cap)<br />
+                &bull; Writing <code>urban cities</code> instead of passage's <code>urban centres</code><br />
+                &bull; Changing passage's <code>destruction</code> &rarr; <code>destroy</code> or <code>centre</code> (singular) when sentence requires plural<br />
+                &bull; Leaving a trailing typo: <code>artifical</code> (missing <code>i</code>) = <strong>0</strong>
+              </div>
+              <div class="good-ex">
+                <div class="ex-label">Scores 1 &bull; Exact Verbatim Copy</div>
+                &bull; <code>stacked trays</code> (or <code>trays</code>) &mdash; 1&ndash;2 words, exact form<br />
+                &bull; <code>urban centres</code> (UK) / <code>urban centers</code> (US accepted)<br />
+                &bull; <code>artificial</code> &mdash; exact adjective matching &ldquo;___ light&rdquo;<br />
+                &bull; Re-read the full sentence aloud mentally to verify agreement!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON 5 -->
+      <h2 class="section-title" id="lesson-5">
+        <span class="sec-left"><span class="sec-num">L5</span> Academic Vocabulary Building Protocol</span>
+        <label class="lesson-done-label"><input type="checkbox" class="lesson-chk" data-lesson="l5" /> Mark L5 Complete</label>
+      </h2>
+      <section class="card">
+        <div class="anchor-card">
+          <strong>Mental Anchor:</strong> Paraphrase questions test <strong>word families in context</strong>, not flashcard definitions—writing one original sentence by hand binds meaning, grammar class, and collocation together permanently.
+        </div>
+
+        <div class="causal-chain">
+          <div class="chain-step">
+            <div class="chain-tag">Habit 1</div>
+            <div class="chain-title">Timed Past Papers</div>
+            <div class="chain-desc">Build vocabulary under real exam-like timing—not passive word-list highlighting.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Habit 2</div>
+            <div class="chain-title">Enjoyable Sources</div>
+            <div class="chain-desc">Read authentic English articles you genuinely care about (BBC, <em>The Economist</em>, science features).</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Habit 3</div>
+            <div class="chain-title">Handwritten Journal</div>
+            <div class="chain-desc">Writing by hand engages broader neural networks than typing, improving long-term retention.</div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-tag">Habit 4</div>
+            <div class="chain-title">Full Word Families</div>
+            <div class="chain-desc">Map irregular shifts too: <code>danger &rarr; endanger</code>, <code>destroy &rarr; destruction</code> (not just <code>act &rarr; active</code>).</div>
+          </div>
+          <div class="chain-step accent">
+            <div class="chain-tag">Habit 5</div>
+            <div class="chain-title">Original Sentences</div>
+            <div class="chain-desc">Write each new word inside a complete original sentence—preferably by hand—to lock grammar use.</div>
+          </div>
+        </div>
+
+        <div class="trap-banner">
+          <strong>Word-Family Spotlight:</strong> Regular sets follow predictable suffixes (<em>act [v] &rarr; action [n] &rarr; active [adj] &rarr; actively [adv]</em>).
+          High-value academic families often jump unexpectedly: <strong><code>danger</code> (n) &rarr; <code>endanger</code> (v) &rarr; <code>dangerous</code> (adj)</strong>, and
+          <strong><code>destroy</code> (v) &rarr; <code>destruction</code> (n) &rarr; <code>destructive</code> (adj)</strong>. Always record all four parts of speech together!
+        </div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.06rem;color:var(--navy);margin:16px 0 4px;">Interactive Studio: 5 High-Leverage Band-8 Academic Words</h3>
+        <p style="font-size:0.83rem;color:var(--ink-soft);">
+          Draft one original academic sentence for each word below (saved locally and included in your module export packet). Toggle <strong>Quiz Mode</strong> in the top bar to hide model sentences while drafting.
+        </p>
+
+        <div class="vocab-grid" id="vocabGrid"></div>
+
+        <!-- Curated Online Resources -->
+        <div class="card" style="margin-top:20px;margin-bottom:0;background:var(--surface);">
+          <h4 style="font-family:var(--font-serif);font-size:1rem;color:var(--navy);margin-bottom:4px;">Extra Official &amp; Free Timed Reading Portals</h4>
+          <p style="font-size:0.8rem;color:var(--ink-soft);">Bookmark these official and vetted free practice libraries for additional timed exam-like drills (click links when online):</p>
+          <div class="portal-grid">
+            <div class="portal-item"><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading" target="_blank" rel="noopener noreferrer">British Council Free Reading Tests</a><span>Official co-owner computer-format practice</span></div>
+            <div class="portal-item"><a href="https://ielts.idp.com/prepare/article-free-practice-tests" target="_blank" rel="noopener noreferrer">IDP IELTS Practice Tests &amp; Tips</a><span>Official Academic &amp; General free sets</span></div>
+            <div class="portal-item"><a href="https://www.ieltsadvantage.com/ielts-reading-2/" target="_blank" rel="noopener noreferrer">IELTS Advantage Reading Hub</a><span>Band 9 strategy guides &amp; walkthroughs</span></div>
+            <div class="portal-item"><a href="https://ieltsliz.com/ielts-reading-tips-how-can-i-improve-my-score/" target="_blank" rel="noopener noreferrer">IELTS Liz Reading Tips</a><span>Targeted drills by question type</span></div>
+            <div class="portal-item"><a href="https://ielts-up.com/reading/ielts-reading-tips.html" target="_blank" rel="noopener noreferrer">IELTS-up Band 9 Guides</a><span>Full passage mock tests with keys</span></div>
+            <div class="portal-item"><a href="https://practicepteonline.com/ielts-reading-tests/" target="_blank" rel="noopener noreferrer">IELTS Master Reading Library</a><span>Timed Academic practice passages</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- MODE 2: INTERACTIVE PRACTICE DESK (LINKED FULL EXAMS + OFFICIAL) -->
+    <!-- ================================================================ -->
+    <div id="panel-practice" class="mode-panel">
+
+      <!-- Top Exam Set Switcher -->
+      <div class="task-selector" id="readingExamSwitcher" role="tablist" aria-label="Select Reading Exam Set" style="margin-bottom:16px;">
+        <button type="button" class="task-pill active" data-reading-exam="t1" id="exam-pill-t1">Full Exam 1 &bull; Mock 1 (40 Qs &bull; 60m)</button>
+        <button type="button" class="task-pill" data-reading-exam="t2" id="exam-pill-t2">Full Exam 2 &bull; Mock 2 (40 Qs &bull; 60m)</button>
+        <button type="button" class="task-pill" data-reading-exam="t3" id="exam-pill-t3">Full Exam 3 &bull; Mock 3 (40 Qs &bull; 60m)</button>
+        <button type="button" class="task-pill" data-reading-exam="t4" id="exam-pill-t4">Full Exam 4 &bull; Mock 4 (40 Qs &bull; 60m)</button>
+        <button type="button" class="task-pill" data-reading-exam="t5" id="exam-pill-t5">Full Exam 5 &bull; Mock 5 (40 Qs &bull; 60m)</button>
+        <button type="button" class="task-pill" data-reading-exam="official" id="exam-pill-official">Official Free Portals &nearr;</button>
+      </div>
+
+      <!-- FULL EXAMS 1–5 CONTAINERS (Mounted by reading-exam-engine.js & full-reading-test*.js) -->
+      <div id="pane-reading-t1"></div>
+      <div id="pane-reading-t2" style="display:none;"></div>
+      <div id="pane-reading-t3" style="display:none;"></div>
+      <div id="pane-reading-t4" style="display:none;"></div>
+      <div id="pane-reading-t5" style="display:none;"></div>
+
+      <!-- OFFICIAL FREE IELTS.ORG PORTALS CARD -->
+      <div id="pane-official-reading" style="display:none;">
+        <section class="card">
+          <div class="chain-tag">External Official Practice &bull; Zero Copyright Re-Hosting</div>
+          <h3 class="card-title" style="margin-bottom:8px;">Official Free IELTS Academic Reading Portals</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">
+            To respect official IELTS copyright, all 5 full exams (200 questions) hosted directly inside this studio are 100% original exam-calibrated mocks. For official test-maker sample extracts and official scoring guidance, visit the free public portals below:
+          </p>
+          <div class="portal-grid">
+            <div class="portal-item"><a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener noreferrer">IELTS.org Official Academic Sample Tasks &nearr;</a><span>Free official Academic Reading sample questions &amp; keys</span></div>
+            <div class="portal-item"><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading" target="_blank" rel="noopener noreferrer">British Council Free Academic Reading Tests &nearr;</a><span>Official interactive computer-delivered Reading mocks</span></div>
+            <div class="portal-item"><a href="https://ielts.idp.com/prepare/article-free-practice-tests" target="_blank" rel="noopener noreferrer">IDP IELTS Official Free Practice Hub &nearr;</a><span>Official free Academic practice sets &amp; Band calculators</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer data-shared-footer></footer>
+  </main>
+
+  <script src="workbench-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var MODULE_ID = "reading";
+      var TOTAL_LESSONS = 5;
+      var TOTAL_PASSAGES = 15;
+
+      var VOCAB_WORDS = [
+        {
+          id: "deplorable",
+          word: "deplorable",
+          pos: "adj",
+          def: "completely unacceptable; deserving of strong criticism",
+          family: ["deplore (v)", "deplorably (adv)", "deplored (adj)"],
+          model: "Reviewers described the factory's safety standards as deplorable after three preventable equipment failures occurred in a single quarter."
+        },
+        {
+          id: "galvanize",
+          word: "galvanize",
+          pos: "v",
+          def: "shock or excite someone into taking action",
+          family: ["galvanized (adj)", "galvanizing (adj)", "galvanization (n)"],
+          model: "The unexpectedly sharp drop in coastal fish stocks helped galvanize local municipalities into adopting stricter fishing quotas."
+        },
+        {
+          id: "abolition",
+          word: "abolition",
+          pos: "n",
+          def: "the act of formally ending a system, practice or institution",
+          family: ["abolish (v)", "abolitionist (n/adj)", "abolishable (adj)"],
+          model: "Campaigners argued that the abolition of single-use plastic packaging would cut municipal landfill volume within five years."
+        },
+        {
+          id: "destitute",
+          word: "destitute",
+          pos: "adj",
+          def: "extremely poor; lacking the financial ability to support oneself",
+          family: ["destitution (n)", "destitutely (adv)"],
+          model: "Without emergency housing subsidies, hundreds of displaced families could quickly become destitute during the winter downturn."
+        },
+        {
+          id: "exacerbate",
+          word: "exacerbate",
+          pos: "v",
+          def: "make a problem, situation or feeling worse than it was before",
+          family: ["exacerbation (n)", "exacerbating (adj)"],
+          model: "Prolonged drought and poorly maintained irrigation canals continue to exacerbate food shortages across the semi-arid basin."
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function setMode(mode) {
+        var isPractice = mode === "practice";
+        document.querySelectorAll(".mode-tab").forEach(function (tab) {
+          var active = tab.getAttribute("data-mode") === mode;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.getElementById("panel-masterclass").classList.toggle("active", !isPractice);
+        document.getElementById("panel-practice").classList.toggle("active", isPractice);
+      }
+
+      document.querySelectorAll(".mode-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setMode(tab.getAttribute("data-mode"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      var jumpBtn = document.getElementById("jumpPracticeBtn");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", function () {
+          setMode("practice");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      IELTSCore.initQuizToggle(document.getElementById("globalQuizBtn"));
+
+      document.querySelectorAll(".card-reveal-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var card = btn.closest(".worked-card");
+          if (!card) return;
+          var rev = card.querySelector(".solution-reveal");
+          if (rev) rev.classList.toggle("hidden");
+        });
+      });
+
+      var zoomBtn = document.getElementById("zoomPacingBtn");
+      if (zoomBtn) {
+        zoomBtn.addEventListener("click", function () {
+          var svgHtml = document.getElementById("pacingSvgWrap").innerHTML;
+          IELTSCore.openModal("Exhibit 1 — 60-Minute Academic Reading Pacing Allocation", svgHtml +
+            '<p style="font-size:0.86rem;color:var(--ink-soft);margin-top:12px;">The three Academic Reading passages escalate from factual (P1) to analytical (P3). Banking 5 minutes on Passage 1 creates a dedicated 25-minute buffer for Passage 3\'s Y/N/NG and MCQ inferences.</p>');
+        });
+      }
+
+      var activeOrderFilter = "all";
+      function applyTableFilter(tableId) {
+        var table = document.getElementById(tableId);
+        if (!table) return;
+        var inp = document.querySelector('.search-input[data-table="' + tableId + '"]');
+        var q = inp ? inp.value.trim().toLowerCase() : "";
+        table.querySelectorAll("tbody tr").forEach(function (row) {
+          var textMatch = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+          var orderMatch = true;
+          if (tableId === "qTypeTable" && activeOrderFilter !== "all") {
+            orderMatch = row.getAttribute("data-order") === activeOrderFilter;
+          }
+          row.classList.toggle("hidden-row", !(textMatch && orderMatch));
+        });
+      }
+
+      document.querySelectorAll(".search-input[data-table]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          applyTableFilter(inp.getAttribute("data-table"));
+        });
+      });
+
+      document.querySelectorAll("[data-order-filter]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          activeOrderFilter = chip.getAttribute("data-order-filter");
+          document.querySelectorAll("[data-order-filter]").forEach(function (c) {
+            c.classList.toggle("active", c === chip);
+          });
+          applyTableFilter("qTypeTable");
+        });
+      });
+
+      function refreshProgressUI() {
+        var st = IELTSCore.getModuleStats(MODULE_ID, { totalLessons: TOTAL_LESSONS, totalTasks: TOTAL_PASSAGES });
+        var bandText = (typeof st.latestBand === "number" && !isNaN(st.latestBand)) ? "Band " + st.latestBand.toFixed(1) : "—";
+        var chip = document.getElementById("readingProgressChip");
+        if (chip) {
+          chip.textContent = st.lessonsDone + "/" + TOTAL_LESSONS + " Lessons • " + st.tasksCompleted + "/" + TOTAL_PASSAGES + " Graded • Latest: " + bandText;
+        }
+      }
+
+      var savedMod = IELTSCore.getModuleState(MODULE_ID);
+      document.querySelectorAll(".lesson-chk").forEach(function (chk) {
+        var lid = chk.getAttribute("data-lesson");
+        chk.checked = !!(savedMod.lessons && savedMod.lessons[lid]);
+        chk.addEventListener("change", function () {
+          IELTSCore.setLessonDone(MODULE_ID, lid, chk.checked);
+          refreshProgressUI();
+          IELTSCore.toast(chk.checked ? "Lesson marked complete." : "Lesson unchecked.");
+        });
+      });
+
+      function renderVocabStudio() {
+        var savedVocab = IELTSCore.getTaskState(MODULE_ID, "vocab_studio");
+        var sentences = (savedVocab && savedVocab.sentences) ? savedVocab.sentences : {};
+        var root = document.getElementById("vocabGrid");
+        if (!root) return;
+        var html = "";
+        VOCAB_WORDS.forEach(function (item) {
+          var val = sentences[item.id] || "";
+          var hasVal = val.trim().length >= 12;
+          html +=
+            '<article class="vocab-card' + (hasVal ? " practiced" : "") + '" id="vcard-' + item.id + '">' +
+              '<div class="vocab-head">' +
+                '<span class="vocab-word">' + escapeHtml(item.word) + '</span>' +
+                '<span class="vocab-pos">' + escapeHtml(item.pos) + '</span>' +
+              '</div>' +
+              '<p style="font-size:0.84rem;color:var(--ink);">' + escapeHtml(item.def) + '</p>' +
+              '<div class="family-pills">' +
+                item.family.map(function (f) { return '<span class="family-pill">' + escapeHtml(f) + '</span>'; }).join("") +
+              '</div>' +
+              '<label style="font-size:0.74rem;font-weight:700;color:var(--navy);margin-top:4px;" for="vinput-' + item.id + '">Your Original Sentence (saved locally):</label>' +
+              '<input type="text" class="vocab-input" id="vinput-' + item.id + '" data-vid="' + item.id + '" value="' + escapeHtml(val) + '" placeholder="Write an academic sentence using ' + escapeHtml(item.word) + '..." />' +
+              '<div class="solution-reveal" style="margin-top:4px;padding-top:8px;">' +
+                '<div style="font-size:0.77rem;color:var(--ink-soft);"><strong>Model Sentence:</strong> ' + escapeHtml(item.model) + '</div>' +
+              '</div>' +
+            '</article>';
+        });
+        root.innerHTML = html;
+        root.querySelectorAll(".vocab-input").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var vid = inp.getAttribute("data-vid");
+            var cur = IELTSCore.getTaskState(MODULE_ID, "vocab_studio");
+            var map = Object.assign({}, (cur && cur.sentences) ? cur.sentences : {});
+            map[vid] = inp.value;
+            IELTSCore.saveTaskState(MODULE_ID, "vocab_studio", {
+              title: "Lesson 5 Vocabulary Sentences",
+              taskType: "Academic Vocabulary Studio",
+              sentences: map
+            });
+            var card = document.getElementById("vcard-" + vid);
+            if (card) card.classList.toggle("practiced", inp.value.trim().length >= 12);
+          });
+        });
+      }
+
+      document.querySelectorAll(".task-pill[data-reading-exam]").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var target = pill.getAttribute("data-reading-exam");
+          document.querySelectorAll(".task-pill[data-reading-exam]").forEach(function (b) {
+            b.classList.toggle("active", b === pill);
+          });
+          ["t1", "t2", "t3", "t4", "t5"].forEach(function (k) {
+            var el = document.getElementById("pane-reading-" + k);
+            if (el) el.style.display = (target === k) ? "block" : "none";
+          });
+          var offEl = document.getElementById("pane-official-reading");
+          if (offEl) offEl.style.display = (target === "official") ? "block" : "none";
+          if (IELTSCore.reapplyHighlights) IELTSCore.reapplyHighlights();
+        });
+      });
+
+      renderVocabStudio();
+      refreshProgressUI();
+      if (window.location.hash === "#practice") setMode("practice");
+    })();
+  </script>
+  <script src="reading-exam-engine.js"></script>
+  <script src="full-reading-test1.js"></script>
+  <script src="full-reading-test2.js"></script>
+  <script src="full-reading-tests-3-to-5.js"></script>
+  <script src="learning-studio.js"></script>
+  <script src="ai-examiner.js"></script>
+  <script src="ielts-i18n.js"></script>
+  <script src="ielts-tour.js"></script>
+</body>
+</html>
