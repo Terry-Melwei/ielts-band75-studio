@@ -4,3 +4,4 @@ __pycache__/
 *.aiff
 *.tmp
 node_modules/
+launch_kit/
