@@ -277,6 +277,41 @@
     });
   }
 
+  var GRAMMAR_TRAP_ROUTES = {
+    "uncountable-sv": { label: "Uncountable & S–V Agreement", href: "lexicon.html?view=grammar&family=uncountable-sv#grammar" },
+    "word-form": { label: "Word-Form Pairs", href: "lexicon.html?view=grammar&family=word-form#grammar" },
+    "prep-frame": { label: "Preposition & Infinitive Frames", href: "lexicon.html?view=grammar&family=prep-frame#grammar" },
+    "article-chunk": { label: "Articles & Fixed Chunks", href: "lexicon.html?view=grammar&family=article-chunk#grammar" },
+    "register": { label: "Academic Register", href: "lexicon.html?view=grammar&family=register#grammar" },
+    "precision": { label: "Analytical Precision", href: "lexicon.html?view=grammar&family=precision#grammar" },
+    "adv-anchors": { label: "Complex-Clause S–V Anchors", href: "lexicon.html?view=advanced&fmt=anchors#advanced" },
+    "adv-switchboard": { label: "Verb-Frame Switchboard", href: "lexicon.html?view=advanced&fmt=switchboard#advanced" },
+    "adv-surgery": { label: "Run-On Clause Surgery", href: "lexicon.html?view=advanced&fmt=surgery#advanced" },
+    "adv-synthesis": { label: "Dual-Constraint Synthesis", href: "lexicon.html?view=advanced&fmt=synthesis#advanced" }
+  };
+
+  function inferGrammarTrapFallback(res) {
+    var blob = (
+      String((res && res.rubricGap) || "") + " " +
+      (Array.isArray(res && res.bottlenecks) ? res.bottlenecks.join(" ") : "")
+    ).toLowerCase();
+    if (/uncountable|subject[- ]verb|agreement|plural/.test(blob)) return "uncountable-sv";
+    if (/run[- ]on|comma splice|overlong|sentence boundar/.test(blob)) return "adv-surgery";
+    if (/preposition|infinitive|gerund|verb frame|capable of|enable/.test(blob)) return "prep-frame";
+    if (/word[- ]form|part of speech|noun\/verb|lose.*loss/.test(blob)) return "word-form";
+    if (/article|determiner|fixed chunk/.test(blob)) return "article-chunk";
+    if (/informal|colloquial|register|spoken|slang/.test(blob)) return "register";
+    if (/complex clause|nested|long[- ]distance/.test(blob)) return "adv-anchors";
+    return "precision";
+  }
+
+  function resolveTrapRoute(trapKey, res) {
+    var k = String(trapKey || "").trim().toLowerCase();
+    if (GRAMMAR_TRAP_ROUTES[k]) return Object.assign({ key: k }, GRAMMAR_TRAP_ROUTES[k]);
+    var fb = inferGrammarTrapFallback(res);
+    return Object.assign({ key: fb }, GRAMMAR_TRAP_ROUTES[fb]);
+  }
+
   /* ========================================================================
      Writing & Speaking Strict Rubric Graders
      ======================================================================== */
@@ -288,9 +323,9 @@
     if (!isAiActive()) {
       openSettings();
       if (global.IELTSCore && global.IELTSCore.toast) {
-        global.IELTSCore.toast("Connect & verify your BYOK API key first, or use Copy Grading Prompt.");
+        global.IELTSCore.toast("Connect & verify your BYOK API key first, or copy your work for ChatGPT / DeepSeek.");
       }
-      return Promise.reject(new Error("AI Examiner is Offline."));
+      return Promise.reject(new Error("AI Grader is Off."));
     }
 
     var isTask1 = String((opts && opts.taskType) || "").toLowerCase().indexOf("task 1") !== -1 ||
@@ -302,9 +337,11 @@
       "Return ONLY valid JSON with exact keys: " +
       '{"overallBand":"e.g. 7.0","criteria":{"' + firstCrit + '":"e.g. 7.0","CC":"e.g. 7.0","LR":"e.g. 7.0","GRA":"e.g. 6.5"},' +
       '"rubricGap":"2 concise sentences comparing this draft directly against Band 7 vs Band 8 descriptors",' +
-      '"bottlenecks":["3 to 5 crisp Band 7->8 bottlenecks referencing exact phrases from the draft"],' +
+      '"bottlenecks":["3 to 5 crisp Band 7→8 bottlenecks referencing exact phrases from the draft"],' +
       '"band8Upgrade":"A clean Band 8.0+ upgraded rewrite of the learner\'s own highest-leverage paragraph(s) preserving their original ideas",' +
-      '"quickFixDrill":"One 3-5 minute targeted micro-rewrite drill"}. Keep all text in natural academic English.';
+      '"quickFixDrill":"One 3-5 minute targeted micro-rewrite drill",' +
+      '"weakSpotCodes":["1 to 2 codes chosen strictly from: GRA-ERR, LR-COLL, WT2-EXT, CC-MECH, WT1-OVW"],' +
+      '"recommendedGrammarTrap":"1 key chosen strictly from: uncountable-sv, word-form, prep-frame, article-chunk, register, precision, adv-anchors, adv-switchboard, adv-surgery, adv-synthesis"}. Keep all text in natural academic English.';
 
     var usr =
       "Task ID: " + (opts.taskId || "Writing Task") + "\n" +
@@ -315,40 +352,50 @@
 
     return callRemote(sys, usr).then(function (raw) {
       var parsed = extractJson(raw);
-      return {
+      var out = {
         kind: "writing",
         overallBand: String(parsed.overallBand || "—"),
         criteria: parsed.criteria || {},
         rubricGap: String(parsed.rubricGap || ""),
         bottlenecks: Array.isArray(parsed.bottlenecks) ? parsed.bottlenecks : [],
         band8Upgrade: String(parsed.band8Upgrade || ""),
-        quickFixDrill: String(parsed.quickFixDrill || "")
+        quickFixDrill: String(parsed.quickFixDrill || ""),
+        weakSpotCodes: Array.isArray(parsed.weakSpotCodes) ? parsed.weakSpotCodes : [],
+        recommendedGrammarTrap: String(parsed.recommendedGrammarTrap || ""),
+        gradedAt: new Date().toISOString()
       };
+      if (!GRAMMAR_TRAP_ROUTES[out.recommendedGrammarTrap]) {
+        out.recommendedGrammarTrap = inferGrammarTrapFallback(out);
+      }
+      return out;
     });
   }
 
   function gradeSpeaking(opts) {
     var transcript = String((opts && opts.transcript) || "").trim();
     if (transcript.length < 20) {
-      return Promise.reject(new Error("Please enter your spoken transcript before requesting AI grading."));
+      return Promise.reject(new Error("Please enter or speak your transcript before requesting AI grading."));
     }
     if (!isAiActive()) {
       openSettings();
       if (global.IELTSCore && global.IELTSCore.toast) {
-        global.IELTSCore.toast("Connect & verify your BYOK API key first, or use Copy Grading Prompt.");
+        global.IELTSCore.toast("Connect & verify your BYOK API key first, or copy your work for ChatGPT / DeepSeek.");
       }
-      return Promise.reject(new Error("AI Examiner is Offline."));
+      return Promise.reject(new Error("AI Grader is Off."));
     }
 
     var sys =
       "You are a strict official IELTS Speaking Examiner. Never inflate bands; round down on borderline criteria. " +
-      "CRITICAL RULE: Because this submission is a text transcript without audio, you MUST set Pronunciation strictly to \"N/A (text transcript)\". " +
+      "CRITICAL RULE 1: Because this submission is a text transcript without audio, you MUST set Pronunciation strictly to \"N/A (text transcript)\". " +
+      "CRITICAL RULE 2: This may be a live voice-to-text transcript—do NOT penalize missing punctuation or capitalization; judge spoken Fluency & Coherence (FC), Lexical Resource (LR), and Grammatical Range & Accuracy (GRA) fairly. " +
       "Return ONLY valid JSON with exact keys: " +
       '{"overallBand":"e.g. 7.0 (excl. Pronunciation)","criteria":{"FC":"e.g. 7.0","LR":"e.g. 7.0","GRA":"e.g. 6.5","Pronunciation":"N/A (text transcript)"},' +
       '"rubricGap":"2 concise sentences comparing this transcript directly against Band 7 vs Band 8 descriptors",' +
-      '"bottlenecks":["3 to 5 crisp Band 7->8 bottlenecks referencing exact phrases from the transcript"],' +
+      '"bottlenecks":["3 to 5 crisp Band 7→8 bottlenecks referencing exact phrases from the transcript"],' +
       '"band8Upgrade":"A natural spoken Band 8.0+ upgrade of the learner\'s own answer preserving their original ideas",' +
-      '"quickFixDrill":"One 3-5 minute follow-up speaking retry drill"}. Keep all text in natural spoken academic English.';
+      '"quickFixDrill":"One 3-5 minute follow-up speaking retry drill",' +
+      '"weakSpotCodes":["1 to 2 codes chosen strictly from: SPK-GRA, SPK-LR, SPK-FC"],' +
+      '"recommendedGrammarTrap":"1 key chosen strictly from: uncountable-sv, word-form, prep-frame, article-chunk, register, precision, adv-anchors, adv-switchboard, adv-surgery, adv-synthesis"}. Keep all text in natural spoken academic English.';
 
     var usr =
       "Section: " + (opts.partLabel || "IELTS Speaking") + "\n" +
@@ -359,15 +406,42 @@
       var parsed = extractJson(raw);
       var crit = Object.assign({}, parsed.criteria || {});
       crit.Pronunciation = "N/A (text transcript)";
-      return {
+      var out = {
         kind: "speaking",
         overallBand: String(parsed.overallBand || "—"),
         criteria: crit,
         rubricGap: String(parsed.rubricGap || ""),
         bottlenecks: Array.isArray(parsed.bottlenecks) ? parsed.bottlenecks : [],
         band8Upgrade: String(parsed.band8Upgrade || ""),
-        quickFixDrill: String(parsed.quickFixDrill || "")
+        quickFixDrill: String(parsed.quickFixDrill || ""),
+        weakSpotCodes: Array.isArray(parsed.weakSpotCodes) ? parsed.weakSpotCodes : [],
+        recommendedGrammarTrap: String(parsed.recommendedGrammarTrap || ""),
+        gradedAt: new Date().toISOString()
       };
+      if (!GRAMMAR_TRAP_ROUTES[out.recommendedGrammarTrap]) {
+        out.recommendedGrammarTrap = inferGrammarTrapFallback(out);
+      }
+      return out;
+    });
+  }
+
+  function polishSpokenTranscript(rawText) {
+    var clean = String(rawText || "").trim();
+    if (clean.length < 10) {
+      return Promise.reject(new Error("Speak or enter a few sentences first."));
+    }
+    if (!isAiActive()) {
+      openSettings();
+      return Promise.reject(new Error("AI Grader is Off."));
+    }
+    var sys =
+      "You are a faithful speech-to-text punctuation cleaner for IELTS Speaking practice. " +
+      "STRICT RULES: Restore sentence capitalization, commas, periods, and question marks, and fix only obvious speech-recognition homophone glitches. " +
+      "NEVER upgrade vocabulary, NEVER fix the speaker's real grammatical errors, and NEVER add or remove ideas. " +
+      'Return ONLY valid JSON: {"cleaned":"..."}';
+    return callRemote(sys, "Raw spoken transcript:\n" + clean).then(function (raw) {
+      var parsed = extractJson(raw);
+      return String((parsed && parsed.cleaned) || clean).trim();
     });
   }
 
@@ -387,12 +461,15 @@
       return "<li>" + esc(b) + "</li>";
     }).join("");
 
+    var trapRoute = resolveTrapRoute(res.recommendedGrammarTrap, res);
+    var savedDateStr = res.gradedAt ? ("Saved locally · " + String(res.gradedAt).slice(0, 10)) : "Saved locally";
+
     containerEl.innerHTML =
       '<div class="ai-diag-card">' +
         '<div class="ai-diag-head">' +
           '<div>' +
-            '<strong style="font-size:0.88rem;color:var(--ink);">AI Examiner Diagnostic (BYOK)</strong>' +
-            '<span style="font-size:0.75rem;color:var(--ink-muted);margin-left:8px;">Strict IELTS Band Descriptors</span>' +
+            '<strong style="font-size:0.88rem;color:var(--ink);">AI Grader Diagnostic (BYOK)</strong>' +
+            '<span style="font-size:0.74rem;color:var(--ink-muted);margin-left:8px;">' + esc(savedDateStr) + '</span>' +
           '</div>' +
           '<span class="ai-diag-band">Est. Band: ' + esc(res.overallBand) + '</span>' +
         '</div>' +
@@ -401,6 +478,12 @@
         (bnHtml ? '<div class="ai-diag-sec"><h5>Top Band 7 &rarr; 8 Bottlenecks</h5><ul>' + bnHtml + '</ul></div>' : "") +
         (res.band8Upgrade ? '<div class="ai-diag-sec"><h5>Band 8.0+ Upgrade of Your Answer</h5><div class="ai-diag-upgrade">' + esc(res.band8Upgrade) + '</div></div>' : "") +
         (res.quickFixDrill ? '<div class="ai-diag-sec"><h5>Targeted 3–5 Min Quick-Fix Drill</h5><p style="margin:0;">' + esc(res.quickFixDrill) + '</p></div>' : "") +
+        (trapRoute ? (
+          '<div class="ai-diag-repair">' +
+            '<span style="font-size:0.8rem;color:var(--ink-soft);"><strong>Next Step:</strong> Repair this recurring pattern in context so it sticks on exam day.</span>' +
+            '<a class="btn btn-emerald btn-sm" href="' + esc(trapRoute.href) + '">Repair &ldquo;' + esc(trapRoute.label) + '&rdquo; in Context Lexicon &rarr;</a>' +
+          '</div>'
+        ) : "") +
       '</div>';
     containerEl.style.display = "block";
   }
@@ -419,7 +502,7 @@
     btn.classList.toggle("online", active);
     var lbl = btn.querySelector(".ai-top-lbl");
     if (lbl) {
-      lbl.textContent = active ? "AI Examiner: On" : "AI Examiner: Off";
+      lbl.textContent = active ? "AI Grading: Inline On" : "AI Grader: Off";
       lbl.setAttribute("data-i18n", active ? "ai.btnOn" : "ai.btnOff");
       if (global.IELTSI18n && typeof global.IELTSI18n.apply === "function") {
         global.IELTSI18n.apply(btn);
@@ -436,9 +519,14 @@
     btn.type = "button";
     btn.id = "sharedAiTopBtn";
     btn.className = "ai-top-btn";
-    btn.innerHTML = '<span class="ai-dot" aria-hidden="true"></span><span class="ai-top-lbl" data-i18n="ai.btnOff">AI Examiner: Off</span>';
+    btn.innerHTML = '<span class="ai-dot" aria-hidden="true"></span><span class="ai-top-lbl" data-i18n="ai.btnOff">AI Grader: Off</span>';
     btn.addEventListener("click", openSettings);
-    nav.appendChild(btn);
+    var langSw = document.getElementById("ieltsLangSwitch");
+    if (langSw && langSw.parentNode === nav) {
+      nav.insertBefore(btn, langSw);
+    } else {
+      nav.appendChild(btn);
+    }
     updateTopbarBtn();
   }
 
@@ -485,22 +573,28 @@
               '<option value="openai">OpenAI-Compatible (/chat/completions)</option>' +
             '</select>' +
           '</div>' +
-          '<div class="ai-field" id="sharedAiBaseGroup">' +
-            '<label for="sharedAiBaseUrl" data-i18n="ai.baseUrlLabel">Base URL</label>' +
-            '<input type="url" id="sharedAiBaseUrl" placeholder="https://api.deepseek.com/v1" />' +
-          '</div>' +
-          '<div class="ai-field">' +
-            '<label for="sharedAiModel"><span data-i18n="ai.modelLabel">Model ID</span> <span id="sharedAiModelHint" style="font-weight:500;text-transform:none;color:var(--ink-muted);"></span></label>' +
-            '<input type="text" id="sharedAiModel" list="sharedAiModelList" placeholder="deepseek-flash" />' +
-            '<datalist id="sharedAiModelList"></datalist>' +
-          '</div>' +
           '<div class="ai-field">' +
             '<label for="sharedAiKey" data-i18n="ai.keyLabel">API Key (Stored Locally Only)</label>' +
             '<input type="password" id="sharedAiKey" placeholder="Paste your DeepSeek, Gemini, or OpenAI key..." autocomplete="off" />' +
           '</div>' +
+          '<details class="ai-adv-fold">' +
+            '<summary data-i18n="ai.advSummary">Advanced provider settings (Base URL &amp; Model)</summary>' +
+            '<div class="ai-adv-body">' +
+              '<div class="ai-field" id="sharedAiBaseGroup">' +
+                '<label for="sharedAiBaseUrl" data-i18n="ai.baseUrlLabel">Base URL</label>' +
+                '<input type="url" id="sharedAiBaseUrl" placeholder="https://api.deepseek.com/v1" />' +
+              '</div>' +
+              '<div class="ai-field">' +
+                '<label for="sharedAiModel"><span data-i18n="ai.modelLabel">Model ID</span> <span id="sharedAiModelHint" style="font-weight:500;text-transform:none;color:var(--ink-muted);"></span></label>' +
+                '<input type="text" id="sharedAiModel" list="sharedAiModelList" placeholder="deepseek-flash" />' +
+                '<datalist id="sharedAiModelList"></datalist>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
           '<div class="ai-privacy-box" data-i18n-html="ai.privacyNote">' +
             '<strong>Local-Only Privacy:</strong> Your key is stored strictly in your browser\'s <code>localStorage</code> and is automatically excluded from JSON progress backups. Requests go directly from your browser to your chosen provider.' +
           '</div>' +
+          '<div class="ai-nokey-note" data-i18n="ai.noKeyNote">No API key? You can still click Copy for ChatGPT / DeepSeek on any Writing or Speaking task.</div>' +
           '<div class="ai-status-msg" id="sharedAiStatus" aria-live="polite"></div>' +
         '</div>' +
         '<div class="ai-modal-foot">' +
@@ -720,6 +814,8 @@
   global.IELTSAiExaminer = {
     CFG_KEY: CFG_KEY,
     PROVIDERS: PROVIDERS,
+    GRAMMAR_TRAP_ROUTES: GRAMMAR_TRAP_ROUTES,
+    resolveTrapRoute: resolveTrapRoute,
     loadConfig: loadConfig,
     saveConfig: saveConfig,
     clearKey: clearKey,
@@ -729,6 +825,7 @@
     openSettings: openSettings,
     gradeWriting: gradeWriting,
     gradeSpeaking: gradeSpeaking,
+    polishSpokenTranscript: polishSpokenTranscript,
     renderDiagnosticCard: renderDiagnosticCard
   };
 })(window);

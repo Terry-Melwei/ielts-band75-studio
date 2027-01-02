@@ -349,7 +349,6 @@
     </a>
     <div class="nav-links">
       <span class="nav-dd-mount" data-global-nav-mount data-nav-page="reading"></span>
-      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
     </div>
   </nav>
 
@@ -1193,7 +1192,18 @@
 
       renderVocabStudio();
       refreshProgressUI();
-      if (window.location.hash === "#practice") setMode("practice");
+      try {
+        var urlExam = String(new URLSearchParams(window.location.search || "").get("exam") || "").trim().toLowerCase();
+        if (urlExam && /^t[1-5]$/.test(urlExam)) {
+          setMode("practice");
+          var exPill = document.querySelector('.task-pill[data-reading-exam="' + urlExam + '"]');
+          if (exPill) exPill.click();
+        } else if (window.location.hash === "#practice") {
+          setMode("practice");
+        }
+      } catch (e) {
+        if (window.location.hash === "#practice") setMode("practice");
+      }
     })();
   </script>
   <script src="reading-exam-engine.js"></script>

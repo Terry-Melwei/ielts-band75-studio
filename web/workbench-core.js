@@ -128,6 +128,46 @@
       module: "listening",
       rule: "Wait for speaker confirmation or self-correction before finalizing answers; expect first-mentioned options to be revised.",
       lessonHref: "listening.html#lesson-4"
+    },
+    "GRA-ERR": {
+      module: "writing",
+      rule: "Audit uncountable subject-verb agreement (equipment/evidence is), articles, and verb frames during a dedicated 4-minute proofread.",
+      lessonHref: "writing.html#lesson-6"
+    },
+    "LR-COLL": {
+      module: "writing",
+      rule: "Check word-form boundaries (lose vs. loss, distract vs. distraction) and maintain formal academic register throughout.",
+      lessonHref: "writing.html#lesson-1"
+    },
+    "WT2-EXT": {
+      module: "writing",
+      rule: "Extend every Task 2 main idea with a clear Why/How causal mechanism plus one concrete real-world example.",
+      lessonHref: "writing.html#lesson-4"
+    },
+    "CC-MECH": {
+      module: "writing",
+      rule: "Keep sentences concise (~20-30 words) and link ideas via clean referencing and lexical substitution instead of mechanical signposts.",
+      lessonHref: "writing.html#lesson-5"
+    },
+    "WT1-OVW": {
+      module: "writing",
+      rule: "Write a clear high-level Task 1 overview highlighting 2-3 headline trends or contrasts without cramming granular data.",
+      lessonHref: "writing.html#lesson-2"
+    },
+    "SPK-GRA": {
+      module: "speaking",
+      rule: "Hold consistent past/present/conditional tense control across Part 2 stories and Part 3 hypotheticals without stalling.",
+      lessonHref: "speaking.html#lesson-4"
+    },
+    "SPK-LR": {
+      module: "speaking",
+      rule: "Paraphrase the examiner's wording naturally with precise collocations instead of memorized idioms or repetitive fillers.",
+      lessonHref: "speaking.html#lesson-3"
+    },
+    "SPK-FC": {
+      module: "speaking",
+      rule: "Extend Part 1 answers to 20-30 natural words and structure Part 3 with claim -> reason -> concrete example -> nuance.",
+      lessonHref: "speaking.html#lesson-2"
     }
   };
 
@@ -218,6 +258,65 @@
       recordWeakSpotsFromMissed(modId, resultObj.missedItems);
     }
     return saved;
+  }
+
+  function recordAiWeakSpots(modId, codes) {
+    if (!Array.isArray(codes) || !codes.length) return [];
+    var m = String(modId || "writing").toLowerCase();
+    var valid = [];
+    codes.forEach(function (raw) {
+      var c = String(raw || "").trim().toUpperCase();
+      if (c && TRAP_CATALOG[c] && valid.indexOf(c) === -1) valid.push(c);
+    });
+    if (!valid.length) return [];
+
+    var list = [];
+    try {
+      var raw = global.localStorage.getItem(WEAKSPOT_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) list = parsed;
+      }
+    } catch (e) {
+      list = [];
+    }
+
+    valid.forEach(function (code) {
+      var existing = null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].code === code) {
+          existing = list[i];
+          break;
+        }
+      }
+      if (existing) {
+        existing.count = (Number(existing.count) || 0) + 1;
+        existing.status = "Open";
+        existing.updatedAt = new Date().toISOString();
+      } else {
+        var meta = TRAP_CATALOG[code];
+        list.unshift({
+          id: "ws_" + code.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+          code: code,
+          module: meta.module || m,
+          status: "Open",
+          count: 1,
+          rule: meta.rule,
+          lessonHref: meta.lessonHref || (m + ".html"),
+          updatedAt: new Date().toISOString()
+        });
+      }
+    });
+
+    try {
+      global.localStorage.setItem(WEAKSPOT_KEY, JSON.stringify(list));
+    } catch (e) {}
+    try {
+      if (global.dispatchEvent && typeof CustomEvent === "function") {
+        global.dispatchEvent(new CustomEvent("ielts-weakspots-updated", { detail: { codes: valid } }));
+      }
+    } catch (e) {}
+    return list;
   }
 
   function buildBackupObject() {
@@ -354,6 +453,53 @@
     bg.classList.add("open");
   }
 
+  function openHealthModal() {
+    var bg = document.getElementById("ieltsHealthModal");
+    if (!bg) {
+      bg = document.createElement("div");
+      bg.id = "ieltsHealthModal";
+      bg.className = "fb-modal-backdrop";
+      bg.innerHTML =
+        '<div class="fb-modal-card" role="dialog" aria-modal="true" aria-labelledby="healthModalTitle">' +
+          '<div class="fb-modal-head">' +
+            '<h3 id="healthModalTitle" data-i18n="nav.health">Data &amp; Local Health</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="healthModalClose" data-i18n="common.close">Close</button>' +
+          '</div>' +
+          '<div class="fb-modal-body" style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">' +
+            '<p style="margin:0 0 10px;"><strong>100% Local-First Storage:</strong> All drafts, scores, highlights, weak-spots, AI diagnostics, and 216-term Lexicon SRS states are saved privately in your browser\'s <code>localStorage</code> with zero cloud accounts or tracking servers.</p>' +
+            '<p style="margin:0 0 10px;"><strong>Safe Backups:</strong> Use <strong>More &rarr; Export JSON Backup</strong> weekly or before switching browsers. Personal API keys are strictly excluded from exported files and stripped on import.</p>' +
+            '<p style="margin:0;"><strong>Quick Recovery:</strong> If a page ever stalls after a browser update, export a JSON backup first, hard-refresh, or verify one offline audio track on <code>listening.html#practice</code>.</p>' +
+          '</div>' +
+          '<div class="fb-modal-foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-emerald btn-sm" id="healthExportNowBtn" data-i18n="nav.exportJson">Export JSON Backup</button>' +
+            '<span style="font-size:0.75rem;color:var(--ink-muted);" id="healthStoreCount"></span>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(bg);
+      bg.addEventListener("click", function (e) {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+      document.getElementById("healthModalClose").addEventListener("click", function () {
+        bg.classList.remove("open");
+      });
+      document.getElementById("healthExportNowBtn").addEventListener("click", function () {
+        exportBackupJson();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bg.classList.contains("open")) bg.classList.remove("open");
+      });
+      if (global.IELTSI18n && typeof global.IELTSI18n.apply === "function") {
+        global.IELTSI18n.apply(bg);
+      }
+    }
+    var activeStores = BACKUP_KEYS.filter(function (k) {
+      try { return global.localStorage.getItem(k) !== null; } catch (e) { return false; }
+    }).length;
+    var cntEl = document.getElementById("healthStoreCount");
+    if (cntEl) cntEl.textContent = activeStores + " / " + BACKUP_KEYS.length + " local stores active";
+    bg.classList.add("open");
+  }
+
   function resetModule(modId) {
     const s = loadState();
     s.modules[modId] = { lessons: {}, tasks: {} };
@@ -407,13 +553,16 @@
     let totalSeconds = 0;
     let latestBand = null;
     let latestTs = "";
+    let latestAiBand = null;
+    let latestAiTs = "";
 
     taskKeys.forEach(function (k) {
       const t = m.tasks[k] || {};
       const hasAnswer = !!(
         (t.answer && String(t.answer).trim().length > 0) ||
         (t.answers && Object.keys(t.answers).length > 0) ||
-        t.objectiveResult
+        t.objectiveResult ||
+        t.aiFeedback
       );
       if (hasAnswer) tasksTouched += 1;
       if (t.completed || t.objectiveResult || (t.wordCount && t.wordCount >= 120)) {
@@ -426,6 +575,14 @@
         if (!latestTs || (t.updatedAt && t.updatedAt >= latestTs)) {
           latestTs = t.updatedAt || "";
           latestBand = t.objectiveResult.band;
+        }
+      }
+      const aiObj = t.aiFeedback || (t.aiFeedbacks && (t.aiFeedbacks.full || t.aiFeedbacks.p2 || t.aiFeedbacks.p3 || t.aiFeedbacks.p1));
+      if (aiObj && aiObj.overallBand && String(aiObj.overallBand) !== "—") {
+        const ts = aiObj.gradedAt || t.updatedAt || "";
+        if (!latestAiTs || ts >= latestAiTs) {
+          latestAiTs = ts;
+          latestAiBand = String(aiObj.overallBand);
         }
       }
     });
@@ -441,6 +598,7 @@
       totalTasks: totalTasks,
       totalSeconds: totalSeconds,
       latestBand: latestBand,
+      latestAiBand: latestAiBand,
       percent: isNaN(pct) ? 0 : pct
     };
   }
@@ -747,6 +905,53 @@
     bg.classList.add("open");
   }
 
+  function openHealthModal() {
+    var bg = document.getElementById("ieltsHealthModal");
+    if (!bg) {
+      bg = document.createElement("div");
+      bg.id = "ieltsHealthModal";
+      bg.className = "fb-modal-backdrop";
+      bg.innerHTML =
+        '<div class="fb-modal-card" role="dialog" aria-modal="true" aria-labelledby="healthModalTitle">' +
+          '<div class="fb-modal-head">' +
+            '<h3 id="healthModalTitle" data-i18n="nav.health">Data &amp; Local Health</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="healthModalClose" data-i18n="common.close">Close</button>' +
+          '</div>' +
+          '<div class="fb-modal-body" style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">' +
+            '<p style="margin:0 0 10px;"><strong>100% Local-First Storage:</strong> All drafts, scores, highlights, weak-spots, AI diagnostics, and 216-term Lexicon SRS states are saved privately in your browser\'s <code>localStorage</code> with zero cloud accounts or tracking servers.</p>' +
+            '<p style="margin:0 0 10px;"><strong>Safe Backups:</strong> Use <strong>More &rarr; Export JSON Backup</strong> weekly or before switching browsers. Personal API keys are strictly excluded from exported files and stripped on import.</p>' +
+            '<p style="margin:0;"><strong>Quick Recovery:</strong> If a page ever stalls after a browser update, export a JSON backup first, hard-refresh, or verify one offline audio track on <code>listening.html#practice</code>.</p>' +
+          '</div>' +
+          '<div class="fb-modal-foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-emerald btn-sm" id="healthExportNowBtn" data-i18n="nav.exportJson">Export JSON Backup</button>' +
+            '<span style="font-size:0.75rem;color:var(--ink-muted);" id="healthStoreCount"></span>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(bg);
+      bg.addEventListener("click", function (e) {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+      document.getElementById("healthModalClose").addEventListener("click", function () {
+        bg.classList.remove("open");
+      });
+      document.getElementById("healthExportNowBtn").addEventListener("click", function () {
+        exportBackupJson();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bg.classList.contains("open")) bg.classList.remove("open");
+      });
+      if (global.IELTSI18n && typeof global.IELTSI18n.apply === "function") {
+        global.IELTSI18n.apply(bg);
+      }
+    }
+    var activeStores = BACKUP_KEYS.filter(function (k) {
+      try { return global.localStorage.getItem(k) !== null; } catch (e) { return false; }
+    }).length;
+    var cntEl = document.getElementById("healthStoreCount");
+    if (cntEl) cntEl.textContent = activeStores + " / " + BACKUP_KEYS.length + " local stores active";
+    bg.classList.add("open");
+  }
+
   function closeModal() {
     const bg = document.getElementById("ieltsZoomModal");
     if (bg) bg.classList.remove("open");
@@ -1033,10 +1238,13 @@
 
   function initHighlighter() {
     if (hlInitialized) return;
+    var pk = getPageKey().toLowerCase();
+    var allowed = pk === "reading.html" || pk === "listening.html" || pk === "writing.html";
+    if (!allowed) return;
     hlInitialized = true;
 
-    const nav = document.querySelector(".topbar .nav-links");
-    if (nav && !document.getElementById("ieltsHlToggle")) {
+    const mount = document.querySelector(".mode-bar-inner .mode-meta") || document.querySelector(".topbar .nav-links");
+    if (mount && !document.getElementById("ieltsHlToggle")) {
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.id = "ieltsHlToggle";
@@ -1050,8 +1258,14 @@
       clearBtn.className = "hl-clear-btn";
       clearBtn.textContent = "Clear Marks";
 
-      nav.appendChild(toggleBtn);
-      nav.appendChild(clearBtn);
+      const focusBtn = document.getElementById("focusModeToggle");
+      if (focusBtn && focusBtn.parentNode === mount) {
+        mount.insertBefore(toggleBtn, focusBtn);
+        mount.insertBefore(clearBtn, focusBtn);
+      } else {
+        mount.appendChild(toggleBtn);
+        mount.appendChild(clearBtn);
+      }
 
       toggleBtn.addEventListener("click", function () {
         hlModeOn = !hlModeOn;
@@ -1215,34 +1429,28 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="nav-dd" id="navGuideDd">' +
-          '<button type="button" class="nav-dd-btn" id="navGuideMenuBtn" aria-expanded="false" aria-haspopup="true">' +
-            '<span data-i18n="nav.guide">Guide</span>' + CHEV +
-          '</button>' +
-          '<div class="nav-dd-menu" role="menu">' +
-            '<div class="nav-dd-label" data-i18n="nav.guideLabel">Interactive Guides</div>' +
-            '<button type="button" class="nav-dd-item" data-guide-action="overview"><strong data-i18n="nav.guideOverview">Replay Site Overview</strong><span data-i18n="nav.guideOverviewSub">5-card tour</span></button>' +
-            '<button type="button" class="nav-dd-item" data-guide-action="module"><strong data-i18n="nav.guideModule">Replay This Page\'s Tour</strong><span data-i18n="nav.guideModuleSub">Spotlight walkthrough</span></button>' +
-            '<div class="nav-dd-divider"></div>' +
-            '<button type="button" class="nav-dd-item" data-guide-action="reset"><strong data-i18n="nav.guideReset">Reset All Guides</strong><span data-i18n="nav.guideResetSub">Show tips again</span></button>' +
-          '</div>' +
+        '<div class="lang-switch" id="ieltsLangSwitch" role="group" aria-label="Interface language">' +
+          '<button type="button" class="lang-switch-btn active" data-lang-set="en" aria-pressed="true">EN</button>' +
+          '<button type="button" class="lang-switch-btn" data-lang-set="zh" data-i18n-exempt="1" aria-pressed="false">&#20013;&#25991;</button>' +
         '</div>' +
         '<div class="nav-dd" id="navMoreDd">' +
           '<button type="button" class="nav-dd-btn" id="navMoreMenuBtn" aria-expanded="false" aria-haspopup="true">' +
             '<span data-i18n="nav.more">More</span>' + CHEV +
           '</button>' +
           '<div class="nav-dd-menu" role="menu">' +
+            '<div class="nav-dd-label" data-i18n="nav.guideLabel">Interactive Guides</div>' +
+            '<button type="button" class="nav-dd-item" data-guide-action="overview"><strong data-i18n="nav.guideOverview">Replay Site Overview</strong><span data-i18n="nav.guideOverviewSub">5-card tour</span></button>' +
+            '<button type="button" class="nav-dd-item" data-guide-action="module"><strong data-i18n="nav.guideModule">Replay This Page\'s Tour</strong><span data-i18n="nav.guideModuleSub">Spotlight walkthrough</span></button>' +
+            '<button type="button" class="nav-dd-item" data-guide-action="reset"><strong data-i18n="nav.guideReset">Reset All Guides</strong><span data-i18n="nav.guideResetSub">Show tips again</span></button>' +
+            '<div class="nav-dd-divider"></div>' +
             '<div class="nav-dd-label" data-i18n="nav.dataLabel">Backup &amp; Tools</div>' +
             '<button type="button" class="nav-dd-item" data-more-action="export"><strong data-i18n="nav.exportJson">Export JSON Backup</strong><span data-i18n="nav.exportJsonSub">Keys excluded</span></button>' +
             '<button type="button" class="nav-dd-item" data-more-action="import"><strong data-i18n="nav.importJson">Import JSON Backup</strong><span data-i18n="nav.importJsonSub">Restore progress</span></button>' +
+            '<button type="button" class="nav-dd-item" data-more-action="health"><strong data-i18n="nav.health">Data &amp; Local Health</strong><span data-i18n="nav.healthSub">Storage &amp; recovery</span></button>' +
             '<div class="nav-dd-divider"></div>' +
             '<button type="button" class="nav-dd-item" data-more-action="ai"><strong data-i18n="nav.aiSettings">AI Examiner Settings (BYOK)</strong><span data-i18n="nav.aiSettingsSub">Local-only key</span></button>' +
             '<button type="button" class="nav-dd-item" data-more-action="feedback"><strong data-i18n="nav.feedback">Feedback / Report Issue</strong><span data-i18n="nav.feedbackSub">GitHub Issues</span></button>' +
           '</div>' +
-        '</div>' +
-        '<div class="lang-switch" id="ieltsLangSwitch" role="group" aria-label="Interface language">' +
-          '<button type="button" class="lang-switch-btn active" data-lang-set="en" aria-pressed="true">EN</button>' +
-          '<button type="button" class="lang-switch-btn" data-lang-set="zh" data-i18n-exempt="1" aria-pressed="false">&#20013;&#25991;</button>' +
         '</div>' +
         '<input type="file" id="ieltsBackupFileInput" accept=".json,application/json" style="display:none;" />';
     });
@@ -1308,6 +1516,8 @@
             if (lexBtn) lexBtn.click();
             else toast("AI Examiner settings unavailable on this page.");
           }
+        } else if (act === "health") {
+          openHealthModal();
         } else if (act === "feedback") {
           openFeedbackModal();
         }
@@ -1415,6 +1625,108 @@
     mount.appendChild(link);
   }
 
+  var TRANSFER_KEY = "ielts_lexicon_active_transfer_v1";
+
+  function loadLexiconTransfer() {
+    try {
+      var raw = global.localStorage.getItem(TRANSFER_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.words) || !parsed.words.length) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function matchTransferWord(textLower, wordObj) {
+    if (!textLower || !wordObj) return false;
+    var forms = Array.isArray(wordObj.forms) && wordObj.forms.length ? wordObj.forms : [wordObj.headword];
+    for (var i = 0; i < forms.length; i++) {
+      var f = String(forms[i] || "").toLowerCase().replace(/\([^)]*\)/g, "").trim();
+      if (!f || f.length < 3) continue;
+      var escaped = f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var re = new RegExp("\\b" + escaped + "(?:s|es|ed|ing|d)?\\b", "i");
+      if (re.test(textLower)) return true;
+    }
+    return false;
+  }
+
+  function mountLexiconTransferBar(mountEl, getTextFn, bindInputTargets) {
+    if (!mountEl) return null;
+    var payload = loadLexiconTransfer();
+    if (!payload) {
+      mountEl.innerHTML = "";
+      mountEl.style.display = "none";
+      return null;
+    }
+    var fromLex = !!getReturnContext();
+    var escHtml = function (s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    };
+
+    var det = document.createElement("details");
+    det.className = "lex-transfer-bar";
+    det.open = fromLex;
+    det.innerHTML =
+      '<summary class="lex-transfer-head">' +
+        '<span class="lex-transfer-title">' +
+          '<span class="ref-drawer-pill">Lexicon Transfer</span> ' +
+          '<strong>' + escHtml(payload.epLabel || "Context Lexicon") + '</strong>' +
+          (payload.epTitle ? ' <span class="lex-transfer-sub">&middot; ' + escHtml(payload.epTitle) + '</span>' : "") +
+        '</span>' +
+        '<span class="lex-transfer-right">' +
+          '<span class="lex-transfer-count" data-transfer-count>0/' + payload.words.length + ' deployed</span>' +
+          '<button type="button" class="lex-transfer-dismiss" title="Hide transfer bar">&times;</button>' +
+        '</span>' +
+      '</summary>' +
+      '<div class="lex-transfer-chips">' +
+        payload.words.map(function (w, idx) {
+          return '<span class="lex-transfer-chip" data-transfer-idx="' + idx + '">' + escHtml(w.headword) + '</span>';
+        }).join("") +
+      '</div>';
+
+    mountEl.innerHTML = "";
+    mountEl.appendChild(det);
+    mountEl.style.display = "block";
+
+    var dismissBtn = det.querySelector(".lex-transfer-dismiss");
+    if (dismissBtn) {
+      dismissBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        try { global.localStorage.removeItem(TRANSFER_KEY); } catch (err) {}
+        mountEl.innerHTML = "";
+        mountEl.style.display = "none";
+      });
+    }
+
+    var countEl = det.querySelector("[data-transfer-count]");
+    var chipEls = Array.prototype.slice.call(det.querySelectorAll("[data-transfer-idx]"));
+
+    function refresh() {
+      var txt = String((typeof getTextFn === "function" ? getTextFn() : "") || "").toLowerCase();
+      var hitCount = 0;
+      payload.words.forEach(function (w, idx) {
+        var hit = matchTransferWord(txt, w);
+        if (hit) hitCount += 1;
+        if (chipEls[idx]) chipEls[idx].classList.toggle("is-used", hit);
+      });
+      if (countEl) {
+        countEl.textContent = hitCount + "/" + payload.words.length + " deployed";
+        countEl.classList.toggle("is-active", hitCount > 0);
+      }
+    }
+
+    var targets = Array.isArray(bindInputTargets) ? bindInputTargets : (bindInputTargets ? [bindInputTargets] : []);
+    targets.forEach(function (el) {
+      if (el && el.addEventListener) el.addEventListener("input", refresh);
+    });
+
+    refresh();
+    return { refresh: refresh };
+  }
+
   function renderSharedFooter() {
     if (document.getElementById("ieltsSharedRefFooter")) return;
     var host = document.querySelector("footer[data-shared-footer]") || document.querySelector("main.container");
@@ -1491,12 +1803,17 @@
     renderSharedFooter: renderSharedFooter,
     BACKUP_KEYS: BACKUP_KEYS,
     AI_CFG_EXCLUDED_KEY: AI_CFG_EXCLUDED_KEY,
+    TRANSFER_KEY: TRANSFER_KEY,
+    TRAP_CATALOG: TRAP_CATALOG,
     recordWeakSpotsFromMissed: recordWeakSpotsFromMissed,
+    recordAiWeakSpots: recordAiWeakSpots,
+    mountLexiconTransferBar: mountLexiconTransferBar,
     buildBackupObject: buildBackupObject,
     applyBackupObject: applyBackupObject,
     exportBackupJson: exportBackupJson,
     importBackupJson: importBackupJson,
     openFeedbackModal: openFeedbackModal,
+    openHealthModal: openHealthModal,
     trackEvent: trackEvent
   };
 })(window);

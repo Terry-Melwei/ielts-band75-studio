@@ -372,6 +372,7 @@
   var activeStage = "read"; // "read" | "cloze" | "rewrite"
   var activeLexId = EP_MAP[activeEpId].lexemes[0].id;
   var activeChainFilter = null; // null or 0..3 (clickable 4-step Theme Flow filter)
+  var themeFlowOpen = false; // Tucked behind passage toggle by default for calmer reading
   var cnUnlockedForLexId = null; // Strictly null on load -> ZERO visible CJK!
   var floatStack = []; // Floating window history stack: [{ type: "peek"|"cn", lexId, cnOpen }]
   var pickerOpen = !!initSt.prefs.pickerOpen;
@@ -518,8 +519,19 @@
     var aiBtn = document.getElementById("lexApiBtn");
     if (aiBtn && global.IELTSJudge) {
       var on = global.IELTSJudge.isAiActive();
-      aiBtn.textContent = on ? "AI Judge: On" : "AI Judge: Offline";
+      aiBtn.classList.toggle("online", on);
       aiBtn.classList.toggle("active", on);
+      var lbl = aiBtn.querySelector(".ai-top-lbl");
+      var key = on ? "ai.btnOn" : "ai.btnOff";
+      var txt = (global.IELTSI18n && typeof global.IELTSI18n.t === "function")
+        ? global.IELTSI18n.t(key)
+        : (on ? "AI Grading: Inline On" : "AI Grader: Off");
+      if (lbl) {
+        lbl.setAttribute("data-i18n", key);
+        lbl.textContent = txt;
+      } else {
+        aiBtn.textContent = txt;
+      }
     }
   }
 
@@ -1229,10 +1241,33 @@
     return base + sep + qs + hashPart;
   }
 
+  function saveEpisodeTransferSnapshot(ep) {
+    if (!ep) return;
+    try {
+      var payload = {
+        epId: ep.id,
+        epTitle: ep.title,
+        epLabel: ep._series.code + " · E" + ep.epNum,
+        href: "lexicon.html?ep=" + encodeURIComponent(ep.id),
+        words: (ep.lexemes || []).map(function (lx) {
+          return {
+            id: lx.id,
+            headword: lx.headword,
+            forms: [lx.headword].concat(Array.isArray(lx.wordFamily) ? lx.wordFamily : [])
+          };
+        })
+      };
+      global.localStorage.setItem("ielts_lexicon_active_transfer_v1", JSON.stringify(payload));
+    } catch (e) {}
+  }
+
   function syncOutboundPracticeLink() {
     var link = document.getElementById("lexOutboundPracticeLink");
     var ep = EP_MAP[activeEpId];
-    if (link && ep) link.setAttribute("href", buildOutboundExamLink(ep));
+    if (link && ep) {
+      link.setAttribute("href", buildOutboundExamLink(ep));
+      saveEpisodeTransferSnapshot(ep);
+    }
   }
 
   function renderInlineStageDots(comp) {
@@ -1303,6 +1338,7 @@
           '</div>' +
         '</div>' +
         '<div class="lex-switcher-actions">' +
+          '<button type="button" class="btn btn-outline btn-sm' + (st.prefs.soundOn ? " active" : "") + '" id="lexSoundToggle" title="Toggle completion chime">' + (st.prefs.soundOn ? "Sound: On" : "Sound: Off") + '</button>' +
           '<button type="button" class="btn btn-outline btn-sm' + (pickerOpen ? " is-open" : "") + '" id="lexTogglePickerBtn" aria-expanded="' + (pickerOpen ? "true" : "false") + '">' +
             '<span>' + (pickerOpen ? "Fold Library" : "Switch Series / Episode") + '</span> ' + SVG_CHEVRON +
           '</button>' +
@@ -1375,6 +1411,22 @@
     }
 
     mount.innerHTML = barHtml + drawerHtml;
+    saveEpisodeTransferSnapshot(ep);
+
+    var outLink = document.getElementById("lexOutboundPracticeLink");
+    if (outLink) {
+      outLink.addEventListener("click", function () { saveEpisodeTransferSnapshot(ep); });
+    }
+    var soundBtn = document.getElementById("lexSoundToggle");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        var cur = loadState();
+        cur.prefs.soundOn = !cur.prefs.soundOn;
+        saveState(cur);
+        renderHeaderTelemetry();
+        if (cur.prefs.soundOn) playChime("slice");
+      });
+    }
 
     var toggleBtn = document.getElementById("lexTogglePickerBtn");
     if (toggleBtn) {
@@ -1452,7 +1504,7 @@
       victoryHtml +
       '<div class="lex-work-strip">' +
         '<div class="lex-stage-bar" role="tablist" aria-label="Episode learning stage">' + stageBtns + '</div>' +
-        '<div class="lex-chain-bar" aria-label="Filter passage terms by logical argument stage">' + chainHtml + '</div>' +
+        (themeFlowOpen ? ('<div class="lex-chain-bar" aria-label="Filter passage terms by logical argument stage">' + chainHtml + '</div>') : "") +
       '</div>';
 
     mount.querySelectorAll("[data-stage]").forEach(function (b) {
@@ -1598,13 +1650,13 @@
       recycledHtml +
       '<div class="lex-action-bar" aria-label="3-path word lifecycle actions">' +
         '<button type="button" class="btn ' + (curStatus === "learned" ? "btn-outline is-learned-btn" : "btn-emerald") + ' btn-sm" id="lexLearnBtn">' +
-          SVG_CHECK + ' <span>' + (curStatus === "learned" ? "In Archive ✓" : "Learned &rarr; Archive") + '</span>' +
+          SVG_CHECK + ' <span>' + (curStatus === "learned" ? "In Review (SRS) ✓" : "Learn &amp; Review") + '</span>' +
         '</button>' +
-        '<button type="button" class="btn btn-outline btn-sm' + (curStatus === "known" ? " is-known-btn" : "") + '" id="lexKnownBtn">' +
-          SVG_DISSOLVE + ' <span>' + (curStatus === "known" ? "Restore Word" : "Already Known") + '</span>' +
+        '<button type="button" class="btn btn-outline btn-sm' + (curStatus === "known" ? " is-known-btn" : "") + '" id="lexKnownBtn" title="Dissolve into plain text; recoverable anytime">' +
+          SVG_DISSOLVE + ' <span>' + (curStatus === "known" ? "Restore Word" : "Already Know") + '</span>' +
         '</button>' +
         '<button type="button" class="btn btn-outline btn-sm' + (isStarred ? " is-starred" : "") + '" id="lexStarBtn">' +
-          (isStarred ? SVG_STAR_FILL : SVG_STAR) + ' <span>' + (isStarred ? "Starred" : "Star") + '</span>' +
+          (isStarred ? SVG_STAR_FILL : SVG_STAR) + ' <span>' + (isStarred ? "Priority ★" : "Priority") + '</span>' +
         '</button>' +
       '</div>' +
       '<div class="lex-block">' +
@@ -1774,23 +1826,35 @@
           '<div class="lex-passage-bar">' +
             '<span class="lex-field-label">Authentic Context Passage</span>' +
             '<div class="lex-passage-tools">' +
+              '<button type="button" class="lex-tiny-toggle' + (themeFlowOpen ? " active" : "") + '" id="lexThemeFlowBtn">' +
+                (themeFlowOpen ? "Hide Theme Flow" : "Theme Flow \u25BE") +
+              '</button>' +
               '<button type="button" class="lex-tiny-toggle' + (st.prefs.showKnown ? " active" : "") + '" id="lexShowKnownBtn">' +
-                (st.prefs.showKnown ? "Hide Known (" + knownCount + ")" : "Show / Restore Known (" + knownCount + ")") +
+                (st.prefs.showKnown ? "Hide Known (" + knownCount + ")" : "Show Known (" + knownCount + ")") +
               '</button>' +
               '<div class="lex-legend">' +
                 '<span class="lex-leg-item"><i class="dot-dormant"></i>Target</span>' +
-                '<span class="lex-leg-item"><i class="dot-active"></i>Learned (dotted)</span>' +
+                '<span class="lex-leg-item"><i class="dot-active"></i>In Review</span>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<p class="lex-passage-text" id="lexPassageBody"></p>' +
-          '<div class="lex-passage-hint">Click any underlined term to inspect its English frame, press <code>C</code> to unlock Chinese, or choose <strong>Learned &rarr; Archive</strong> / <strong>Already Known</strong> / <strong>Star</strong>.</div>' +
+          '<div class="lex-passage-hint">Click any underlined term to inspect its English frame, press <code>C</code> for Chinese, or choose <strong>Learn &amp; Review</strong> / <strong>Already Know</strong> / <strong>Priority</strong>.</div>' +
           '<div class="lex-term-strip" id="lexTermStrip"></div>' +
         '</article>' +
         '<aside class="lex-focus-card" id="lexFocusCard" aria-live="polite"></aside>' +
       '</div>' +
       '<div class="lex-stage-footer" id="lexStage1Footer"></div>';
 
+    var tfBtn = document.getElementById("lexThemeFlowBtn");
+    if (tfBtn) {
+      tfBtn.addEventListener("click", function () {
+        themeFlowOpen = !themeFlowOpen;
+        if (!themeFlowOpen) activeChainFilter = null;
+        renderEpisodeWorkStrip();
+        renderStageRead(stageMount);
+      });
+    }
     var showKnownBtn = document.getElementById("lexShowKnownBtn");
     if (showKnownBtn) {
       showKnownBtn.addEventListener("click", function () {
@@ -2484,9 +2548,9 @@
               '<button type="button" class="btn btn-outline btn-sm" id="mmSpeakBtn">' + SVG_VOLUME + ' Pronounce</button>' +
             '</div>' +
             '<div class="lex-action-bar">' +
-              '<button type="button" class="btn ' + (curSt === "learned" ? "btn-outline is-learned-btn" : "btn-emerald") + ' btn-sm" id="mmLearnBtn">' + SVG_CHECK + ' ' + (curSt === "learned" ? "In Archive ✓" : "Learned &rarr; Archive") + '</button>' +
-              '<button type="button" class="btn btn-outline btn-sm' + (curSt === "known" ? " is-known-btn" : "") + '" id="mmKnownBtn">' + SVG_DISSOLVE + ' ' + (curSt === "known" ? "Restore Word" : "Already Known") + '</button>' +
-              '<button type="button" class="btn btn-outline btn-sm' + (isStar ? " is-starred" : "") + '" id="mmStarBtn">' + (isStar ? SVG_STAR_FILL : SVG_STAR) + ' ' + (isStar ? "Starred" : "Star") + '</button>' +
+              '<button type="button" class="btn ' + (curSt === "learned" ? "btn-outline is-learned-btn" : "btn-emerald") + ' btn-sm" id="mmLearnBtn">' + SVG_CHECK + ' ' + (curSt === "learned" ? "In Review (SRS) ✓" : "Learn &amp; Review") + '</button>' +
+              '<button type="button" class="btn btn-outline btn-sm' + (curSt === "known" ? " is-known-btn" : "") + '" id="mmKnownBtn">' + SVG_DISSOLVE + ' ' + (curSt === "known" ? "Restore Word" : "Already Know") + '</button>' +
+              '<button type="button" class="btn btn-outline btn-sm' + (isStar ? " is-starred" : "") + '" id="mmStarBtn">' + (isStar ? SVG_STAR_FILL : SVG_STAR) + ' ' + (isStar ? "Priority ★" : "Priority") + '</button>' +
             '</div>' +
             '<div class="lex-block"><div class="lex-field-label">English Definition (In Context)</div><p class="lex-en-def">' + esc(activeLx.enDef) + '</p></div>' +
             '<div class="lex-hook-box"><div class="lex-field-label">Grammar Hook &amp; Frame</div><p>' + esc(activeLx.grammarHook) + '</p></div>' +
@@ -2569,7 +2633,12 @@
     mount.innerHTML =
       '<div class="mm-controls-bar">' +
         '<div class="mm-controls-row">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          '<div class="group-tabs" role="tablist" aria-label="Primary grammar or series filter">' + primaryTabsHtml + '</div>' +
+          '<input type="search" id="lexGrammarSearch" class="lex-search-input" value="' + esc(grammarQuery) + '" placeholder="Search term, rule, or source..." aria-label="Search grammar lab" />' +
+        '</div>' +
+        '<details class="lex-gram-adv">' +
+          '<summary>View &amp; Tier Filters (' + filtered.length + ' terms shown)</summary>' +
+          '<div class="lex-gram-adv-body">' +
             '<div class="mm-seg" role="group" aria-label="Grammar Spine view mode">' +
               '<button type="button" class="mm-seg-btn' + (grammarViewMode === "map" ? " active" : "") + '" data-mm-view="map">Interactive Mind Map</button>' +
               '<button type="button" class="mm-seg-btn' + (grammarViewMode === "list" ? " active" : "") + '" data-mm-view="list">Structured List</button>' +
@@ -2578,16 +2647,9 @@
               '<button type="button" class="mm-seg-btn' + (grammarGroupBy === "logic" ? " active" : "") + '" data-mm-group="logic">By Error Logic</button>' +
               '<button type="button" class="mm-seg-btn' + (grammarGroupBy === "series" ? " active" : "") + '" data-mm-group="series">By Topic Series</button>' +
             '</div>' +
+            '<div class="group-tabs" role="tablist" aria-label="Utility tier filter">' + tierHtml + '</div>' +
           '</div>' +
-          '<input type="search" id="lexGrammarSearch" class="lex-search-input" value="' + esc(grammarQuery) + '" placeholder="Search term, rule, or source..." aria-label="Search grammar lab" />' +
-        '</div>' +
-        '<div class="mm-controls-row">' +
-          '<div class="group-tabs" role="tablist" aria-label="Primary grammar or series filter">' + primaryTabsHtml + '</div>' +
-        '</div>' +
-        '<div class="mm-controls-row">' +
-          '<div class="group-tabs" role="tablist" aria-label="Utility tier filter">' + tierHtml + '</div>' +
-          '<span class="lex-counter">' + filtered.length + ' terms shown</span>' +
-        '</div>' +
+        '</details>' +
       '</div>' +
       bodyHtml;
 
@@ -3753,6 +3815,7 @@
     initApiModal();
     bindGlobalEvents();
     global.addEventListener("ielts-ai-status-change", renderHeaderTelemetry);
+    global.addEventListener("ielts-lang-change", renderHeaderTelemetry);
     renderHeaderTelemetry();
 
     var params = null;
@@ -3762,9 +3825,23 @@
     var epParam = params ? String(params.get("ep") || "").trim() : "";
     var stageParam = params ? String(params.get("stage") || "").trim().toLowerCase() : "";
     var lexParam = params ? String(params.get("lex") || "").trim() : "";
+    var viewParam = params ? String(params.get("view") || "").trim().toLowerCase() : "";
+    var familyParam = params ? String(params.get("family") || "").trim().toLowerCase() : "";
+    var fmtParam = params ? String(params.get("fmt") || "").trim().toLowerCase() : "";
 
     var hash = String(global.location.hash || "").toLowerCase().replace(/^#/, "");
-    if (epParam && EP_MAP[epParam]) {
+    if (viewParam === "grammar" || (hash === "grammar" && familyParam)) {
+      if (familyParam && TAG_MAP[familyParam]) {
+        grammarGroupBy = "logic";
+        grammarFilter = familyParam;
+      }
+      setView("grammar");
+    } else if (viewParam === "advanced" || (hash === "advanced" && fmtParam)) {
+      if (fmtParam === "anchors" || fmtParam === "switchboard" || fmtParam === "surgery" || fmtParam === "synthesis") {
+        advFormat = fmtParam;
+      }
+      setView("advanced");
+    } else if (epParam && EP_MAP[epParam]) {
       var validStage = (stageParam === "read" || stageParam === "cloze" || stageParam === "rewrite") ? stageParam : "read";
       var validLex = (lexParam && LEX_MAP[lexParam] && LEX_MAP[lexParam]._epId === epParam) ? lexParam : null;
       selectEpisode(epParam, validLex, validStage);

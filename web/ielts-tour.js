@@ -85,14 +85,15 @@
   function loadTourState() {
     try {
       var raw = global.localStorage.getItem(TOUR_KEY);
-      if (!raw) return { overviewSeen: false, seen: {} };
+      if (!raw) return { overviewSeen: false, welcomeDismissed: false, seen: {} };
       var parsed = JSON.parse(raw);
       return {
         overviewSeen: !!(parsed && parsed.overviewSeen),
+        welcomeDismissed: !!(parsed && parsed.welcomeDismissed),
         seen: (parsed && parsed.seen && typeof parsed.seen === "object") ? parsed.seen : {}
       };
     } catch (e) {
-      return { overviewSeen: false, seen: {} };
+      return { overviewSeen: false, welcomeDismissed: false, seen: {} };
     }
   }
 
@@ -102,8 +103,18 @@
     } catch (e) {}
   }
 
+  function isWelcomeDismissed() {
+    return !!loadTourState().welcomeDismissed;
+  }
+
+  function dismissWelcome() {
+    var st = loadTourState();
+    st.welcomeDismissed = true;
+    saveTourState(st);
+  }
+
   function resetAll() {
-    saveTourState({ overviewSeen: false, seen: {} });
+    saveTourState({ overviewSeen: false, welcomeDismissed: false, seen: {} });
   }
 
   function detectModuleKey() {
@@ -395,18 +406,6 @@
       if (overviewOpen) renderOverviewCard();
       if (activeSpotKey) positionSpotlight();
     });
-    global.addEventListener("ielts-lex-view-change", function (e) {
-      var v = e && e.detail && e.detail.view;
-      if (!v) return;
-      var key = "lex_" + v;
-      if (MODULE_TOURS[key]) {
-        global.setTimeout(function () {
-          startModuleTour(key, false);
-        }, 120);
-      }
-    });
-
-    global.setTimeout(autoLaunch, 260);
   }
 
   if (document.readyState === "loading") {
@@ -420,6 +419,8 @@
     OVERVIEW_CARDS: OVERVIEW_CARDS,
     MODULE_TOURS: MODULE_TOURS,
     loadTourState: loadTourState,
+    isWelcomeDismissed: isWelcomeDismissed,
+    dismissWelcome: dismissWelcome,
     openOverview: openOverview,
     closeOverview: closeOverview,
     startModuleTour: startModuleTour,

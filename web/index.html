@@ -96,6 +96,15 @@
       </div>
     </section>
 
+    <!-- Non-Blocking Opt-In First-Time Welcome Strip -->
+    <div class="welcome-strip" id="hubWelcomeStrip" style="display:none;" role="region" aria-label="First-time tour">
+      <div class="welcome-strip-text" data-i18n="hub.welcome.text">First time here? Take a quick 45-second tour of the Exam Hub &amp; Context Lexicon.</div>
+      <div class="welcome-strip-actions">
+        <button type="button" class="btn btn-emerald btn-sm" id="hubWelcomeTourBtn" data-i18n="hub.welcome.cta">Quick Tour &rarr;</button>
+        <button type="button" class="btn btn-outline btn-sm" id="hubWelcomeDismissBtn" data-i18n="hub.welcome.dismiss">Dismiss</button>
+      </div>
+    </div>
+
     <!-- Smart Continue Studying Banner (populated by learning-studio.js) -->
     <div id="hubResumeMount"></div>
 
@@ -338,22 +347,6 @@
       </div>
     </div>
 
-    <!-- Owner Maintenance & Local Data Health Drawer -->
-    <details class="ref-drawer" style="margin-top:20px;">
-      <summary>
-        <span class="ref-drawer-left">
-          <span class="ref-drawer-pill" data-i18n="hub.maint.pill">Maintenance</span>
-          <span data-i18n="hub.maint.title">Workbench Maintenance &amp; Local Data Health</span>
-        </span>
-        <svg class="ref-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </summary>
-      <div class="ref-drawer-body" style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;">
-        <p style="margin-bottom:8px;"><strong>Local Dependencies &amp; Drift Points:</strong> All progress, drafts, highlights, micro-check passes, weak-spots, fold preferences, optional BYOK AI Judge settings, and 216-term lexicon SRS states are stored locally in browser <code>localStorage</code> (<code>ielts_academic_wb_v1</code>, <code>ielts_academic_hl_v1</code>, <code>ielts_academic_micro_v1</code>, <code>ielts_academic_weakspots_v1</code>, <code>ielts_academic_nav_v1</code>, <code>ielts_academic_lexicon_v1</code>, <code>ielts_lexicon_ai_cfg_v1</code>, <code>ielts_hub_folds_v1</code>). Listening offline tracks live in <code>audio/*.m4a</code>, and the Lexicon V3 corpus &amp; judge live across <code>lexicon-data.js</code>, <code>lexicon-data-pack2.js</code>, <code>lexicon-v3-data.js</code>, and <code>lexicon-judge.js</code>.</p>
-        <p style="margin-bottom:8px;"><strong>Recommended Check Cadence:</strong> Back up your work once per week (or after any graded full mock) via <strong>Download Full .md</strong>.</p>
-        <p><strong>5-Minute Health &amp; Recovery Procedure:</strong> (1) Click <strong>Download Full .md</strong> above to archive all drafts and scores; (2) If a browser update or tab glitch stalls a page, hard-refresh or click <strong>Reset Local Progress</strong> after archiving; (3) Open <code>listening.html#practice</code> and confirm one <code>.m4a</code> track plays cleanly.</p>
-      </div>
-    </details>
-
     <footer data-shared-footer></footer>
   </main>
 
@@ -387,7 +380,8 @@
               const bandStr = st.latestBand ? "Band " + st.latestBand.toFixed(1) : "—";
               metaEl.textContent = st.lessonsDone + "/" + st.totalLessons + " lessons • " + st.tasksCompleted + "/" + st.totalTasks + " graded • Latest: " + bandStr;
             } else {
-              metaEl.textContent = st.lessonsDone + "/" + st.totalLessons + " lessons • " + st.tasksTouched + "/" + st.totalTasks + " drafts • " + (st.totalSeconds / 60).toFixed(1) + " min";
+              const aiStr = st.latestAiBand ? (" • Latest AI: Band " + st.latestAiBand) : (" • " + (st.totalSeconds / 60).toFixed(1) + " min");
+              metaEl.textContent = st.lessonsDone + "/" + st.totalLessons + " lessons • " + st.tasksTouched + "/" + st.totalTasks + " drafts" + aiStr;
             }
           }
         });
@@ -499,44 +493,13 @@
       document.getElementById("hubResetAllBtn").addEventListener("click", function () {
         if (window.confirm("Reset all saved drafts, timers, checklists, and scores across all 4 modules?")) {
           IELTSCore.resetAll();
-          /* Study Path Selector (ielts_studio_path_v1) */
-      var PATH_KEY = "ielts_studio_path_v1";
-      var PATH_MAP = {
-        all: ["writing", "speaking", "reading", "listening"],
-        productive: ["writing", "speaking"],
-        lexicon: ["lexicon", "writing"]
-      };
-      function applyStudyPath(pathId, shouldPersist) {
-        var key = PATH_MAP[pathId] ? pathId : "all";
-        if (shouldPersist) {
-          try { window.localStorage.setItem(PATH_KEY, key); } catch (e) {}
-        }
-        document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-study-path") === key);
-        });
-        var targets = PATH_MAP[key];
-        document.querySelectorAll(".mod-card[data-mod]").forEach(function (card) {
-          var mod = card.getAttribute("data-mod");
-          card.classList.toggle("is-recommended-path", targets.indexOf(mod) !== -1);
-        });
-        var lexFold = document.getElementById("foldLexiconHub");
-        if (lexFold && key === "lexicon") lexFold.open = true;
-      }
-      document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyStudyPath(btn.getAttribute("data-study-path"), true);
-        });
-      });
-      var savedPath = "all";
-      try { savedPath = window.localStorage.getItem(PATH_KEY) || "all"; } catch (e) {}
-      applyStudyPath(savedPath, false);
-
-      refreshHub();
+          applyStudyPath("all", true);
+          refreshHub();
           IELTSCore.toast("All local workbench progress has been reset.");
         }
       });
 
-      /* Study Path Selector (ielts_studio_path_v1) */
+      /* Study Path Selector (ielts_studio_path_v1) — actively reshapes Hub pillars */
       var PATH_KEY = "ielts_studio_path_v1";
       var PATH_MAP = {
         all: ["writing", "speaking", "reading", "listening"],
@@ -556,8 +519,28 @@
           var mod = card.getAttribute("data-mod");
           card.classList.toggle("is-recommended-path", targets.indexOf(mod) !== -1);
         });
+        var examFold = document.getElementById("foldExamHub");
         var lexFold = document.getElementById("foldLexiconHub");
-        if (lexFold && key === "lexicon") lexFold.open = true;
+        if (shouldPersist) {
+          if (key === "productive") {
+            if (examFold) examFold.open = true;
+            if (lexFold) lexFold.open = false;
+          } else if (key === "lexicon") {
+            if (examFold) examFold.open = false;
+            if (lexFold) lexFold.open = true;
+          } else {
+            if (examFold) examFold.open = true;
+            if (lexFold) lexFold.open = true;
+          }
+          try {
+            window.localStorage.setItem("ielts_hub_folds_v1", JSON.stringify({
+              exam: examFold ? examFold.open : true,
+              lex: lexFold ? lexFold.open : true
+            }));
+          } catch (e) {}
+        } else if (key === "lexicon" && lexFold) {
+          lexFold.open = true;
+        }
       }
       document.querySelectorAll("#studyPathBar [data-study-path]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -567,6 +550,36 @@
       var savedPath = "all";
       try { savedPath = window.localStorage.getItem(PATH_KEY) || "all"; } catch (e) {}
       applyStudyPath(savedPath, false);
+
+      /* Non-blocking First-Time Welcome Strip */
+      function initWelcomeStrip() {
+        var strip = document.getElementById("hubWelcomeStrip");
+        if (!strip) return;
+        var dismissed = false;
+        try {
+          var rawTour = window.localStorage.getItem("ielts_studio_tour_v1");
+          if (rawTour) dismissed = !!(JSON.parse(rawTour).welcomeDismissed);
+        } catch (e) {}
+        if (!dismissed) strip.style.display = "flex";
+        var tourBtn = document.getElementById("hubWelcomeTourBtn");
+        var disBtn = document.getElementById("hubWelcomeDismissBtn");
+        if (tourBtn) {
+          tourBtn.addEventListener("click", function () {
+            if (window.IELTSTour && typeof window.IELTSTour.openOverview === "function") {
+              window.IELTSTour.openOverview(false);
+            }
+          });
+        }
+        if (disBtn) {
+          disBtn.addEventListener("click", function () {
+            strip.style.display = "none";
+            if (window.IELTSTour && typeof window.IELTSTour.dismissWelcome === "function") {
+              window.IELTSTour.dismissWelcome();
+            }
+          });
+        }
+      }
+      initWelcomeStrip();
 
       refreshHub();
     })();

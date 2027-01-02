@@ -390,7 +390,6 @@
     </a>
     <div class="nav-links">
       <span class="nav-dd-mount" data-global-nav-mount data-nav-page="speaking"></span>
-      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
     </div>
   </nav>
 
@@ -1069,6 +1068,19 @@
 
         <!-- RIGHT WORKSPACE PANE: Part 1, Part 2 (Dual Timers), Part 3, Checklist, Exports -->
         <div>
+          <!-- Live Lexicon Active Transfer Bar -->
+          <div id="speakingLexTransferMount" style="display:none;"></div>
+
+          <!-- Speak-to-Transcribe Accent & Support Bar -->
+          <div class="stt-strip" id="sttConfigStrip">
+            <span id="sttSupportLabel"><strong>Live Speak-to-Transcribe:</strong> Click <em>Speak</em> on any answer below &mdash; dark text is finalized, grey text updates live as you speak.</span>
+            <div class="stt-lang-group" id="sttLangGroup" role="group" aria-label="Dictation accent">
+              <button type="button" class="stt-lang-btn active" data-stt-lang="en-GB">EN-GB</button>
+              <button type="button" class="stt-lang-btn" data-stt-lang="en-US">EN-US</button>
+              <button type="button" class="stt-lang-btn" data-stt-lang="en-AU">EN-AU</button>
+            </div>
+          </div>
+
           <!-- PART 1 -->
           <div class="subpart-card" id="sec-p1">
             <div class="subpart-head">
@@ -1141,9 +1153,10 @@
             <textarea id="p2Scratchpad" class="scratchpad" placeholder="- What: &#10;- Who / Context: &#10;- Why / Core detail: &#10;- Reaction / Impact: &#10;- Primary tense reminder:"></textarea>
 
             <label for="p2Transcript" style="display:block;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:5px;">
-              Spoken Long-Turn Transcript (or Post-Speaking Dictation)
+              Spoken Long-Turn Transcript (Speak Live or Paste Dictation)
             </label>
-            <textarea id="p2Transcript" class="composer" style="min-height:210px;" placeholder="Speak aloud for the full 2 minutes first, then type or paste your voice-to-text transcript here for strict FC / LR / GRA grading..."></textarea>
+            <div id="p2SttHost"></div>
+            <textarea id="p2Transcript" class="composer" style="min-height:210px;" placeholder="Click Speak above to transcribe live as you talk, or paste your voice-to-text transcript here for strict FC / LR / GRA grading..."></textarea>
 
             <div style="margin-top:12px;">
               <label for="p2FollowupInput" style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;font-weight:700;color:var(--navy);margin-bottom:5px;">
@@ -1850,18 +1863,20 @@
         });
       });
 
-      /* Sync global Quiz Toggle and start with solutions hidden so learners predict first */
-      var globalQuizBtn = document.getElementById("globalQuizBtn");
+      /* Sync global Quiz Toggle (mounted in Lesson Studio rail) */
       renderBandLadder();
-      IELTSCore.initQuizToggle(globalQuizBtn);
-      globalQuizBtn.addEventListener("click", function () {
-        var isHiddenNow = globalQuizBtn.classList.contains("active");
-        document.querySelectorAll(".ladder-reveal-btn").forEach(function (b) {
-          b.textContent = isHiddenNow ? "Reveal Examiner Verdict" : "Hide Verdict";
-        });
-        document.querySelectorAll(".single-reveal-btn").forEach(function (b) {
-          b.textContent = isHiddenNow ? "Reveal 4-Step Model" : "Hide 4-Step Model";
-        });
+      document.addEventListener("click", function (e) {
+        var qBtn = e.target && e.target.closest ? e.target.closest("#globalQuizBtn") : null;
+        if (!qBtn) return;
+        window.setTimeout(function () {
+          var isHiddenNow = qBtn.classList.contains("active");
+          document.querySelectorAll(".ladder-reveal-btn").forEach(function (b) {
+            b.textContent = isHiddenNow ? "Reveal Examiner Verdict" : "Hide Verdict";
+          });
+          document.querySelectorAll(".single-reveal-btn").forEach(function (b) {
+            b.textContent = isHiddenNow ? "Reveal 4-Step Model" : "Hide 4-Step Model";
+          });
+        }, 0);
       });
       /* Keep Quiz Mode default consistent across all 4 modules (solutions visible until toggled) */
 
@@ -2149,7 +2164,211 @@
         });
       }
 
+      /* ================================================================
+         ANTIGRAVITY-STYLE SPEAK-TO-TRANSCRIBE LIVE DICTATION ($0 STATIC)
+         ================================================================ */
+      var STT_LANG_KEY = "ielts_speaking_stt_lang_v1";
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      var sttLang = "en-GB";
+      try {
+        var savedSttLang = window.localStorage.getItem(STT_LANG_KEY);
+        if (savedSttLang === "en-GB" || savedSttLang === "en-US" || savedSttLang === "en-AU") sttLang = savedSttLang;
+      } catch (e) {}
+      var activeSttStopper = null;
+
+      function initSttStrip() {
+        var lbl = document.getElementById("sttSupportLabel");
+        var grp = document.getElementById("sttLangGroup");
+        if (!SpeechRec) {
+          if (lbl) lbl.innerHTML = "<strong>Voice-to-Text Note:</strong> Live speech dictation works in Chrome, Edge, or Safari. You can still record <code>.webm</code> audio or paste transcripts below.";
+          if (grp) grp.style.display = "none";
+          return;
+        }
+        if (grp) {
+          grp.querySelectorAll("[data-stt-lang]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-stt-lang") === sttLang);
+            b.addEventListener("click", function () {
+              sttLang = b.getAttribute("data-stt-lang");
+              try { window.localStorage.setItem(STT_LANG_KEY, sttLang); } catch (e) {}
+              grp.querySelectorAll("[data-stt-lang]").forEach(function (x) {
+                x.classList.toggle("active", x.getAttribute("data-stt-lang") === sttLang);
+              });
+              IELTSCore.toast("Dictation accent set to " + sttLang);
+            });
+          });
+        }
+      }
+      initSttStrip();
+
+      function cleanSpokenChunk(str) {
+        var s = String(str || "").replace(/\s+/g, " ").trim();
+        if (!s) return "";
+        s = s.replace(/\bi\b/g, "I").replace(/\bi'm\b/gi, "I'm").replace(/\bi've\b/gi, "I've").replace(/\bi'd\b/gi, "I'd").replace(/\bi'll\b/gi, "I'll");
+        return s;
+      }
+
+      function attachDictationControl(textareaEl, hostEl) {
+        if (!textareaEl || !hostEl) return;
+        hostEl.innerHTML = "";
+        var aiOn = !!(window.IELTSAiExaminer && typeof window.IELTSAiExaminer.isAiActive === "function" && window.IELTSAiExaminer.isAiActive());
+
+        var ctrlRow = document.createElement("div");
+        ctrlRow.className = "stt-ctrl-row";
+
+        if (SpeechRec) {
+          var micBtn = document.createElement("button");
+          micBtn.type = "button";
+          micBtn.className = "stt-mic-btn";
+          micBtn.innerHTML = '<span class="stt-dot" aria-hidden="true"></span><span>Speak</span>';
+          ctrlRow.appendChild(micBtn);
+
+          var livePanel = document.createElement("div");
+          livePanel.className = "stt-live-panel";
+          livePanel.innerHTML =
+            '<div class="stt-live-head">' +
+              '<span class="stt-live-status">Listening (' + escapeHtml(sttLang) + ') &mdash; speak naturally, pause anytime</span>' +
+              '<button type="button" class="btn btn-outline btn-sm stt-stop-inline">Stop</button>' +
+            '</div>' +
+            '<div class="stt-live-body" aria-live="polite"><span class="stt-final"></span> <span class="stt-interim"></span></div>';
+
+          var statusSpan = livePanel.querySelector(".stt-live-status");
+          var finalSpan = livePanel.querySelector(".stt-final");
+          var interimSpan = livePanel.querySelector(".stt-interim");
+          var stopInline = livePanel.querySelector(".stt-stop-inline");
+
+          var rec = null;
+          var shouldListen = false;
+          var sessionCommitted = "";
+          var lastCommittedChunk = "";
+          var restartTimer = null;
+
+          function stopDictation() {
+            shouldListen = false;
+            if (restartTimer) { window.clearTimeout(restartTimer); restartTimer = null; }
+            if (rec) {
+              try { rec.onend = null; rec.stop(); } catch (e) {}
+              rec = null;
+            }
+            micBtn.classList.remove("is-listening");
+            micBtn.innerHTML = '<span class="stt-dot" aria-hidden="true"></span><span>Speak</span>';
+            interimSpan.textContent = "";
+            if (!sessionCommitted) livePanel.classList.remove("open");
+            else if (statusSpan) statusSpan.textContent = "Captured (" + sttLang + ") — saved into transcript below";
+            if (activeSttStopper === stopDictation) activeSttStopper = null;
+          }
+
+          function startRecognitionInstance() {
+            if (!shouldListen) return;
+            try {
+              rec = new SpeechRec();
+              rec.continuous = true;
+              rec.interimResults = true;
+              rec.lang = sttLang;
+
+              rec.onresult = function (ev) {
+                var interimTxt = "";
+                for (var i = ev.resultIndex; i < ev.results.length; i++) {
+                  var resItem = ev.results[i];
+                  var chunk = cleanSpokenChunk(resItem[0] && resItem[0].transcript);
+                  if (!chunk) continue;
+                  if (resItem.isFinal) {
+                    if (chunk.toLowerCase() === lastCommittedChunk.toLowerCase()) continue;
+                    lastCommittedChunk = chunk;
+                    var existing = String(textareaEl.value || "").trimEnd();
+                    var needsCap = !existing || /[.!?]\s*$/.test(existing);
+                    var formatted = needsCap ? (chunk.charAt(0).toUpperCase() + chunk.slice(1)) : chunk;
+                    textareaEl.value = existing ? (existing + " " + formatted) : formatted;
+                    sessionCommitted = sessionCommitted ? (sessionCommitted + " " + formatted) : formatted;
+                    finalSpan.textContent = sessionCommitted;
+                    textareaEl.dispatchEvent(new Event("input", { bubbles: true }));
+                  } else {
+                    interimTxt += (interimTxt ? " " : "") + chunk;
+                  }
+                }
+                interimSpan.textContent = interimTxt;
+              };
+
+              rec.onerror = function (ev) {
+                var code = ev && ev.error ? ev.error : "";
+                if (code === "not-allowed" || code === "service-not-allowed") {
+                  IELTSCore.toast("Microphone permission denied. Enable mic access in browser settings.");
+                  stopDictation();
+                }
+              };
+
+              rec.onend = function () {
+                if (shouldListen) {
+                  restartTimer = window.setTimeout(startRecognitionInstance, 150);
+                }
+              };
+
+              rec.start();
+            } catch (err) {
+              IELTSCore.toast("Could not start microphone dictation.");
+              stopDictation();
+            }
+          }
+
+          micBtn.addEventListener("click", function () {
+            if (shouldListen) {
+              stopDictation();
+              return;
+            }
+            if (activeSttStopper && activeSttStopper !== stopDictation) activeSttStopper();
+            activeSttStopper = stopDictation;
+            shouldListen = true;
+            sessionCommitted = "";
+            lastCommittedChunk = "";
+            finalSpan.textContent = "";
+            interimSpan.textContent = "Listening...";
+            if (statusSpan) statusSpan.textContent = "Listening (" + sttLang + ") — speak naturally, pause anytime";
+            livePanel.classList.add("open");
+            micBtn.classList.add("is-listening");
+            micBtn.innerHTML = '<span class="stt-dot" aria-hidden="true"></span><span>Stop</span>';
+            startRecognitionInstance();
+          });
+
+          stopInline.addEventListener("click", stopDictation);
+          hostEl.appendChild(ctrlRow);
+          hostEl.appendChild(livePanel);
+        }
+
+        var polishBtn = document.createElement("button");
+        polishBtn.type = "button";
+        polishBtn.className = "btn btn-outline btn-sm stt-polish-btn";
+        polishBtn.textContent = "Clean Up Punctuation (AI)";
+        polishBtn.style.display = aiOn ? "inline-flex" : "none";
+        polishBtn.addEventListener("click", function () {
+          if (!window.IELTSAiExaminer || !window.IELTSAiExaminer.polishSpokenTranscript) return;
+          var orig = polishBtn.textContent;
+          polishBtn.disabled = true;
+          polishBtn.textContent = "Cleaning...";
+          window.IELTSAiExaminer.polishSpokenTranscript(textareaEl.value).then(function (cleaned) {
+            if (cleaned) {
+              textareaEl.value = cleaned;
+              textareaEl.dispatchEvent(new Event("input", { bubbles: true }));
+              IELTSCore.toast("Punctuation cleaned (vocabulary & grammar preserved).");
+            }
+          }).catch(function (err) {
+            if (err && err.message) IELTSCore.toast(err.message);
+          }).finally(function () {
+            polishBtn.disabled = false;
+            polishBtn.textContent = orig;
+          });
+        });
+        ctrlRow.appendChild(polishBtn);
+        if (!SpeechRec && aiOn) hostEl.appendChild(ctrlRow);
+      }
+
+      window.addEventListener("ielts-ai-status-change", function () {
+        var on = !!(window.IELTSAiExaminer && typeof window.IELTSAiExaminer.isAiActive === "function" && window.IELTSAiExaminer.isAiActive());
+        document.querySelectorAll(".stt-polish-btn").forEach(function (b) {
+          b.style.display = on ? "inline-flex" : "none";
+        });
+      });
+
       function renderActiveSet() {
+        if (activeSttStopper) activeSttStopper();
         var setObj = getSetById(activeSetId);
         var saved = IELTSCore.getTaskState(MODULE_ID, activeSetId);
         var ans = saved.answers || {};
@@ -2187,13 +2406,15 @@
                 '<span class="sp-q-label"><span class="q-num">P1.' + (idx + 1) + '</span>' + escapeHtml(q) + '</span>' +
                 '<span class="word-pill" id="pill-' + key + '">0 words</span>' +
               '</div>' +
-              '<textarea class="short-composer" data-field="' + key + '" placeholder="Target: 20–30 natural words (direct answer + paraphrase + 1 extra detail)...">' + escapeHtml(val) + '</textarea>' +
+              '<div class="sp-stt-host" data-stt-for="' + key + '"></div>' +
+              '<textarea class="short-composer" data-field="' + key + '" placeholder="Click Speak above or type 20–30 natural words (direct answer + paraphrase + 1 detail)...">' + escapeHtml(val) + '</textarea>' +
             '</div>'
           );
         }).join("");
 
         p1Host.querySelectorAll("textarea").forEach(function (ta) {
           var key = ta.getAttribute("data-field");
+          attachDictationControl(ta, p1Host.querySelector('[data-stt-for="' + key + '"]'));
           updateWordPillP1(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
           ta.addEventListener("input", function () {
             var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
@@ -2203,7 +2424,7 @@
           });
         });
 
-        /* Part 2 Inputs + Timers */
+        /* Part 2 Inputs + Timers + Live Dictation */
         var p2Notes = document.getElementById("p2Scratchpad");
         var p2Trans = document.getElementById("p2Transcript");
         var p2Follow = document.getElementById("p2FollowupInput");
@@ -2211,6 +2432,7 @@
         p2Notes.value = ans.p2_notes || "";
         p2Trans.value = ans.p2_transcript || "";
         p2Follow.value = ans.p2_followup || "";
+        attachDictationControl(p2Trans, document.getElementById("p2SttHost"));
 
         initPart2Timers(setObj.id);
 
@@ -2226,13 +2448,15 @@
                 '<span class="sp-q-label"><span class="q-num">P3.' + (idx + 1) + '</span>' + escapeHtml(q) + '</span>' +
                 '<span class="word-pill" id="pill-' + key + '">0 words</span>' +
               '</div>' +
-              '<textarea class="med-composer" data-field="' + key + '" placeholder="Rephrase question → Clear opinion → Causal reason → Concrete / societal contrast...">' + escapeHtml(val) + '</textarea>' +
+              '<div class="sp-stt-host" data-stt-for="' + key + '"></div>' +
+              '<textarea class="med-composer" data-field="' + key + '" placeholder="Click Speak above or outline: Rephrase → Clear opinion → Causal reason → Concrete contrast...">' + escapeHtml(val) + '</textarea>' +
             '</div>'
           );
         }).join("");
 
         p3Host.querySelectorAll("textarea").forEach(function (ta) {
           var key = ta.getAttribute("data-field");
+          attachDictationControl(ta, p3Host.querySelector('[data-stt-for="' + key + '"]'));
           updateWordPillP3(document.getElementById("pill-" + key), IELTSCore.countWords(ta.value));
           ta.addEventListener("input", function () {
             var curAns = Object.assign({}, getSetAnswersObject(activeSetId));
@@ -2241,6 +2465,38 @@
             persistActiveSet({ answers: curAns });
           });
         });
+
+        /* Restore saved AI diagnostic cards for this set */
+        var fbMap = (saved && saved.aiFeedbacks) || {};
+        [
+          { key: "p1", el: document.getElementById("aiOutP1") },
+          { key: "p2", el: document.getElementById("aiOutP2") },
+          { key: "p3", el: document.getElementById("aiOutP3") },
+          { key: "full", el: document.getElementById("aiOutFullSet") }
+        ].forEach(function (slot) {
+          if (!slot.el) return;
+          if (fbMap[slot.key] && window.IELTSAiExaminer && typeof window.IELTSAiExaminer.renderDiagnosticCard === "function") {
+            window.IELTSAiExaminer.renderDiagnosticCard(slot.el, fbMap[slot.key]);
+          } else if (fbMap[slot.key]) {
+            window.addEventListener("load", function () {
+              if (window.IELTSAiExaminer && typeof window.IELTSAiExaminer.renderDiagnosticCard === "function") {
+                window.IELTSAiExaminer.renderDiagnosticCard(slot.el, fbMap[slot.key]);
+              }
+            });
+          } else {
+            slot.el.innerHTML = "";
+            slot.el.style.display = "none";
+          }
+        });
+
+        /* Mount Live Lexicon Transfer Bar across Part 1, Part 2, Part 3 */
+        var spTransferMount = document.getElementById("speakingLexTransferMount");
+        if (spTransferMount && IELTSCore.mountLexiconTransferBar) {
+          var allSpTextareas = Array.prototype.slice.call(document.querySelectorAll("#sec-p1 textarea, #p2Transcript, #p2FollowupInput, #sec-p3 textarea"));
+          IELTSCore.mountLexiconTransferBar(spTransferMount, function () {
+            return allSpTextareas.map(function (t) { return t.value || ""; }).join(" ");
+          }, allSpTextareas);
+        }
 
         /* Self-Checklist */
         var ckHost = document.getElementById("checklistContainer");
@@ -2531,9 +2787,9 @@
         IELTSCore.downloadMarkdown("ielts_speaking_" + s.id + "_full.md", buildFullSetExport(s, IELTSCore.getTaskState(MODULE_ID, activeSetId)));
       });
 
-      function runSpeakingAiGrade(btnEl, outEl, partLabel, promptText, transcriptText) {
+      function runSpeakingAiGrade(btnEl, outEl, sectionKey, partLabel, promptText, transcriptText) {
         if (!window.IELTSAiExaminer) {
-          IELTSCore.toast("AI Examiner module unavailable.");
+          IELTSCore.toast("AI Grader module unavailable.");
           return;
         }
         var orig = btnEl.textContent;
@@ -2544,10 +2800,17 @@
           prompt: promptText,
           transcript: transcriptText
         }).then(function (res) {
+          var prev = IELTSCore.getTaskState(MODULE_ID, activeSetId);
+          var fbMap = Object.assign({}, (prev && prev.aiFeedbacks) || {});
+          fbMap[sectionKey] = res;
+          IELTSCore.saveTaskState(MODULE_ID, activeSetId, { aiFeedbacks: fbMap });
+          if (res && Array.isArray(res.weakSpotCodes) && IELTSCore.recordAiWeakSpots) {
+            IELTSCore.recordAiWeakSpots(MODULE_ID, res.weakSpotCodes);
+          }
           window.IELTSAiExaminer.renderDiagnosticCard(outEl, res);
-          IELTSCore.toast(partLabel + " graded by AI Examiner.");
+          IELTSCore.toast(partLabel + " graded and saved locally.");
         }).catch(function (err) {
-          if (err && err.message && err.message !== "AI Examiner is Offline.") {
+          if (err && err.message && err.message !== "AI Grader is Off." && err.message !== "AI Examiner is Offline.") {
             IELTSCore.toast(err.message);
           }
         }).finally(function () {
@@ -2560,33 +2823,33 @@
         var s = getSetById(activeSetId);
         var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
         var ans = (st && st.answers) || {};
-        var promptTxt = (s.part1.questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
-        var transTxt = (s.part1.questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p1_" + i] || ""); }).join("\n\n");
-        runSpeakingAiGrade(this, document.getElementById("aiOutP1"), s.shortLabel + " Part 1", promptTxt, transTxt);
+        var promptTxt = (s.p1Questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
+        var transTxt = (s.p1Questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p1_" + i] || ""); }).join("\n\n");
+        runSpeakingAiGrade(this, document.getElementById("aiOutP1"), "p1", s.shortLabel + " Part 1", promptTxt, transTxt);
       });
 
       document.getElementById("aiP2Btn").addEventListener("click", function () {
         var s = getSetById(activeSetId);
         var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
         var ans = (st && st.answers) || {};
-        var promptTxt = s.part2.prompt + "\n" + (s.part2.bullets || []).join(" | ");
+        var promptTxt = (s.cueCard ? s.cueCard.prompt : s.title) + "\n" + ((s.cueCard && s.cueCard.bullets) || []).join(" | ");
         var transTxt = (ans.p2_transcript || "") + (ans.p2_followup ? ("\n\nClosing follow-up: " + ans.p2_followup) : "");
-        runSpeakingAiGrade(this, document.getElementById("aiOutP2"), s.shortLabel + " Part 2", promptTxt, transTxt);
+        runSpeakingAiGrade(this, document.getElementById("aiOutP2"), "p2", s.shortLabel + " Part 2", promptTxt, transTxt);
       });
 
       document.getElementById("aiP3Btn").addEventListener("click", function () {
         var s = getSetById(activeSetId);
         var st = IELTSCore.getTaskState(MODULE_ID, activeSetId);
         var ans = (st && st.answers) || {};
-        var promptTxt = (s.part3.questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
-        var transTxt = (s.part3.questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p3_" + i] || ""); }).join("\n\n");
-        runSpeakingAiGrade(this, document.getElementById("aiOutP3"), s.shortLabel + " Part 3", promptTxt, transTxt);
+        var promptTxt = (s.p3Questions || []).map(function (q, i) { return "Q" + (i + 1) + ": " + q; }).join("\n");
+        var transTxt = (s.p3Questions || []).map(function (q, i) { return "Q" + (i + 1) + " (" + q + "): " + (ans["p3_" + i] || ""); }).join("\n\n");
+        runSpeakingAiGrade(this, document.getElementById("aiOutP3"), "p3", s.shortLabel + " Part 3", promptTxt, transTxt);
       });
 
       document.getElementById("aiFullSetBtn").addEventListener("click", function () {
         var s = getSetById(activeSetId);
         var md = buildFullSetExport(s, IELTSCore.getTaskState(MODULE_ID, activeSetId));
-        runSpeakingAiGrade(this, document.getElementById("aiOutFullSet"), s.shortLabel + " Full Interview (Parts 1–3)", s.title, md);
+        runSpeakingAiGrade(this, document.getElementById("aiOutFullSet"), "full", s.shortLabel + " Full Interview (Parts 1–3)", s.title, md);
       });
 
       document.getElementById("copyAllSetsBtn").addEventListener("click", function () {
@@ -2666,7 +2929,14 @@
         IELTSCore.copyToClipboard(buildFullSetExport(getSetById(activeSetId), IELTSCore.getTaskState(MODULE_ID, activeSetId)), this);
       });
 
-      /* Boot Sequence */
+      /* Boot Sequence (respect ?set= deep-link from Context Lexicon) */
+      try {
+        var urlSetParam = String(new URLSearchParams(window.location.search || "").get("set") || "").trim().toLowerCase();
+        if (urlSetParam && MOCK_SETS.some(function (s) { return s.id === urlSetParam; })) {
+          activeSetId = urlSetParam;
+          switchMode("practice");
+        }
+      } catch (e) {}
       initLessons();
       renderActiveSet();
       refreshProgressChips();

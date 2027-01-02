@@ -140,8 +140,12 @@ assert.deepEqual(enKeys, zhKeys, "en and zh dictionaries must have identical key
 const cjkRe = /[\u4e00-\u9fff\u3400-\u4dbf]/;
 for (const k of enKeys) {
   assert.equal(cjkRe.test(IELTSI18n.DICT.en[k]), false, `CJK character leaked into EN dictionary key '${k}': ${IELTSI18n.DICT.en[k]}`);
+  assert.equal(IELTSI18n.DICT.en[k].includes("->"), false, `Raw ASCII arrow '->' leaked into EN key '${k}'`);
+  assert.equal(IELTSI18n.DICT.zh[k].includes("->"), false, `Raw ASCII arrow '->' leaked into ZH key '${k}'`);
 }
-console.log(`[PASS] Test 3 — ielts-i18n.js 100% EN/ZH parity (${enKeys.length} keys) & zero CJK in EN`);
+assert.equal(IELTSI18n.DICT.en["ai.btnOff"], "AI Grader: Off");
+assert.equal(IELTSI18n.DICT.en["ai.btnOn"], "AI Grading: Inline On");
+console.log(`[PASS] Test 3 — ielts-i18n.js 100% EN/ZH parity (${enKeys.length} keys), zero CJK in EN, zero raw '->'`);
 
 // Test 4: ielts-tour.js 5 overview cards & all 9 Layer 2 module keys + valid i18n keys
 assert.equal(IELTSTour.OVERVIEW_CARDS.length, 5, "Layer 1 must have 5 overview cards");
@@ -193,6 +197,28 @@ assert.equal(IELTSAiExaminer.isAiActive(), false, "Paused config must be inactiv
 assert.equal(IELTSAiExaminer.loadConfig().apiKey, "sk-test-123456", "Pausing must preserve API key");
 await IELTSAiExaminer.setPaused(false);
 assert.equal(IELTSAiExaminer.isAiActive(), true, "Resuming verified config must reactivate immediately");
-console.log("[PASS] Test 6 — 5-step Hub Spotlight & BYOK Pause/Resume without key loss verified");
+assert.equal(IELTSTour.isWelcomeDismissed(), false, "Welcome strip should start visible");
+IELTSTour.dismissWelcome();
+assert.equal(IELTSTour.isWelcomeDismissed(), true, "Welcome strip dismissal must persist");
+console.log("[PASS] Test 6 — Opt-in Tour Welcome Strip & BYOK Pause/Resume without key loss verified");
 
-console.log("\nALL 6 PHASE 2 + UX CLARITY UNIT TESTS PASSED!");
+// Test 7: Closed-loop AI Weak-Spots + Lexicon Trap Routing + latestAiBand + Speaking polish
+IELTSCore.recordAiWeakSpots("writing", ["GRA-ERR", "LR-COLL"]);
+IELTSCore.recordAiWeakSpots("speaking", ["SPK-GRA"]);
+const wsAfterAi = JSON.parse(store.get("ielts_academic_weakspots_v1"));
+const aiByCode = Object.fromEntries(wsAfterAi.map((w) => [w.code, w]));
+assert.ok(aiByCode["GRA-ERR"] && aiByCode["GRA-ERR"].module === "writing", "GRA-ERR should log under writing");
+assert.ok(aiByCode["SPK-GRA"] && aiByCode["SPK-GRA"].module === "speaking", "SPK-GRA should log under speaking");
+const trapKeys = Object.keys(IELTSAiExaminer.GRAMMAR_TRAP_ROUTES);
+assert.ok(trapKeys.length >= 10, "Expected 10 grammar trap routes");
+for (const tk of trapKeys) {
+  const r = IELTSAiExaminer.resolveTrapRoute(tk, {});
+  assert.ok(r.href.startsWith("lexicon.html?view="), `Trap route ${tk} must deep-link to lexicon.html`);
+}
+assert.equal(typeof IELTSAiExaminer.polishSpokenTranscript, "function", "polishSpokenTranscript must be exported");
+IELTSCore.saveTaskState("writing", "WT2-2", { answer: "Sample draft.", aiFeedback: { overallBand: "7.5", gradedAt: "2027-01-02T05:00:00Z" } });
+const wStats = IELTSCore.getModuleStats("writing", { totalLessons: 6, totalTasks: 16 });
+assert.equal(wStats.latestAiBand, "7.5", "Hub stats should surface latestAiBand");
+console.log("[PASS] Test 7 — Closed-loop AI Weak-Spots, Lexicon Trap Routing, latestAiBand & Speaking polish verified");
+
+console.log("\nALL 7 PHASE 2 + V2 CLOSED-LOOP UNIT TESTS PASSED!");

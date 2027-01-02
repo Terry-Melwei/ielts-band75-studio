@@ -81,8 +81,17 @@ AUDIT_INJECT = """
       });
 
       var fn = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+      // Zero forced auto-popping tour on first load
+      if (document.getElementById("ieltsTourPopover")) errs.push("unexpected-auto-tour-popover");
+      if (document.getElementById("navGuideDd")) errs.push("legacy-navGuideDd-still-in-topbar");
+
       if (fn === "index.html") {
-        if (!document.getElementById("ieltsTourPopover")) errs.push("missing-hub-spotlight");
+        var wStrip = document.getElementById("hubWelcomeStrip");
+        if (!wStrip || window.getComputedStyle(wStrip).display === "none") errs.push("missing-hubWelcomeStrip");
+        if (document.getElementById("ieltsHlToggle")) errs.push("unexpected-highlighter-on-hub");
+        var aiTop = document.getElementById("sharedAiTopBtn");
+        if (!aiTop || aiTop.textContent.trim() !== "AI Grader: Off") errs.push("bad-sharedAiTopBtn-label:" + (aiTop ? aiTop.textContent.trim() : "missing"));
         if (!document.getElementById("navPrimarySwitch")) errs.push("missing-navPrimarySwitch");
         if (!document.querySelector("#foldExamHub[open]")) errs.push("foldExamHub-not-open");
         if (!document.querySelector("#foldLexiconHub[open]")) errs.push("foldLexiconHub-not-open");
@@ -92,6 +101,9 @@ AUDIT_INJECT = """
           window.IELTSTour.openOverview(false);
           if (!document.querySelector("#ieltsTourOverview.open")) errs.push("overview-modal-failed");
           window.IELTSTour.closeOverview(false);
+          window.IELTSTour.startCurrentModule(true);
+          if (!document.getElementById("ieltsTourPopover")) errs.push("manual-hub-spotlight-failed");
+          window.IELTSTour.closeSpotlight(false);
         }
         if (window.IELTSI18n) {
           window.IELTSI18n.setLang("zh");
@@ -103,16 +115,28 @@ AUDIT_INJECT = """
           errs.push("missing-IELTSI18n");
         }
       } else if (fn === "lexicon.html") {
-        if (!document.getElementById("lexApiBtn")) errs.push("missing-lexApiBtn");
+        var lexBtn = document.getElementById("lexApiBtn");
+        if (!lexBtn) errs.push("missing-lexApiBtn");
+        else if (lexBtn.textContent.trim() !== "AI Grader: Off") errs.push("bad-lexApiBtn-label:" + lexBtn.textContent.trim());
+        if (document.getElementById("ieltsHlToggle")) errs.push("unexpected-highlighter-on-lexicon");
+        if (document.querySelector(".topbar #lexSoundToggle")) errs.push("sound-toggle-still-in-topbar");
         if (!document.getElementById("lexAiPowerBar")) errs.push("missing-lexAiPowerBar");
         if (document.getElementById("apiEnabledChk")) errs.push("legacy-apiEnabledChk-still-present");
         if (document.getElementById("sharedAiTopBtn")) errs.push("dup-sharedAiTopBtn-on-lexicon");
         if (document.getElementById("sharedAiModal")) errs.push("dup-sharedAiModal-on-lexicon");
       } else if (fn === "writing.html") {
+        if (!document.getElementById("ieltsHlToggle")) errs.push("missing-highlighter-on-writing");
+        if (document.querySelector(".topbar #globalQuizBtn")) errs.push("quiz-btn-still-in-topbar");
         if (!document.getElementById("wFullAiBtn")) errs.push("missing-wFullAiBtn");
         var aiBtns = document.querySelectorAll('[id^="ai-WT"]').length;
         if (aiBtns !== 16) errs.push("writing-ai-btns:" + aiBtns + "!=16");
+      } else if (fn === "reading.html" || fn === "listening.html") {
+        if (!document.getElementById("ieltsHlToggle")) errs.push("missing-highlighter-on-" + fn);
+        if (document.querySelector(".topbar #globalQuizBtn")) errs.push("quiz-btn-still-in-topbar");
       } else if (fn === "speaking.html") {
+        if (document.getElementById("ieltsHlToggle")) errs.push("unexpected-highlighter-on-speaking");
+        if (document.querySelector(".topbar #globalQuizBtn")) errs.push("quiz-btn-still-in-topbar");
+        if (!document.getElementById("sttConfigStrip")) errs.push("missing-sttConfigStrip");
         ["aiP1Btn", "aiP2Btn", "aiP3Btn", "aiFullSetBtn"].forEach(function (id) {
           if (!document.getElementById(id)) errs.push("missing-" + id);
         });

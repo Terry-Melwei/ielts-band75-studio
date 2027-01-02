@@ -331,7 +331,6 @@
     </a>
     <div class="nav-links">
       <span class="nav-dd-mount" data-global-nav-mount data-nav-page="writing"></span>
-      <button type="button" class="quiz-toggle-btn" id="globalQuizBtn">Quiz Mode: Hide Solutions</button>
     </div>
   </nav>
 
@@ -1116,6 +1115,7 @@
         <button type="button" class="task-pill" data-task="WT2-8">WT2-8 &bull; Space vs. Earth Funding <span class="running-dot hidden" data-dot="WT2-8"></span></button>
       </div>
 
+      <div id="writingLexTransferMount" style="display:none;"></div>
       <div id="practicePanels"></div>
 
       <!-- Module-Wide Export Bar -->
@@ -2292,10 +2292,14 @@
             draft: draftEl.value,
             wordCount: IELTSCore.countWords(draftEl.value)
           }).then(function (res) {
+            IELTSCore.saveTaskState(MODULE_ID, task.id, { aiFeedback: res });
+            if (res && Array.isArray(res.weakSpotCodes) && IELTSCore.recordAiWeakSpots) {
+              IELTSCore.recordAiWeakSpots(MODULE_ID, res.weakSpotCodes);
+            }
             window.IELTSAiExaminer.renderDiagnosticCard(outEl, res);
-            IELTSCore.toast(task.id + " graded by AI Examiner.");
+            IELTSCore.toast(task.id + " graded and saved locally.");
           }).catch(function (err) {
-            if (err && err.message && err.message !== "AI Examiner is Offline.") {
+            if (err && err.message && err.message !== "AI Grader is Off." && err.message !== "AI Examiner is Offline.") {
               IELTSCore.toast(err.message);
             }
           }).finally(function () {
@@ -2303,6 +2307,17 @@
             btn.textContent = orig;
           });
         });
+
+        /* Restore saved AI diagnostic card if present */
+        if (saved && saved.aiFeedback && window.IELTSAiExaminer && typeof window.IELTSAiExaminer.renderDiagnosticCard === "function") {
+          window.IELTSAiExaminer.renderDiagnosticCard(document.getElementById("ai-out-" + task.id), saved.aiFeedback);
+        } else if (saved && saved.aiFeedback) {
+          window.addEventListener("load", function () {
+            if (window.IELTSAiExaminer && typeof window.IELTSAiExaminer.renderDiagnosticCard === "function") {
+              window.IELTSAiExaminer.renderDiagnosticCard(document.getElementById("ai-out-" + task.id), saved.aiFeedback);
+            }
+          });
+        }
       }
 
       TASKS.forEach(renderTaskPanel);
@@ -2368,10 +2383,14 @@
             draft: combined,
             wordCount: IELTSCore.countWords(t1Draft) + IELTSCore.countWords(t2Draft)
           }).then(function (res) {
+            IELTSCore.saveTaskState(MODULE_ID, "FULL_" + activeFullExamKey, { aiFeedback: res });
+            if (res && Array.isArray(res.weakSpotCodes) && IELTSCore.recordAiWeakSpots) {
+              IELTSCore.recordAiWeakSpots(MODULE_ID, res.weakSpotCodes);
+            }
             window.IELTSAiExaminer.renderDiagnosticCard(document.getElementById("wFullAiOut"), res);
-            IELTSCore.toast("Combined 60m exam graded by AI Examiner.");
+            IELTSCore.toast("Combined 60m exam graded and saved locally.");
           }).catch(function (err) {
-            if (err && err.message && err.message !== "AI Examiner is Offline.") {
+            if (err && err.message && err.message !== "AI Grader is Off." && err.message !== "AI Examiner is Offline.") {
               IELTSCore.toast(err.message);
             }
           }).finally(function () {
@@ -2672,6 +2691,36 @@
       });
 
       renderCriteriaStudio();
+
+      /* Live Lexicon Active Transfer Bar (turns chips green as words are drafted) */
+      var writingTransferCtrl = null;
+      function mountWritingTransfer() {
+        var m = document.getElementById("writingLexTransferMount");
+        if (!m || !IELTSCore.mountLexiconTransferBar) return;
+        var allDrafts = Array.prototype.slice.call(document.querySelectorAll('#practicePanels textarea[id^="draft-"]'));
+        writingTransferCtrl = IELTSCore.mountLexiconTransferBar(m, function () {
+          var activePanel = document.querySelector(".task-panel.active");
+          var ta = activePanel ? activePanel.querySelector('textarea[id^="draft-"]') : null;
+          return ta ? ta.value : "";
+        }, allDrafts);
+      }
+      mountWritingTransfer();
+      document.querySelectorAll(".task-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          if (writingTransferCtrl && writingTransferCtrl.refresh) writingTransferCtrl.refresh();
+        });
+      });
+
+      /* URL ?task= deep-link support */
+      try {
+        var urlTaskParam = String(new URLSearchParams(window.location.search || "").get("task") || "").trim().toUpperCase();
+        if (urlTaskParam && TASKS.some(function (t) { return t.id === urlTaskParam; })) {
+          selectWritingTask(urlTaskParam);
+          var practiceTabBtn = document.getElementById("tab-practice");
+          if (practiceTabBtn) practiceTabBtn.click();
+          if (writingTransferCtrl && writingTransferCtrl.refresh) writingTransferCtrl.refresh();
+        }
+      } catch (e) {}
 
       /* Initial Sync */
       syncTopProgress();

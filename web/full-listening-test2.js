@@ -323,7 +323,7 @@
       html +=
         '<div class="audio-bar">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-            '<strong style="font-size:0.84rem;color:var(--navy);">' + esc(meta.title) + ' &bull; Offline Practice Audio (TTS Stand-In &bull; ' + esc(meta.voices) + ')</strong>' +
+            '<strong style="font-size:0.84rem;color:var(--navy);">' + esc(meta.title) + ' &bull; Synthesized Multi-Accent Practice Audio (' + esc(meta.voices) + ')</strong>' +
             '<span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-soft);">' + esc(meta.audio) + '</span>' +
           '</div>' +
           '<audio controls preload="metadata" id="lt2-audio-' + pid + '" src="' + esc(meta.audio) + '"></audio>' +

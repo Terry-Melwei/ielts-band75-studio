@@ -81,7 +81,7 @@
       html +=
         '<div class="audio-bar">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
-            '<strong style="font-size:0.84rem;color:var(--navy);">' + esc(m.title) + ' &bull; Offline Practice Audio (TTS Stand-In &bull; ' + esc(m.voices) + ')</strong>' +
+            '<strong style="font-size:0.84rem;color:var(--navy);">' + esc(m.title) + ' &bull; Synthesized Multi-Accent Practice Audio (' + esc(m.voices) + ')</strong>' +
             '<span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-soft);">' + esc(m.audio) + '</span>' +
           '</div>' +
           '<audio controls preload="metadata" id="' + pf + '-audio-' + pid + '" src="' + esc(m.audio) + '"></audio>' +

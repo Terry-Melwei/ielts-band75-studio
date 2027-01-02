@@ -965,6 +965,15 @@
     const railTools = document.createElement("div");
     railTools.className = "rail-tools";
 
+    const quizBtn = document.createElement("button");
+    quizBtn.type = "button";
+    quizBtn.id = "globalQuizBtn";
+    quizBtn.className = "btn btn-outline btn-sm rail-tool-btn";
+    quizBtn.textContent = "Quiz Mode: Hide Solutions";
+    if (global.IELTSCore && typeof global.IELTSCore.initQuizToggle === "function") {
+      global.IELTSCore.initQuizToggle(quizBtn);
+    }
+
     const viewAllBtn = document.createElement("button");
     viewAllBtn.type = "button";
     viewAllBtn.className = "btn btn-outline btn-sm rail-tool-btn";
@@ -981,6 +990,7 @@
     goPracticeBtn.className = "btn btn-emerald btn-sm rail-tool-btn";
     goPracticeBtn.textContent = "Open Practice Desk \u2192";
 
+    railTools.appendChild(quizBtn);
     railTools.appendChild(viewAllBtn);
     railTools.appendChild(toggleRefBtn);
     railTools.appendChild(goPracticeBtn);
@@ -1357,8 +1367,18 @@
         });
       });
 
-      // Default to Task 1 Visuals or All cleanly — start with Linked Full Exams / All visible cleanly
-      applyGroup("wt1");
+      // Respect deep-link ?task= parameter; otherwise default to high-weight Task 2 Essays
+      var urlTask = "";
+      try {
+        urlTask = String(new URLSearchParams(global.location.search || "").get("task") || "").trim().toUpperCase();
+      } catch (e) {}
+      if (urlTask.indexOf("WT1-") === 0) applyGroup("wt1");
+      else if (urlTask.indexOf("WT2-") === 0) applyGroup("wt2");
+      else applyGroup("wt2");
+      if (urlTask) {
+        var matchedPill = taskSel.querySelector('.task-pill[data-task="' + urlTask + '"]');
+        if (matchedPill) matchedPill.click();
+      }
     } else if (modId === "reading") {
       const sw = document.getElementById("readingExamSwitcher");
       if (sw) sw.classList.add("exam-segmented-bar");
@@ -1438,7 +1458,7 @@
 
       let rowsHtml = "";
       if (!filtered.length) {
-        rowsHtml = '<div style="padding:14px 0;font-size:0.84rem;color:var(--ink-muted);">Your Weak-Spots Ledger is clean. Add personal rules below after any graded practice session, or click <strong>Load Common Band 6.5&rarr;7.5 Watch-Outs</strong> to start with 6 high-impact checklist rules.</div>';
+        rowsHtml = '<div style="padding:12px 0;font-size:0.84rem;color:var(--ink-muted);">Auto-populated after your first graded Reading, Listening, Writing, or Speaking task. Click <strong>Load Common Band 6.5&rarr;7.5 Watch-Outs</strong> to preload 6 high-impact checklist rules.</div>';
       } else {
         filtered.forEach(function (w) {
           const modName = (MODULE_META[w.module] && MODULE_META[w.module].label) || w.module;
@@ -1470,17 +1490,20 @@
             '<button type="button" class="btn btn-outline btn-sm" id="wsResetBtn">Load Common Band 6.5&rarr;7.5 Watch-Outs</button>' +
           "</div>" +
           '<div id="wsListWrap">' + rowsHtml + "</div>" +
-          '<form class="ws-add-form" id="wsAddForm">' +
-            '<select id="wsNewMod" aria-label="Module">' +
-              '<option value="writing">Writing</option>' +
-              '<option value="speaking">Speaking</option>' +
-              '<option value="reading">Reading</option>' +
-              '<option value="listening">Listening</option>' +
-            "</select>" +
-            '<input type="text" id="wsNewCode" placeholder="Tag (e.g. RDG-FNG)" maxlength="18" required />' +
-            '<input type="text" id="wsNewRule" placeholder="Exact fix rule to remember before practice..." required />' +
-            '<button type="submit" class="btn btn-emerald btn-sm">Add Rule</button>' +
-          "</form>" +
+          '<details class="ws-add-drawer">' +
+            '<summary>+ Add custom weak-spot rule</summary>' +
+            '<form class="ws-add-form" id="wsAddForm">' +
+              '<select id="wsNewMod" aria-label="Module">' +
+                '<option value="writing">Writing</option>' +
+                '<option value="speaking">Speaking</option>' +
+                '<option value="reading">Reading</option>' +
+                '<option value="listening">Listening</option>' +
+              "</select>" +
+              '<input type="text" id="wsNewCode" placeholder="Tag (e.g. RDG-FNG)" maxlength="18" required />' +
+              '<input type="text" id="wsNewRule" placeholder="Exact fix rule to remember before practice..." required />' +
+              '<button type="submit" class="btn btn-emerald btn-sm">Add Rule</button>' +
+            "</form>" +
+          "</details>" +
         "</div>";
 
       wsMount.querySelectorAll("[data-ws-mod]").forEach(function (b) {
