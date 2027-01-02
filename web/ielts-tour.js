@@ -21,9 +21,11 @@
 
   var MODULE_TOURS = {
     index: [
-      { selector: "#studyPathBar", titleKey: "tour.idx.s1.t", bodyKey: "tour.idx.s1.b" },
+      { selector: "#navPrimarySwitch", titleKey: "tour.idx.s1.t", bodyKey: "tour.idx.s1.b" },
       { selector: "#foldExamHub", titleKey: "tour.idx.s2.t", bodyKey: "tour.idx.s2.b" },
-      { selector: "#navMoreMenuBtn", titleKey: "tour.idx.s3.t", bodyKey: "tour.idx.s3.b" }
+      { selector: "#foldLexiconHub", titleKey: "tour.idx.s3.t", bodyKey: "tour.idx.s3.b" },
+      { selector: "#studyPathBar", titleKey: "tour.idx.s4.t", bodyKey: "tour.idx.s4.b" },
+      { selector: "#sharedAiTopBtn, #navMoreMenuBtn", titleKey: "tour.idx.s5.t", bodyKey: "tour.idx.s5.b" }
     ],
     writing: [
       { selector: ".mode-tabs", titleKey: "tour.wri.s1.t", bodyKey: "tour.wri.s1.b" },
@@ -315,7 +317,9 @@
       if (target.scrollIntoView) {
         try {
           var preRect = target.getBoundingClientRect();
-          if (preRect.top < 60 || preRect.bottom > vh - 60) {
+          if (preRect.height > vh * 0.65) {
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+          } else if (preRect.top < 60 || preRect.bottom > vh - 60) {
             target.scrollIntoView({ behavior: "instant", block: "center" });
           }
         } catch (e) {}
@@ -324,7 +328,7 @@
       var ringLeft = Math.max(4, r.left - 4);
       var ringTop = Math.max(4, r.top - 4);
       var ringW = Math.min(vw - ringLeft - 4, r.width + 8);
-      var ringH = Math.min(vh - ringTop - 4, r.height + 8);
+      var ringH = Math.min(vh - ringTop - 16, r.height + 8);
       ring.style.display = "block";
       ring.style.left = ringLeft + "px";
       ring.style.top = ringTop + "px";
@@ -339,8 +343,8 @@
       if (topPos + popH > vh - pad) {
         topPos = r.top - popH - 12;
       }
-      if (topPos < pad) {
-        topPos = Math.max(pad, Math.min(vh - popH - pad, vh / 2 - popH / 2));
+      if (topPos < pad || topPos + popH > vh - pad) {
+        topPos = Math.max(pad, Math.min(vh - popH - pad, Math.round(vh - popH - 20)));
       }
       var leftPos = Math.max(pad, Math.min(vw - popW - pad, r.left));
       pop.style.left = leftPos + "px";
@@ -372,10 +376,6 @@
   function autoLaunch() {
     var st = loadTourState();
     var modKey = detectModuleKey();
-    if (modKey === "index" && !st.overviewSeen) {
-      openOverview(true);
-      return;
-    }
     if (!st.seen[modKey]) {
       startModuleTour(modKey, false);
     }

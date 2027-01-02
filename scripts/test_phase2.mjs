@@ -172,4 +172,27 @@ assert.equal(IELTSAiExaminer.PROVIDERS.gemini.defaultModel, "gemini-3.8-flash");
 assert.equal(IELTSAiExaminer.PROVIDERS.openai.defaultModel, "gpt-6-luna");
 console.log("[PASS] Test 5 — ai-examiner.js preserves live BYOK model presets");
 
-console.log("\nALL 5 PHASE 2 UNIT TESTS PASSED!");
+// Test 6: UX Clarity Upgrade — 5-step Hub Spotlight + BYOK pause/resume keeps API key
+assert.equal(IELTSTour.MODULE_TOURS.index.length, 5, "Hub Spotlight must have 5 steps");
+assert.equal(IELTSTour.MODULE_TOURS.index[0].selector, "#navPrimarySwitch");
+assert.equal(IELTSTour.MODULE_TOURS.index[1].selector, "#foldExamHub");
+assert.equal(IELTSTour.MODULE_TOURS.index[2].selector, "#foldLexiconHub");
+const sig = ["deepseek", "https://api.deepseek.com/v1", "deepseek-flash", "sk-test-123456"].join("|");
+IELTSAiExaminer.saveConfig({
+  enabled: true,
+  provider: "deepseek",
+  baseUrl: "https://api.deepseek.com/v1",
+  model: "deepseek-flash",
+  apiKey: "sk-test-123456",
+  verified: true,
+  verifiedSig: sig
+});
+assert.equal(IELTSAiExaminer.isAiActive(), true, "Verified enabled config should be active");
+await IELTSAiExaminer.setPaused(true);
+assert.equal(IELTSAiExaminer.isAiActive(), false, "Paused config must be inactive");
+assert.equal(IELTSAiExaminer.loadConfig().apiKey, "sk-test-123456", "Pausing must preserve API key");
+await IELTSAiExaminer.setPaused(false);
+assert.equal(IELTSAiExaminer.isAiActive(), true, "Resuming verified config must reactivate immediately");
+console.log("[PASS] Test 6 — 5-step Hub Spotlight & BYOK Pause/Resume without key loss verified");
+
+console.log("\nALL 6 PHASE 2 + UX CLARITY UNIT TESTS PASSED!");

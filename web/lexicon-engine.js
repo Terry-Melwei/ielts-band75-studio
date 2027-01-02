@@ -761,25 +761,64 @@
     }
   }
 
+  function syncLexPowerBar() {
+    if (!global.IELTSJudge) return;
+    var badge = document.getElementById("lexAiPowerBadge");
+    var pauseBtn = document.getElementById("lexAiPauseBtn");
+    if (!badge || !pauseBtn) return;
+    var cfg = global.IELTSJudge.loadConfig();
+    var hasKey = !!(cfg.apiKey && cfg.apiKey.trim().length > 4);
+    var active = global.IELTSJudge.isAiActive();
+    var tr = function (k, fb) {
+      if (global.IELTSI18n && typeof global.IELTSI18n.t === "function") {
+        var v = global.IELTSI18n.t(k);
+        if (v && v !== k) return v;
+      }
+      return fb;
+    };
+    if (active) {
+      badge.className = "ai-power-badge is-online";
+      badge.setAttribute("data-i18n", "ai.statusActive");
+      badge.textContent = tr("ai.statusActive", "AI Status: Active");
+      pauseBtn.style.display = "inline-flex";
+      pauseBtn.setAttribute("data-i18n", "ai.pauseBtn");
+      pauseBtn.textContent = tr("ai.pauseBtn", "Pause AI");
+    } else if (hasKey) {
+      badge.className = "ai-power-badge is-paused";
+      badge.setAttribute("data-i18n", "ai.statusPaused");
+      badge.textContent = tr("ai.statusPaused", "AI Status: Paused");
+      pauseBtn.style.display = "inline-flex";
+      pauseBtn.setAttribute("data-i18n", "ai.resumeBtn");
+      pauseBtn.textContent = tr("ai.resumeBtn", "Resume AI");
+    } else {
+      badge.className = "ai-power-badge is-off";
+      badge.setAttribute("data-i18n", "ai.statusOff");
+      badge.textContent = tr("ai.statusOff", "AI Status: Not Configured");
+      pauseBtn.style.display = "none";
+    }
+  }
+
   function openApiModal() {
     var modal = document.getElementById("lexApiModal");
     if (!modal || !global.IELTSJudge) return;
     var cfg = global.IELTSJudge.loadConfig();
     var prov = (global.IELTSJudge.PROVIDERS && global.IELTSJudge.PROVIDERS[cfg.provider]) ? cfg.provider : "deepseek";
-    document.getElementById("apiEnabledChk").checked = !!cfg.enabled;
     document.getElementById("apiProviderSel").value = prov;
     document.getElementById("apiKeyInp").value = cfg.apiKey || "";
     document.getElementById("apiBaseUrlInp").value = cfg.baseUrl || (global.IELTSJudge.PROVIDERS[prov].baseUrl || "");
     document.getElementById("apiModelInp").value = cfg.model || global.IELTSJudge.PROVIDERS[prov].defaultModel;
     applyProviderPresetsToModal(prov, false);
+    syncLexPowerBar();
     var statusEl = document.getElementById("apiTestStatus");
     if (statusEl) {
       if (global.IELTSJudge.isAiActive()) {
         statusEl.textContent = "Verified Online (" + prov.toUpperCase() + " · " + document.getElementById("apiModelInp").value + ").";
+      } else if (cfg.apiKey && cfg.apiKey.trim().length > 4 && !cfg.enabled) {
+        statusEl.textContent = "Paused — click Resume AI or Save & Enable to turn AI Judge On.";
       } else if (cfg.lastCheckError) {
         statusEl.textContent = "Offline — last check failed: " + cfg.lastCheckError;
       } else {
-        statusEl.textContent = "Offline — save & verify a live connection to go Online.";
+        statusEl.textContent = "Paste your key and click Save & Enable (Smart Offline Engine works anytime).";
       }
     }
     modal.classList.add("open");
@@ -793,11 +832,12 @@
     modal.setAttribute("aria-hidden", "true");
   }
 
-  function readApiModalForm() {
+  function readApiModalForm(forceEnable) {
     var prov = document.getElementById("apiProviderSel").value || "deepseek";
     var p = (global.IELTSJudge && global.IELTSJudge.PROVIDERS && global.IELTSJudge.PROVIDERS[prov]) || { baseUrl: "", defaultModel: "deepseek-flash" };
+    var cur = global.IELTSJudge ? global.IELTSJudge.loadConfig() : { enabled: false };
     return {
-      enabled: document.getElementById("apiEnabledChk").checked,
+      enabled: typeof forceEnable === "boolean" ? forceEnable : !!cur.enabled,
       provider: prov,
       apiKey: document.getElementById("apiKeyInp").value.trim(),
       baseUrl: prov === "gemini" ? "" : (document.getElementById("apiBaseUrlInp").value.trim() || p.baseUrl),
@@ -813,6 +853,7 @@
     var saveBtn = document.getElementById("apiSaveBtn");
     var testBtn = document.getElementById("apiTestBtn");
     var clearBtn = document.getElementById("apiClearBtn");
+    var pauseBtn = document.getElementById("lexAiPauseBtn");
 
     if (openBtn) openBtn.addEventListener("click", openApiModal);
     if (closeBtn) closeBtn.addEventListener("click", closeApiModal);
@@ -826,30 +867,63 @@
         applyProviderPresetsToModal(provSel.value, true);
       });
     }
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        if (!global.IELTSJudge) return;
+        var stEl = document.getElementById("apiTestStatus");
+        if (global.IELTSJudge.isAiActive()) {
+          global.IELTSJudge.saveConfig({ enabled: false });
+          if (stEl) stEl.textContent = "AI Judge paused (your key is kept locally). Click Resume AI anytime.";
+          syncLexPowerBar();
+          renderHeaderTelemetry();
+          toast("AI Judge paused.");
+        } else {
+          var cfg = readApiModalForm(true);
+          if (!cfg.apiKey) return;
+          global.IELTSJudge.saveConfig(cfg);
+          if (stEl) stEl.textContent = "Resuming & verifying connection...";
+          global.IELTSJudge.testConnection(cfg).then(function (res) {
+            if (!res.ok) global.IELTSJudge.saveConfig({ enabled: false });
+            if (stEl) stEl.textContent = res.ok ? "AI Judge is now Active across Lexicon, Writing & Speaking." : res.message;
+            syncLexPowerBar();
+            renderHeaderTelemetry();
+          });
+        }
+      });
+    }
     if (saveBtn) {
       saveBtn.addEventListener("click", function () {
         if (!global.IELTSJudge) return;
-        var formCfg = readApiModalForm();
-        global.IELTSJudge.saveConfig(formCfg);
-        renderHeaderTelemetry();
+        var formCfg = readApiModalForm(true);
         var stEl = document.getElementById("apiTestStatus");
 
-        if (!formCfg.enabled || !formCfg.apiKey) {
-          if (stEl) stEl.textContent = "Saved locally. AI Judge is Offline.";
-          toast("Settings saved locally (AI Judge Offline).");
+        if (!formCfg.apiKey) {
+          global.IELTSJudge.saveConfig(Object.assign({}, formCfg, { enabled: false }));
+          if (stEl) stEl.textContent = "Paste an API key first to enable AI Judge.";
+          syncLexPowerBar();
+          renderHeaderTelemetry();
           return;
         }
 
-        // Only switch Online after a real connection succeeds!
+        global.IELTSJudge.saveConfig(formCfg);
+        renderHeaderTelemetry();
+
+        // Automatically verify & switch Online!
         saveBtn.disabled = true;
         saveBtn.textContent = "Verifying...";
-        if (stEl) stEl.textContent = "Saved locally — verifying live connection...";
+        if (stEl) stEl.textContent = "Verifying live connection & enabling...";
         global.IELTSJudge.testConnection(formCfg).then(function (res) {
           saveBtn.disabled = false;
-          saveBtn.textContent = "Save & Verify Connection";
-          if (stEl) stEl.textContent = res.message;
+          saveBtn.textContent = "Save & Enable";
+          if (!res.ok) {
+            global.IELTSJudge.saveConfig({ enabled: false });
+            if (stEl) stEl.textContent = res.message;
+          } else {
+            if (stEl) stEl.textContent = "Connected & Enabled — AI Judge is now On across Lexicon, Writing & Speaking.";
+          }
+          syncLexPowerBar();
           renderHeaderTelemetry();
-          toast(res.ok ? "AI Judge verified & Online." : "Connection failed — AI Judge remains Offline.");
+          toast(res.ok ? "Connected & Enabled — AI Judge is now On." : "Connection failed — AI Judge remains Offline.");
         });
       });
     }
@@ -866,7 +940,14 @@
         global.IELTSJudge.testConnection(formCfg).then(function (res) {
           testBtn.disabled = false;
           testBtn.textContent = "Test Connection";
-          if (stEl) stEl.textContent = res.message;
+          if (stEl) {
+            if (res.ok && !global.IELTSJudge.isAiActive()) {
+              stEl.textContent = res.message + " Click 'Save & Enable' to turn AI Judge On.";
+            } else {
+              stEl.textContent = res.message;
+            }
+          }
+          syncLexPowerBar();
           renderHeaderTelemetry();
         });
       });
@@ -876,7 +957,7 @@
         if (!global.IELTSJudge) return;
         global.IELTSJudge.clearKey();
         document.getElementById("apiKeyInp").value = "";
-        document.getElementById("apiEnabledChk").checked = false;
+        syncLexPowerBar();
         document.getElementById("apiTestStatus").textContent = "API key cleared. Switched to Smart Offline Fallback.";
         renderHeaderTelemetry();
       });

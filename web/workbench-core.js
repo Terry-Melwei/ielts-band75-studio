@@ -1192,25 +1192,27 @@
       }).join("");
 
       mount.innerHTML =
-        '<div class="nav-dd" id="navHubDd">' +
-          '<button type="button" class="nav-dd-btn' + (isLex ? "" : " active") + '" id="navHubMenuBtn" aria-expanded="false" aria-haspopup="true">' +
-            '<span data-i18n="nav.hub.' + page + '">' + hubBtnLabel + '</span>' + CHEV +
-          '</button>' +
-          '<div class="nav-dd-menu" role="menu">' +
-            '<div class="nav-dd-label" data-i18n="nav.hubLabel">IELTS Exam Hub</div>' +
-            hubMenuHtml +
+        '<div class="nav-primary-group" id="navPrimarySwitch" aria-label="Primary Workspaces">' +
+          '<div class="nav-dd" id="navHubDd">' +
+            '<button type="button" class="nav-dd-btn' + (isLex ? "" : " active") + '" id="navHubMenuBtn" aria-expanded="false" aria-haspopup="true">' +
+              '<span data-i18n="nav.hub.' + page + '">' + hubBtnLabel + '</span>' + CHEV +
+            '</button>' +
+            '<div class="nav-dd-menu" role="menu">' +
+              '<div class="nav-dd-label" data-i18n="nav.hubLabel">IELTS Exam Hub</div>' +
+              hubMenuHtml +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="nav-dd" id="navLexDd">' +
-          '<button type="button" class="nav-dd-btn' + (isLex ? " active" : "") + '" id="navLexMenuBtn" aria-expanded="false" aria-haspopup="true">' +
-            '<span data-i18n="nav.lexicon">Lexicon</span>' + CHEV +
-          '</button>' +
-          '<div class="nav-dd-menu" id="navLexDropdown" role="menu">' +
-            '<div class="nav-dd-label" data-i18n="nav.lexLabel">Context Lexicon Studio</div>' +
-            lexSecHtml +
-            '<div class="nav-dd-divider"></div>' +
-            '<div class="nav-dd-label" data-i18n="nav.seriesLabel">Jump to Series</div>' +
-            lexSerHtml +
+          '<div class="nav-dd" id="navLexDd">' +
+            '<button type="button" class="nav-dd-btn' + (isLex ? " active" : "") + '" id="navLexMenuBtn" aria-expanded="false" aria-haspopup="true">' +
+              '<span data-i18n="nav.lexicon">Lexicon</span>' + CHEV +
+            '</button>' +
+            '<div class="nav-dd-menu" id="navLexDropdown" role="menu">' +
+              '<div class="nav-dd-label" data-i18n="nav.lexLabel">Context Lexicon Studio</div>' +
+              lexSecHtml +
+              '<div class="nav-dd-divider"></div>' +
+              '<div class="nav-dd-label" data-i18n="nav.seriesLabel">Jump to Series</div>' +
+              lexSerHtml +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="nav-dd" id="navGuideDd">' +

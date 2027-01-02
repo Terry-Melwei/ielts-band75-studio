@@ -885,10 +885,10 @@
         <button type="button" class="btn btn-outline btn-sm" id="apiModalClose">Close</button>
       </div>
       <div class="api-modal-body">
-        <label class="api-toggle-row">
-          <input type="checkbox" id="apiEnabledChk" />
-          <span>Enable AI Judge (goes Online only after a live connection passes)</span>
-        </label>
+        <div class="ai-power-bar" id="lexAiPowerBar">
+          <span class="ai-power-badge is-off" id="lexAiPowerBadge" data-i18n="ai.statusOff">AI Status: Not Configured</span>
+          <button type="button" class="btn btn-outline btn-sm" id="lexAiPauseBtn" style="display:none;" data-i18n="ai.pauseBtn">Pause AI</button>
+        </div>
         <div class="api-field">
           <label for="apiProviderSel">Provider</label>
           <select id="apiProviderSel">
@@ -917,10 +917,10 @@
       </div>
       <div class="api-modal-foot">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-emerald btn-sm" id="apiSaveBtn">Save &amp; Verify Connection</button>
-          <button type="button" class="btn btn-outline btn-sm" id="apiTestBtn">Test Connection</button>
+          <button type="button" class="btn btn-emerald btn-sm" id="apiSaveBtn" data-i18n="ai.saveEnable">Save &amp; Enable</button>
+          <button type="button" class="btn btn-outline btn-sm" id="apiTestBtn" data-i18n="ai.testBtn">Test Connection</button>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="apiClearBtn">Clear Key</button>
+        <button type="button" class="btn btn-outline btn-sm" id="apiClearBtn" data-i18n="ai.clearBtn">Clear Key</button>
       </div>
     </div>
   </div>

@@ -128,6 +128,27 @@
     return cur;
   }
 
+  function setPaused(paused) {
+    var cur = loadConfig();
+    var hasKey = !!(cur.apiKey && cur.apiKey.trim().length > 4);
+    if (paused) {
+      cur.enabled = false;
+      try { global.localStorage.setItem(CFG_KEY, JSON.stringify(cur)); } catch (e) {}
+      notifyStatusChange();
+      return Promise.resolve({ ok: true, paused: true, cfg: cur });
+    }
+    if (!hasKey) {
+      return Promise.resolve({ ok: false, paused: false, message: "Paste an API key first to enable AI Examiner." });
+    }
+    cur.enabled = true;
+    try { global.localStorage.setItem(CFG_KEY, JSON.stringify(cur)); } catch (e) {}
+    if (cur.verified === true && cur.verifiedSig === computeConfigSig(cur)) {
+      notifyStatusChange();
+      return Promise.resolve({ ok: true, paused: false, verified: true, cfg: cur });
+    }
+    return testConnection(cur);
+  }
+
   function isAiActive() {
     if (global.IELTSJudge && typeof global.IELTSJudge.isAiActive === "function") {
       return global.IELTSJudge.isAiActive();
@@ -452,10 +473,10 @@
           '<button type="button" class="btn btn-outline btn-sm" id="sharedAiClose" data-i18n="common.close">Close</button>' +
         '</div>' +
         '<div class="ai-modal-body">' +
-          '<label class="ai-toggle-row">' +
-            '<input type="checkbox" id="sharedAiEnabled" />' +
-            '<span data-i18n="ai.enableLabel">Enable Site-Wide AI Examiner (Writing, Speaking &amp; Context Lexicon)</span>' +
-          '</label>' +
+          '<div class="ai-power-bar" id="sharedAiPowerBar">' +
+            '<span class="ai-power-badge is-off" id="sharedAiPowerBadge" data-i18n="ai.statusOff">AI Status: Not Configured</span>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="sharedAiPauseBtn" style="display:none;" data-i18n="ai.pauseBtn">Pause AI</button>' +
+          '</div>' +
           '<div class="ai-field">' +
             '<label for="sharedAiProvider" data-i18n="ai.providerLabel">Provider</label>' +
             '<select id="sharedAiProvider">' +
@@ -484,7 +505,7 @@
         '</div>' +
         '<div class="ai-modal-foot">' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-emerald btn-sm" id="sharedAiSaveBtn" data-i18n="ai.saveVerify">Save &amp; Verify Connection</button>' +
+            '<button type="button" class="btn btn-emerald btn-sm" id="sharedAiSaveBtn" data-i18n="ai.saveEnable">Save &amp; Enable</button>' +
             '<button type="button" class="btn btn-outline btn-sm" id="sharedAiTestBtn" data-i18n="ai.testBtn">Test Connection</button>' +
           '</div>' +
           '<button type="button" class="btn btn-outline btn-sm" id="sharedAiClearBtn" data-i18n="ai.clearBtn">Clear Key</button>' +
@@ -499,12 +520,48 @@
     var modelHint = document.getElementById("sharedAiModelHint");
     var modelList = document.getElementById("sharedAiModelList");
     var keyInp = document.getElementById("sharedAiKey");
-    var enChk = document.getElementById("sharedAiEnabled");
+    var powerBadge = document.getElementById("sharedAiPowerBadge");
+    var pauseBtn = document.getElementById("sharedAiPauseBtn");
     var statusEl = document.getElementById("sharedAiStatus");
 
-    function readDraftCfg() {
+    function tr(key, fallback) {
+      if (global.IELTSI18n && typeof global.IELTSI18n.t === "function") {
+        var out = global.IELTSI18n.t(key);
+        if (out && out !== key) return out;
+      }
+      return fallback;
+    }
+
+    function syncPowerBar() {
+      var cur = loadConfig();
+      var hasKey = !!(cur.apiKey && cur.apiKey.trim().length > 4);
+      var active = isAiActive();
+      if (active) {
+        powerBadge.className = "ai-power-badge is-online";
+        powerBadge.setAttribute("data-i18n", "ai.statusActive");
+        powerBadge.textContent = tr("ai.statusActive", "AI Status: Active");
+        pauseBtn.style.display = "inline-flex";
+        pauseBtn.setAttribute("data-i18n", "ai.pauseBtn");
+        pauseBtn.textContent = tr("ai.pauseBtn", "Pause AI");
+      } else if (hasKey) {
+        powerBadge.className = "ai-power-badge is-paused";
+        powerBadge.setAttribute("data-i18n", "ai.statusPaused");
+        powerBadge.textContent = tr("ai.statusPaused", "AI Status: Paused");
+        pauseBtn.style.display = "inline-flex";
+        pauseBtn.setAttribute("data-i18n", "ai.resumeBtn");
+        pauseBtn.textContent = tr("ai.resumeBtn", "Resume AI");
+      } else {
+        powerBadge.className = "ai-power-badge is-off";
+        powerBadge.setAttribute("data-i18n", "ai.statusOff");
+        powerBadge.textContent = tr("ai.statusOff", "AI Status: Not Configured");
+        pauseBtn.style.display = "none";
+      }
+    }
+
+    function readDraftCfg(forceEnable) {
+      var cur = loadConfig();
       return {
-        enabled: !!enChk.checked,
+        enabled: typeof forceEnable === "boolean" ? forceEnable : !!cur.enabled,
         provider: provSel.value,
         baseUrl: baseInp.value.trim(),
         model: modelInp.value.trim() || (PROVIDERS[provSel.value] && PROVIDERS[provSel.value].defaultModel) || "",
@@ -529,20 +586,50 @@
       if (e.key === "Escape" && bg.classList.contains("open")) bg.classList.remove("open");
     });
 
-    document.getElementById("sharedAiSaveBtn").addEventListener("click", function () {
-      var draft = readDraftCfg();
-      saveConfig(draft);
-      if (!draft.enabled || !draft.apiKey) {
+    pauseBtn.addEventListener("click", function () {
+      if (isAiActive()) {
+        setPaused(true).then(function () {
+          statusEl.className = "ai-status-msg";
+          statusEl.textContent = "AI Examiner paused (your key is kept locally). Click Resume AI anytime.";
+          syncPowerBar();
+        });
+      } else {
         statusEl.className = "ai-status-msg";
-        statusEl.textContent = "Saved (AI Examiner is Offline until enabled with a verified key).";
+        statusEl.textContent = "Resuming & verifying connection...";
+        setPaused(false).then(function (r) {
+          statusEl.className = "ai-status-msg " + (r.ok ? "ok" : "err");
+          statusEl.textContent = r.ok ? "AI Examiner is now Active across Writing, Speaking & Lexicon." : (r.message || "Connection failed.");
+          syncPowerBar();
+        });
+      }
+    });
+
+    document.getElementById("sharedAiSaveBtn").addEventListener("click", function () {
+      var draft = readDraftCfg(true);
+      if (!draft.apiKey) {
+        saveConfig(Object.assign({}, draft, { enabled: false }));
+        statusEl.className = "ai-status-msg err";
+        statusEl.textContent = "Paste an API key first to enable AI Examiner.";
+        syncPowerBar();
         updateTopbarBtn();
         return;
       }
+      saveConfig(draft);
       statusEl.className = "ai-status-msg";
-      statusEl.textContent = "Verifying live connection...";
+      statusEl.textContent = "Verifying live connection & enabling...";
       testConnection(draft).then(function (r) {
-        statusEl.className = "ai-status-msg " + (r.ok ? "ok" : "err");
-        statusEl.textContent = r.message;
+        if (!r.ok) {
+          saveConfig({ enabled: false });
+          statusEl.className = "ai-status-msg err";
+          statusEl.textContent = r.message;
+        } else {
+          statusEl.className = "ai-status-msg ok";
+          statusEl.textContent = "Connected & Enabled — AI Examiner is now On across Writing, Speaking & Lexicon.";
+          if (global.IELTSCore && global.IELTSCore.toast) {
+            global.IELTSCore.toast("Connected & Enabled — AI Examiner is now On.");
+          }
+        }
+        syncPowerBar();
         updateTopbarBtn();
       });
     });
@@ -553,7 +640,12 @@
       statusEl.textContent = "Testing connection...";
       testConnection(draft).then(function (r) {
         statusEl.className = "ai-status-msg " + (r.ok ? "ok" : "err");
-        statusEl.textContent = r.message;
+        if (r.ok && !isAiActive()) {
+          statusEl.textContent = r.message + " Click 'Save & Enable' to turn AI Examiner On.";
+        } else {
+          statusEl.textContent = r.message;
+        }
+        syncPowerBar();
         updateTopbarBtn();
       });
     });
@@ -561,12 +653,13 @@
     document.getElementById("sharedAiClearBtn").addEventListener("click", function () {
       clearKey();
       keyInp.value = "";
-      enChk.checked = false;
       statusEl.className = "ai-status-msg";
       statusEl.textContent = "API key cleared from localStorage.";
+      syncPowerBar();
       updateTopbarBtn();
     });
 
+    bg._syncPowerBar = syncPowerBar;
     if (global.IELTSI18n && typeof global.IELTSI18n.apply === "function") {
       global.IELTSI18n.apply(bg);
     }
@@ -588,25 +681,27 @@
     var modelHint = document.getElementById("sharedAiModelHint");
     var modelList = document.getElementById("sharedAiModelList");
     var keyInp = document.getElementById("sharedAiKey");
-    var enChk = document.getElementById("sharedAiEnabled");
     var statusEl = document.getElementById("sharedAiStatus");
 
-    enChk.checked = !!cfg.enabled;
     provSel.value = PROVIDERS[cfg.provider] ? cfg.provider : "deepseek";
     baseInp.value = cfg.baseUrl || (PROVIDERS[provSel.value] && PROVIDERS[provSel.value].baseUrl) || "";
     modelInp.value = cfg.model || (PROVIDERS[provSel.value] && PROVIDERS[provSel.value].defaultModel) || "";
     keyInp.value = cfg.apiKey || "";
     syncModalPresets(provSel.value, modelInp, baseGroup, baseInp, modelHint, modelList);
+    if (typeof bg._syncPowerBar === "function") bg._syncPowerBar();
 
     if (isAiActive()) {
       statusEl.className = "ai-status-msg ok";
       statusEl.textContent = "Online — verified with " + cfg.provider.toUpperCase() + " (" + cfg.model + ").";
+    } else if (cfg.apiKey && cfg.apiKey.trim().length > 4 && !cfg.enabled) {
+      statusEl.className = "ai-status-msg";
+      statusEl.textContent = "Paused — click Resume AI or Save & Enable to turn AI Examiner On.";
     } else if (cfg.lastCheckError) {
       statusEl.className = "ai-status-msg err";
       statusEl.textContent = "Offline — last check: " + cfg.lastCheckError;
     } else {
       statusEl.className = "ai-status-msg";
-      statusEl.textContent = "Offline — optional BYOK; Copy Grading Prompt always works free without a key.";
+      statusEl.textContent = "Paste your key and click Save & Enable (or use free Copy Grading Prompt anytime).";
     }
     bg.classList.add("open");
   }
@@ -628,6 +723,7 @@
     loadConfig: loadConfig,
     saveConfig: saveConfig,
     clearKey: clearKey,
+    setPaused: setPaused,
     isAiActive: isAiActive,
     testConnection: testConnection,
     openSettings: openSettings,

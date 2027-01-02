@@ -82,8 +82,17 @@ AUDIT_INJECT = """
 
       var fn = (location.pathname.split("/").pop() || "index.html").toLowerCase();
       if (fn === "index.html") {
-        if (!document.querySelector("#ieltsTourOverview.open")) errs.push("missing-layer1-overview");
+        if (!document.getElementById("ieltsTourPopover")) errs.push("missing-hub-spotlight");
+        if (!document.getElementById("navPrimarySwitch")) errs.push("missing-navPrimarySwitch");
+        if (!document.querySelector("#foldExamHub[open]")) errs.push("foldExamHub-not-open");
+        if (!document.querySelector("#foldLexiconHub[open]")) errs.push("foldLexiconHub-not-open");
+        if (document.querySelectorAll(".pillar-value-strip").length !== 2) errs.push("missing-pillar-value-strips");
         if (!document.getElementById("studyPathBar")) errs.push("missing-study-path");
+        if (window.IELTSTour) {
+          window.IELTSTour.openOverview(false);
+          if (!document.querySelector("#ieltsTourOverview.open")) errs.push("overview-modal-failed");
+          window.IELTSTour.closeOverview(false);
+        }
         if (window.IELTSI18n) {
           window.IELTSI18n.setLang("zh");
           if (document.documentElement.lang !== "zh-CN") errs.push("zh-lang-attr-not-set");
@@ -95,6 +104,8 @@ AUDIT_INJECT = """
         }
       } else if (fn === "lexicon.html") {
         if (!document.getElementById("lexApiBtn")) errs.push("missing-lexApiBtn");
+        if (!document.getElementById("lexAiPowerBar")) errs.push("missing-lexAiPowerBar");
+        if (document.getElementById("apiEnabledChk")) errs.push("legacy-apiEnabledChk-still-present");
         if (document.getElementById("sharedAiTopBtn")) errs.push("dup-sharedAiTopBtn-on-lexicon");
         if (document.getElementById("sharedAiModal")) errs.push("dup-sharedAiModal-on-lexicon");
       } else if (fn === "writing.html") {
